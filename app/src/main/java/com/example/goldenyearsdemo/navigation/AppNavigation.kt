@@ -1,0 +1,37 @@
+package com.example.goldenyearsdemo.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.navigation
+import com.example.goldenyearsdemo.ui.auth.ConfirmEmailPage
+import com.example.goldenyearsdemo.ui.auth.SignInPage
+import com.example.goldenyearsdemo.ui.auth.SignUpPage
+import com.example.goldenyearsdemo.ui.cover.CoverPage
+
+@Composable
+fun AppNavigation(navController: NavHostController) {
+    NavHost(navController = navController, startDestination = "cover") {
+
+        // CoverPage_Nav
+        composable("cover") {
+            CoverPage(navController = navController)
+        }
+
+        // Auth_Nav
+        navigation(startDestination = "sign_in", route = "auth") {
+            composable("sign_in") {
+                SignInPage(navController = navController)
+            }
+
+            composable("sign_up") {
+                SignUpPage(navController = navController)
+            }
+
+            composable("confirm_email") {
+                ConfirmEmailPage(navController = navController)
+            }
+        }
+    }
+}
