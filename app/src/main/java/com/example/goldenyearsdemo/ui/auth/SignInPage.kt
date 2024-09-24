@@ -192,6 +192,7 @@ fun SignInPage(navController: NavController) {
                     Text(
                         text = "Forgot Password?",
                         fontFamily = poppinsFontFamily,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = primaryGreen
                     )

@@ -6,8 +6,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.example.goldenyearsdemo.ui.auth.ConfirmEmailPage
+import com.example.goldenyearsdemo.ui.auth.ResetPasswordPage
 import com.example.goldenyearsdemo.ui.auth.SignInPage
 import com.example.goldenyearsdemo.ui.auth.SignUpPage
+import com.example.goldenyearsdemo.ui.auth.VerificationCodePage
 import com.example.goldenyearsdemo.ui.cover.CoverPage
 
 @Composable
@@ -31,6 +33,14 @@ fun AppNavigation(navController: NavHostController) {
 
             composable("confirm_email") {
                 ConfirmEmailPage(navController = navController)
+            }
+
+            composable(route = "verify_code") {
+                VerificationCodePage(navController = navController)
+            }
+
+            composable("reset_password") {
+                ResetPasswordPage(navController = navController)
             }
         }
     }

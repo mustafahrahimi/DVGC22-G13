@@ -43,6 +43,7 @@ import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 @Composable
 fun ConfirmEmailPage(navController: NavController) {
     var email by remember { mutableStateOf("") }
+
     Surface(
         modifier = Modifier
             .fillMaxSize(),
@@ -57,8 +58,8 @@ fun ConfirmEmailPage(navController: NavController) {
 
             Text(
                 modifier = Modifier.fillMaxWidth(),
-                text = "Please enter your email below, and we'll " +
-                        "send you instructions to reset your password.",
+                text = "Please provide your email address, and we will send you " +
+                        "instructions to reset your password.",
                 fontFamily = poppinsFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
@@ -75,14 +76,6 @@ fun ConfirmEmailPage(navController: NavController) {
                     .fillMaxWidth()
                     .background(color = secondaryWhite)
                     .padding(vertical = 8.dp),
-                placeholder = {
-                    Text(
-                        text = "Enter your email here",
-                        color = primaryGrey,
-                        fontFamily = poppinsFontFamily,
-                        fontSize = 16.sp
-                    )
-                },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Filled.Email,
@@ -111,11 +104,11 @@ fun ConfirmEmailPage(navController: NavController) {
                 )
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             Button(
                 onClick = {
-                    navController.navigate("cover")
+                    navController.navigate("verify_code")
                 },
                 modifier = Modifier
                     .fillMaxWidth()

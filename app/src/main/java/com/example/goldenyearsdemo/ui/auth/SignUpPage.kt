@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
@@ -53,6 +54,7 @@ fun SignUpPage(navController: NavController) {
     var fullname by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var confirmpassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var policyCheck by remember { mutableStateOf(false) }
 
@@ -219,10 +221,10 @@ fun SignUpPage(navController: NavController) {
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Password Input
+            // Confirm Password Input
             TextField(
-                value = password,
-                onValueChange = { password = it },
+                value = confirmpassword,
+                onValueChange = { confirmpassword = it },
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(color = secondaryWhite)
@@ -237,7 +239,7 @@ fun SignUpPage(navController: NavController) {
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Filled.Lock,
+                        imageVector = Icons.Filled.CheckCircle,
                         contentDescription = "Password Icon"
                     )
                 },
