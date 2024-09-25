@@ -34,7 +34,7 @@ import com.example.goldenyearsdemo.ui.theme.primaryWhite
 fun CoverPage(navController: NavController) {
     Column(
         modifier = Modifier
-            .wrapContentSize()
+            .fillMaxSize()
             .background(color = primaryGreen),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top

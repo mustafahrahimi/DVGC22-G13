@@ -32,14 +32,28 @@ import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
+import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 @Composable
-fun SignInPage(navController: NavController) {
+fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var rememberMe by remember { mutableStateOf(false) }
+
+    val signInState by authViewModel.signInState.collectAsState()
+
+    LaunchedEffect(signInState) {
+        when (signInState) {
+            is SignInState.Success -> {
+                navController.navigate("home") {
+                    popUpTo("sign_in") { inclusive = true }
+                }
+            }
+            else -> { /* Do nothing for Idle or Loading states */ }
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -204,7 +218,7 @@ fun SignInPage(navController: NavController) {
             // Sign In Button
             Button(
                 onClick = {
-                    // Handle sign-in action
+                    authViewModel.signIn(email, password)
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -248,13 +262,73 @@ fun SignInPage(navController: NavController) {
                         color = primaryGreen
                     )
                 }
+
+                if (signInState is SignInState.Loading || signInState is SignInState.Error) {
+                    SignInDialog(signInState, navController)
+                }
             }
         }
     }
 }
 
+
+@Composable
+fun SignInDialog(signInState: SignInState, navController: NavController) {
+    AlertDialog(
+        onDismissRequest = {},
+        title = {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = if (signInState is SignInState.Error) "Sign In Failed" else "Signing In",
+                    fontFamily = poppinsFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp,
+                    color = primaryGreen
+                )
+            }
+        },
+        text = {
+            if (signInState is SignInState.Loading) {
+                CircularProgressIndicator(modifier = Modifier.padding(16.dp))
+            } else if (signInState is SignInState.Error) {
+                Text(
+                    text = signInState.message,
+                    fontFamily = poppinsFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = primaryTextBlack
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { navController.navigate("auth") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                shape = RoundedCornerShape(8.dp),
+            ) {
+                Text(
+                    text = "OK",
+                    fontFamily = poppinsFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = Color.White
+                )
+            }
+        },
+        containerColor = primaryWhite
+    )
+}
+
+
+/*
 @Preview
 @Composable
 fun SignInPagePreview() {
     SignInPage(navController = NavController(context = LocalContext.current))
-}
+} */
