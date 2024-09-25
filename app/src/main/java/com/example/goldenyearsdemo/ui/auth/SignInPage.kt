@@ -46,7 +46,7 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
 
     LaunchedEffect(signInState) {
         when (signInState) {
-            is SignInState.Success -> {
+            is AuthState.Success -> {
                 navController.navigate("home") {
                     popUpTo("sign_in") { inclusive = true }
                 }
@@ -263,7 +263,7 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
                     )
                 }
 
-                if (signInState is SignInState.Loading || signInState is SignInState.Error) {
+                if (signInState is AuthState.Loading || signInState is AuthState.Error) {
                     SignInDialog(signInState, navController)
                 }
             }
@@ -273,7 +273,7 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
 
 
 @Composable
-fun SignInDialog(signInState: SignInState, navController: NavController) {
+fun SignInDialog(signInState: AuthState, navController: NavController) {
     AlertDialog(
         onDismissRequest = {},
         title = {
@@ -282,7 +282,7 @@ fun SignInDialog(signInState: SignInState, navController: NavController) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = if (signInState is SignInState.Error) "Sign In Failed" else "Signing In",
+                    text = if (signInState is AuthState.Error) "Sign In Failed" else "Signing In",
                     fontFamily = poppinsFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 24.sp,
@@ -291,9 +291,9 @@ fun SignInDialog(signInState: SignInState, navController: NavController) {
             }
         },
         text = {
-            if (signInState is SignInState.Loading) {
+            if (signInState is AuthState.Loading) {
                 CircularProgressIndicator(modifier = Modifier.padding(16.dp))
-            } else if (signInState is SignInState.Error) {
+            } else if (signInState is AuthState.Error) {
                 Text(
                     text = signInState.message,
                     fontFamily = poppinsFontFamily,

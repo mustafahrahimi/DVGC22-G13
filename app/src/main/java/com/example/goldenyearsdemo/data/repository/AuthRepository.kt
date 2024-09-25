@@ -1,13 +1,35 @@
 package com.example.goldenyearsdemo.data.repository
 
-data class User(
-    val name: String,
-    val dateOfBirth: String,
-    val email: String,
-    val phone: String
-)
+import android.util.Log
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import kotlinx.coroutines.tasks.await
 
 class AuthRepository {
+
+    private val fb_instance = FirebaseAuth.getInstance()
+
+    suspend fun firebaseSignIn(email: String, password: String): FirebaseUser? {
+        return try {
+            val result = fb_instance.signInWithEmailAndPassword(email, password).await()
+            result.user
+        } catch (e: Exception) {
+            Log.e("SIGN_IN ERROR", e.message.toString())
+            null
+        }
+    }
+
+    suspend fun firebaseSignUp(email: String, password: String): FirebaseUser? {
+        return try {
+            val result = fb_instance.createUserWithEmailAndPassword(email, password).await()
+            result.user
+        } catch (e: Exception) {
+            Log.e("SIGN_UP ERROR", e.message.toString())
+            null
+        }
+    }
+
+    /*
     fun signIn(email: String, password: String): User? {
         return if (email == "test@example.com" && password == "password") {
             User(
@@ -19,5 +41,5 @@ class AuthRepository {
         } else {
             null
         }
-    }
+    }*/
 }

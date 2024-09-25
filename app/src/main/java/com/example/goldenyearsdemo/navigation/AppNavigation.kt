@@ -31,7 +31,8 @@ fun AppNavigation(navController: NavHostController) {
             }
 
             composable("sign_up") {
-                SignUpPage(navController = navController)
+                val authViewModel: AuthViewModel = AuthViewModel()
+                SignUpPage(navController = navController, authViewModel)
             }
 
             composable("confirm_email") {
