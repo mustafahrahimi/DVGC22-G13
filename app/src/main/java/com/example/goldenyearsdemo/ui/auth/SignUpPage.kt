@@ -27,6 +27,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,13 +52,26 @@ import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 @Composable
-fun SignUpPage(navController: NavController) {
+fun SignUpPage(navController: NavController, authViewModel: AuthViewModel) {
     var fullname by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmpassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var policyCheck by remember { mutableStateOf(false) }
+
+    val signUpState by authViewModel.signUpState.collectAsState()
+
+    LaunchedEffect(signUpState) {
+        when (signUpState) {
+            is AuthState.Success -> {
+                navController.navigate("home") {
+                    popUpTo("sign_up") { inclusive = true }
+                }
+            }
+            else -> { /* Do nothing for Idle or Loading states */ }
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -298,6 +313,7 @@ fun SignUpPage(navController: NavController) {
             Button(
                 onClick = {
                     // Handle sign-in action
+                    authViewModel.signUp(email, password, confirmpassword)
                 },
                 modifier = Modifier
                     .fillMaxWidth()
