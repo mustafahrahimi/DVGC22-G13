@@ -7,12 +7,12 @@ import kotlinx.coroutines.tasks.await
 
 class AuthRepository {
 
-    private val fb_instance = FirebaseAuth.getInstance()
+    private val fireBaseInstance = FirebaseAuth.getInstance()
 
     suspend fun firebaseSignIn(email: String, password: String): FirebaseUser? {
         return try {
-            val result = fb_instance.signInWithEmailAndPassword(email, password).await()
-            result.user
+            val authResult = fireBaseInstance.signInWithEmailAndPassword(email, password).await()
+            authResult.user
         } catch (e: Exception) {
             Log.e("SIGN_IN ERROR", e.message.toString())
             null
@@ -21,7 +21,7 @@ class AuthRepository {
 
     suspend fun firebaseSignUp(email: String, password: String): FirebaseUser? {
         return try {
-            val result = fb_instance.createUserWithEmailAndPassword(email, password).await()
+            val result = fireBaseInstance.createUserWithEmailAndPassword(email, password).await()
             result.user
         } catch (e: Exception) {
             Log.e("SIGN_UP ERROR", e.message.toString())
@@ -30,10 +30,10 @@ class AuthRepository {
     }
 
     fun isAuthenticated(): Boolean {
-        return (fb_instance.currentUser != null)
+        return (fireBaseInstance.currentUser != null)
     }
 
     fun firebaseSignOut() {
-        fb_instance.signOut()
+        fireBaseInstance.signOut()
     }
 }

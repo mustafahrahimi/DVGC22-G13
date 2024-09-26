@@ -9,6 +9,7 @@ import androidx.navigation.navigation
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.ui.auth.AuthViewModel
 import com.example.goldenyearsdemo.ui.auth.ConfirmEmailPage
+import com.example.goldenyearsdemo.ui.auth.ForgotPasswordPage
 import com.example.goldenyearsdemo.ui.auth.ResetPasswordPage
 import com.example.goldenyearsdemo.ui.auth.SignInPage
 import com.example.goldenyearsdemo.ui.auth.SignUpPage
@@ -19,18 +20,21 @@ import com.example.goldenyearsdemo.ui.home.HomePage
 @Composable
 fun AppNavigation(navController: NavHostController) {
 
-    val authRepo = AuthRepository()
-    val start_page = if (authRepo.isAuthenticated()) "home" else "cover"
+    val authRepo: AuthRepository = AuthRepository()
+    val startPage = if (authRepo.isAuthenticated()) "home" else "cover"
 
-    val authRoutes = arrayOf("cover", "sign_in", "sign_up")
+    val authRoutes = setOf(
+        "cover", "sign_in", "sign_up", "confirm_email",
+        "forgot_password", "verify_code", "reset_password"
+    )
 
-    NavHost(navController = navController, startDestination = start_page) {
+    NavHost(navController = navController, startDestination = startPage) {
         // CoverPage_Nav
         composable("cover") {
             CoverPage(navController = navController)
         }
 
-        // Auth_Nav
+        // AuthPages_Nav
         navigation(startDestination = "sign_in", route = "auth") {
             composable("sign_in") {
                 val authViewModel: AuthViewModel = AuthViewModel()
@@ -46,6 +50,10 @@ fun AppNavigation(navController: NavHostController) {
                 ConfirmEmailPage(navController = navController)
             }
 
+            composable("forgot_password") {
+               ForgotPasswordPage(navController = navController)
+            }
+
             composable(route = "verify_code") {
                 VerificationCodePage(navController = navController)
             }
@@ -55,10 +63,12 @@ fun AppNavigation(navController: NavHostController) {
             }
         }
 
+        // HomePage_Nav
         composable("home") {
             HomePage(navController = navController)
         }
     }
+
 
     LaunchedEffect(navController) {
         navController.addOnDestinationChangedListener{_, destination, _ ->

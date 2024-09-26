@@ -201,7 +201,7 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
                 Spacer(modifier = Modifier.width(16.dp))
 
                 TextButton(onClick = {
-                    navController.navigate("confirm_email")
+                    navController.navigate("forgot_password")
                 }) {
                     Text(
                         text = "Forgot Password?",
@@ -277,18 +277,13 @@ fun SignInDialog(signInState: AuthState, navController: NavController) {
     AlertDialog(
         onDismissRequest = {},
         title = {
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = if (signInState is AuthState.Error) "Sign In Failed" else "Signing In",
-                    fontFamily = poppinsFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 24.sp,
-                    color = primaryGreen
-                )
-            }
+            Text(
+                text = if (signInState is AuthState.Error) "Sign In Failed" else "Signing In",
+                fontFamily = poppinsFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+                color = primaryGreen
+            )
         },
         text = {
             if (signInState is AuthState.Loading) {

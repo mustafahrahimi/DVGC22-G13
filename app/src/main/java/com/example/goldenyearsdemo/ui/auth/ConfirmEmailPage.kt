@@ -9,12 +9,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -41,8 +37,8 @@ import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 @Composable
-fun ConfirmEmailPage(navController: NavController) {
-    var email by remember { mutableStateOf("") }
+fun ConfirmEmailPage (navController: NavController) {
+    var verificationCode by remember { mutableStateOf("") }
 
     Surface(
         modifier = Modifier
@@ -55,11 +51,9 @@ fun ConfirmEmailPage(navController: NavController) {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
             Text(
                 modifier = Modifier.fillMaxWidth(),
-                text = "Please provide your email address, and we will send you " +
-                        "instructions to reset your password.",
+                text = "Please input the code we’ve sent to your email to proceed.",
                 fontFamily = poppinsFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
@@ -68,22 +62,16 @@ fun ConfirmEmailPage(navController: NavController) {
 
             Spacer(modifier = Modifier.height(36.dp))
 
-            // Email Input
+            // Verification code Input
             TextField(
-                value = email,
-                onValueChange = { email = it },
+                value = verificationCode,
+                onValueChange = { verificationCode = it },
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(color = secondaryWhite)
                     .padding(vertical = 8.dp),
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Filled.Email,
-                        contentDescription = "Email Icon"
-                    )
-                },
                 keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email,
+                    keyboardType = KeyboardType.Number,
                     imeAction = ImeAction.Next
                 ),
                 colors = TextFieldDefaults.colors(
@@ -108,7 +96,7 @@ fun ConfirmEmailPage(navController: NavController) {
 
             Button(
                 onClick = {
-                    navController.navigate("verify_code")
+                    navController.navigate("home")
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -117,7 +105,7 @@ fun ConfirmEmailPage(navController: NavController) {
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Text(
-                    text = "SUBMIT",
+                    text = "VERIFY",
                     fontFamily = poppinsFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "290469977760",
+    "project_id": "goldenyears-e6cc7",
+    "storage_bucket": "goldenyears-e6cc7.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:290469977760:android:f08e0006db995849d4f3c5",
+        "android_client_info": {
+          "package_name": "com.example.goldenyears"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwCxZEKuy-SpMBBQgl1N5jdWtu54tzeqM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:290469977760:android:a2b17dab66729cecd4f3c5",
+        "android_client_info": {
+          "package_name": "com.example.goldenyearsdemo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwCxZEKuy-SpMBBQgl1N5jdWtu54tzeqM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
