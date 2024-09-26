@@ -29,17 +29,11 @@ class AuthRepository {
         }
     }
 
-    /*
-    fun signIn(email: String, password: String): User? {
-        return if (email == "test@example.com" && password == "password") {
-            User(
-                name = "John Doe",
-                dateOfBirth = "01-01-1990",
-                email = "test@example.com",
-                phone = "123-456-7890"
-            )
-        } else {
-            null
-        }
-    }*/
+    fun isAuthenticated(): Boolean {
+        return (fb_instance.currentUser != null)
+    }
+
+    fun firebaseSignOut() {
+        fb_instance.signOut()
+    }
 }

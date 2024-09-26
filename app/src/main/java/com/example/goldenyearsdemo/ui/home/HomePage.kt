@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
@@ -27,6 +28,9 @@ import com.example.goldenyearsdemo.ui.theme.primaryWhite
 
 @Composable
 fun HomePage(navController: NavController) {
+
+    val authRepo = AuthRepository()
+
     Surface(
         modifier = Modifier
             .fillMaxSize(),
@@ -66,6 +70,28 @@ fun HomePage(navController: NavController) {
             {
                 Text(
                     text = "Return to cover page for now",
+                    fontFamily = poppinsFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = primaryWhite
+                )
+            }
+
+            Spacer(modifier = Modifier.padding(24.dp))
+
+            Button(onClick = {
+                authRepo.firebaseSignOut()
+                navController.navigate("cover")
+            },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                shape = RoundedCornerShape(8.dp),
+            )
+            {
+                Text(
+                    text = "Sign out",
                     fontFamily = poppinsFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
