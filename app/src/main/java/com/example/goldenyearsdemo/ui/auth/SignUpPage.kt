@@ -14,12 +14,16 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,6 +31,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,16 +53,34 @@ import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
+import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 @Composable
-fun SignUpPage(navController: NavController) {
+fun SignUpPage(navController: NavController, authViewModel: AuthViewModel) {
     var fullname by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var confirmpassword by remember { mutableStateOf("") }
+    var passwordConfirmation by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
-    var policyCheck by remember { mutableStateOf(false) }
+    var isPolicyChecked by remember { mutableStateOf(false) }
+
+    val signUpState by authViewModel.signUpState.collectAsState()
+
+    LaunchedEffect(signUpState) {
+        when (signUpState) {
+            is AuthState.Success -> {
+                    navController.navigate("home") {
+                        popUpTo("sign_up") { inclusive = true }
+                }
+            }
+            /* is AuthState.Error -> {
+                Log.e("SignUp", "Error during sign up: ${(signUpState as AuthState.Error).message}")
+            } */
+            else -> { /* Do nothing for Idle or Loading states */ }
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -100,7 +124,7 @@ fun SignUpPage(navController: NavController) {
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Filled.Person,
+                        imageVector = Icons.Filled.Face,
                         contentDescription = "Person Icon"
                     )
                 },
@@ -223,8 +247,8 @@ fun SignUpPage(navController: NavController) {
 
             // Confirm Password Input
             TextField(
-                value = confirmpassword,
-                onValueChange = { confirmpassword = it },
+                value = passwordConfirmation,
+                onValueChange = { passwordConfirmation = it },
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(color = secondaryWhite)
@@ -273,8 +297,8 @@ fun SignUpPage(navController: NavController) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Checkbox(
-                    checked = policyCheck,
-                    onCheckedChange = { policyCheck = it },
+                    checked = isPolicyChecked,
+                    onCheckedChange = { isPolicyChecked = it },
                     colors = CheckboxDefaults.colors(
                         checkedColor = primaryGreen,
                         uncheckedColor = primaryGrey,
@@ -294,10 +318,11 @@ fun SignUpPage(navController: NavController) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Sign In Button
+            // Sign Up Button
             Button(
                 onClick = {
-                    // Handle sign-in action
+                    // Handle sign-up action
+                    authViewModel.signUp(email, password, passwordConfirmation, isPolicyChecked)
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -306,7 +331,7 @@ fun SignUpPage(navController: NavController) {
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Text(
-                    text = "SIGN IN",
+                    text = "SIGN UP",
                     fontFamily = poppinsFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
@@ -341,8 +366,60 @@ fun SignUpPage(navController: NavController) {
                         color = primaryGreen
                     )
                 }
+
+                if (signUpState is AuthState.Loading || signUpState is AuthState.Error) {
+                    SignUpDialog(signUpState, navController)
+                }
             }
         }
     }
+}
+
+@Composable
+fun SignUpDialog(signUpState: AuthState, navController: NavController) {
+    AlertDialog(
+        onDismissRequest = {},
+        title = {
+            Text(
+                text = if (signUpState is AuthState.Error) "Sign Up Failed" else "Signing Up",
+                fontFamily = poppinsFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+                color = primaryGreen
+            )
+        },
+        text = {
+            if (signUpState is AuthState.Loading) {
+                CircularProgressIndicator(modifier = Modifier.padding(16.dp), )
+            } else if (signUpState is AuthState.Error) {
+                Text(
+                    text = signUpState.message,
+                    fontFamily = poppinsFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = primaryTextBlack
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { navController.navigate("sign_up") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                shape = RoundedCornerShape(8.dp),
+            ) {
+                Text(
+                    text = "OK",
+                    fontFamily = poppinsFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = Color.White
+                )
+            }
+        },
+        containerColor = primaryWhite
+    )
 }
 

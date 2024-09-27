@@ -63,7 +63,7 @@ fun VerificationCodePage (navController: NavController) {
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
-                text = "Please enter the code sent to your email.",
+                text = "Please input the code sent to your email to reset your password.",
                 fontFamily = poppinsFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
