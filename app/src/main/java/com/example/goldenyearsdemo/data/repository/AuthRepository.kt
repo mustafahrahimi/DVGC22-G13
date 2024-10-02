@@ -67,4 +67,9 @@ class AuthRepository {
     fun firebaseSignOut() {
         fireBaseInstance.signOut()
     }
+
+    fun getUserId(): String {
+        val userId = fireBaseInstance.currentUser!!.uid
+        return userId
+    }
 }
