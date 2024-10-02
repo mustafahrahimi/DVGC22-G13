@@ -65,7 +65,6 @@ dependencies {
     implementation(libs.androidx.espresso.core)
     implementation(libs.androidx.ui.test.android)
     implementation(libs.firebase.auth)
-    implementation(libs.androidx.constraintlayout.compose)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
     implementation(libs.androidx.constraintlayout.compose)
