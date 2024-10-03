@@ -1,0 +1,168 @@
+package com.example.goldenyearsdemo.ui.customComposable
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.example.goldenyearsdemo.ui.auth.AuthState
+import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
+import com.example.goldenyearsdemo.ui.theme.primaryGreen
+import com.example.goldenyearsdemo.ui.theme.primaryRed
+import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
+import com.example.goldenyearsdemo.ui.theme.primaryWhite
+
+
+@Composable
+fun AppAlertDialog(
+    showDialog: Boolean,
+    title: String = "!",
+    message: String,
+    confirmButtonText: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { onDismiss() },
+            title = {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = title,
+                        fontFamily = poppinsFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 36.sp,
+                        color = if (title == "!")  primaryRed else primaryGreen
+                    )
+                }
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 8.dp, end = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = message,
+                        fontFamily = poppinsFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp,
+                        color = primaryTextBlack
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = onConfirm,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
+                    colors = if (title == "!") ButtonDefaults.buttonColors(containerColor = primaryRed)
+                             else ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                    shape = RoundedCornerShape(8.dp),
+                ) {
+                    Text(
+                        text = confirmButtonText,
+                        fontFamily = poppinsFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        color = Color.White
+                    )
+                }
+            },
+            containerColor = primaryWhite
+        )
+    }
+}
+
+@Composable
+fun AuthenticationDialog(
+    showDialog: Boolean,
+    authState: AuthState,
+    titles: List<String>,
+    onConfirm: () -> Unit,
+) {
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (authState is AuthState.Error) titles[0] else titles[1],
+                        fontFamily = poppinsFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 24.sp,
+                        color = primaryGreen
+                    )
+                }
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                        //.padding(start = 12.dp, end = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (authState is AuthState.Loading) {
+                        CircularProgressIndicator(color = primaryGreen)
+                    } else if (authState is AuthState.Error) {
+                        Text(
+                            text = authState.message,
+                            fontFamily = poppinsFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            color = primaryTextBlack
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = onConfirm,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                    shape = RoundedCornerShape(8.dp),
+                ) {
+                    Text(
+                        text = "OK",
+                        fontFamily = poppinsFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        color = primaryWhite
+                    )
+                }
+            },
+            containerColor = primaryWhite
+        )
+    }
+}
+
+@Composable
+fun AddActivityDialog(
+    navController: NavController,
+    navigationRoute: String,) {
+
+}
