@@ -1,6 +1,7 @@
 package com.example.goldenyearsdemo.ui.auth
 
-import android.icu.text.SimpleDateFormat
+import android.util.Log
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,17 +9,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,8 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -36,33 +33,37 @@ import androidx.navigation.NavController
 import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
 import com.example.goldenyearsdemo.ui.customComposable.AppButton
+import com.example.goldenyearsdemo.ui.customComposable.AppPasswordField
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
-import java.util.Locale
 
 @Composable
-
 fun SignUpFirstPage(
     navController: NavController,
-    authViewModel: AuthViewModel = viewModel(),
     signUpViewModel: SignUpViewModel
 ) {
-    var fullName by remember { mutableStateOf(signUpViewModel.fullName) }
-    var contactNumber by remember { mutableStateOf(signUpViewModel.contactNumber) }
-    var dateOfBirth by remember { mutableStateOf(signUpViewModel.dateOfBirth) }
-    var identity by remember { mutableStateOf(signUpViewModel.identity) }
-    var isDataCompletionValid by remember { mutableStateOf(true) }
-    var isDateFormatValid by remember { mutableStateOf(true) }
+    var email by remember { mutableStateOf(signUpViewModel.signUpEmail) }
+    var password by remember { mutableStateOf(signUpViewModel.signUpPassword) }
+    var confirmPassword by remember { mutableStateOf(signUpViewModel.signUpPasswordConfirmation) }
 
-    Surface(
+    var isEmailValid by remember { mutableStateOf(true) }
+    var isPasswordVisible by remember { mutableStateOf(false) }
+    var isConfirmationPasswordVisible by remember { mutableStateOf(false) }
+    var isPasswordValid by remember { mutableStateOf(true) }
+    var isPasswordConfirmationFieldActive by remember { mutableStateOf(false) }
+
+    var showAppAlertDialog by remember { mutableStateOf(false) }
+    var isDataFilledCorrectly by remember { mutableStateOf(true) }
+
+    Surface (
         modifier = Modifier
             .fillMaxSize(),
         color = Color.White
     ) {
-        Column(
+        Column (
             modifier = Modifier
                 .padding(start = 26.dp, end = 26.dp, top = 154.dp)
                 .fillMaxSize(),
@@ -81,122 +82,95 @@ fun SignUpFirstPage(
 
             Spacer(modifier = Modifier.height(36.dp))
 
-            // Full name Input
+            // Email Input
             AppTextField(
-                value = fullName,
-                onValueChange = { fullName = it },
-                placeholder = "Full name",
-                keyboardOptions = KeyboardOptions.Default.copy(
-                    keyboardType = KeyboardType.Text,
-                    imeAction = ImeAction.Next
-                ),
+                value = email,
+                onValueChange = {
+                    input ->
+                    email = input
+                    isEmailValid = isEmailValid(input)
+                },
+                placeholder = "Email",
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Filled.Person,
-                        contentDescription = "Person Icon"
+                        imageVector = Icons.Filled.Email,
+                        contentDescription = "Email"
                     )
                 }
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Date Of Birth
-            AppTextField(
-                value = dateOfBirth,
-                onValueChange = {
-                        input ->
-                    dateOfBirth = input
-                    isDateFormatValid = validateDate(input)
-                },
-                placeholder = "Date Of Birth",
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Filled.DateRange,
-                        contentDescription = "Date of birth Icon"
-                    )
-                },
-                keyboardOptions = KeyboardOptions.Default.copy(
-                    keyboardType = KeyboardType.Text,
-                    imeAction = ImeAction.Next
-                )
-            )
-
-            if (!isDateFormatValid) {
-                val dateFormatMsg: String = "Please input the date in yyyy/mm/dd format."
+            if (!isEmailValid) {
                 Text(
-                    text = dateFormatMsg,
+                    text = "Please input a valid email address to proceed.",
                     color = primaryGreen,
                     fontFamily = poppinsFontFamily,
                     fontSize = 15.sp
                 )
             }
 
-            Spacer(modifier = Modifier.padding(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            // Gender
-            AppTextField(
-                value = identity,
-                onValueChange = { identity = it },
-                placeholder = "Identity",
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Filled.Favorite,
-                        contentDescription = "Gender Icon"
-                    )
+            // Password Input
+            AppPasswordField(
+                value = password,
+                onValueChange = {
+                    input ->
+                    password = input
+                    isPasswordValid = validPassword(input)
                 },
-                keyboardOptions = KeyboardOptions.Default.copy(
-                    keyboardType = KeyboardType.Text,
-                    imeAction = ImeAction.Next
-                )
+                isPasswordVisible = isPasswordVisible,
+                onTogglePasswordVisibility = { isPasswordVisible = !isPasswordVisible }
             )
+
+            if (!isPasswordValid) {
+                Text(
+                    text = "Password must contain at least 6 characters.",
+                    color = primaryGreen,
+                    fontFamily = poppinsFontFamily,
+                    fontSize = 15.sp
+                )
+            }
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Phone Number
-            AppTextField(
-                value = contactNumber,
-                onValueChange = { contactNumber = it },
-                placeholder = "Phone Number",
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Filled.Phone,
-                        contentDescription = "Phone number Icon"
-                    )
+            // Confirm Password Input
+            AppPasswordField(
+                value = confirmPassword,
+                onValueChange = {
+                    confirmPassword = it
+                    isPasswordConfirmationFieldActive = true
                 },
-                keyboardOptions = KeyboardOptions.Default.copy(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Next
-                )
+                placeholder = "Confirm Password",
+                isPasswordVisible = isConfirmationPasswordVisible,
+                onTogglePasswordVisibility = { isConfirmationPasswordVisible = !isConfirmationPasswordVisible }
             )
+
+            if (
+                confirmPassword != password
+                && isPasswordConfirmationFieldActive
+            ) {
+                Text(
+                    text = "Password mismatch. Please check both entries.",
+                    color = primaryGreen,
+                    fontFamily = poppinsFontFamily,
+                    fontSize = 15.sp
+                )
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 
             // Continue Button
             AppButton(
                 onClick = {
-                    if (validDataCompletion(fullName, contactNumber, dateOfBirth, identity)
-                    ) {
+                    if ((isEmailValid(email) && isPasswordValid && (password == confirmPassword))) {
                         navController.navigate(AppRoutes.SIGN_UP_2)
                     } else {
-                        isDataCompletionValid = !isDataCompletionValid
+                        showAppAlertDialog = true
+                        isDataFilledCorrectly = false
                     }
                 },
-                text = "CONTINUE"
+                text = "CONTINUE",
             )
-
-            if (!isDataCompletionValid) {
-                val dialogMessage: String = "Please ensure all fields are filled out correctly before proceeding."
-                AppAlertDialog(
-                    showDialog = true,
-                    title = "!",
-                    message = dialogMessage,
-                    confirmButtonText = "OK",
-                    onConfirm = {
-                               navController.navigate(AppRoutes.SIGN_UP_1)
-                    },
-                    onDismiss = {}
-                )
-            }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -225,28 +199,30 @@ fun SignUpFirstPage(
                     )
                 }
             }
+
+
+            if (!isDataFilledCorrectly) {
+                val dialogMessage: String = "Please make sure each filed is " +
+                                            "completed correctly before proceeding."
+                AppAlertDialog(
+                    showDialog = showAppAlertDialog,
+                    title = "!",
+                    message = dialogMessage,
+                    confirmButtonText = "OK",
+                    onConfirm = {
+                        showAppAlertDialog = false
+                    },
+                    onDismiss = { }
+                )
+            }
         }
     }
 }
 
-fun validDataCompletion(
-    fullName: String, contactNumber: String,
-    dateOfBirth: String, identity: String
-): Boolean {
-    return (
-            fullName.isNotEmpty() && contactNumber.isNotEmpty()
-            && (dateOfBirth.isNotEmpty() && validateDate(dateOfBirth)) && identity.isNotEmpty()
-    )
+fun validPassword(password: String): Boolean {
+    return password.length >= 6
 }
 
-fun validateDate(date: String): Boolean {
-    return try {
-        val sdf = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
-        sdf.isLenient = false
-        sdf.parse(date) != null
-    } catch (e: Exception) {
-        false
-    }
-}
+
 
 

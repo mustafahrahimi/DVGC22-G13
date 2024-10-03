@@ -59,10 +59,9 @@ class AuthViewModel() : ViewModel() {
     fun isEmailVerified() {
         viewModelScope.launch {
            _verificationState.value = AuthState.Loading
-
             try {
-                val verificationResult = authRepository.firebaseEmailVerification()
-                if (verificationResult) {
+                val isEmailVerified = authRepository.firebaseEmailVerification()
+                if (isEmailVerified) {
                     _verificationState.value = AuthState.Success
                 } else {
                     _verificationState.value = AuthState.Error("Email verification failed.")
