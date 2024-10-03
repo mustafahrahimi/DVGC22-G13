@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,87 +31,73 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.customComposable.AuthenticationDialog
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
+import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 @Composable
-fun ConfirmEmailPage (navController: NavController) {
-    var verificationCode by remember { mutableStateOf("") }
+fun ConfirmEmailPage (
+    navController: NavController,
+    authViewModel: AuthViewModel = viewModel()
+) {
+
+    val showPassConfirmationDialog by remember { mutableStateOf(false) }
+    val verificationState by authViewModel.verificationState.collectAsState()
+
+    LaunchedEffect(verificationState) {
+        when (verificationState) {
+            is AuthState.Success -> {
+                navController.navigate(AppRoutes.SIGN_IN) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                }
+            }
+            else -> { /* Idle and Error state cases handled separately below */ }
+        }
+    }
 
     Surface(
         modifier = Modifier
             .fillMaxSize(),
         color = Color.White
     ) {
-        Column (
+        Column(
             modifier = Modifier
                 .padding(start = 26.dp, end = 26.dp, top = 154.dp)
+                .background(primaryWhite)
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
             Text(
-                modifier = Modifier.fillMaxWidth(),
-                text = "Please input the code we’ve sent to your email to proceed.",
+                text = "A verification link has been sent to your " +
+                        "email. Please verify your email to proceed.",
                 fontFamily = poppinsFontFamily,
                 fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
+                fontSize = 18.sp,
                 color = primaryTextBlack
             )
 
-            Spacer(modifier = Modifier.height(36.dp))
-
-            // Verification code Input
-            TextField(
-                value = verificationCode,
-                onValueChange = { verificationCode = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(color = secondaryWhite)
-                    .padding(vertical = 8.dp),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Next
-                ),
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedContainerColor = Color.Transparent,
-                    disabledContainerColor = Color.Transparent,
-                    cursorColor = primaryGreen,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    disabledIndicatorColor = Color.Transparent,
-                    errorIndicatorColor = Color.Transparent,
-                    errorCursorColor = primaryGreen
-                ),
-                textStyle = TextStyle(
-                    color = primaryGrey,
-                    fontFamily = poppinsFontFamily,
-                    fontSize = 16.sp
-                )
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Button(
-                onClick = {
-                    navController.navigate("home")
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
-                shape = RoundedCornerShape(8.dp),
-            ) {
+            if (verificationState is AuthState.Success) {
                 Text(
-                    text = "VERIFY",
-                    fontFamily = poppinsFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = Color.White
+                    text = "Verification Done"
+                )
+            }
+
+            if (verificationState is AuthState.Loading || verificationState is AuthState.Error) {
+                AuthenticationDialog(
+                    showDialog = true,
+                    authState = verificationState,
+                    titles = listOf("Waiting For Verification", "Verification Failed"),
+                    onConfirm = {
+                        navController.navigate(AppRoutes.CONFIRM_EMAIL)
+                    }
                 )
             }
         }

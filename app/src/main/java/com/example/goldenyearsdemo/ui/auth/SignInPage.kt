@@ -1,57 +1,52 @@
 package com.example.goldenyearsdemo.ui.auth
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.customComposable.AppButton
+import com.example.goldenyearsdemo.ui.customComposable.AppPasswordField
+import com.example.goldenyearsdemo.ui.customComposable.AppTextField
+import com.example.goldenyearsdemo.ui.customComposable.AuthenticationDialog
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
+import com.example.goldenyearsdemo.ui.theme.primaryRed
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
-import com.example.goldenyearsdemo.ui.theme.primaryWhite
-import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 @Composable
-fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
+fun SignInPage(
+    navController: NavController,
+    authViewModel: AuthViewModel = viewModel()
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
-    var rememberMe by remember { mutableStateOf(false) }
+    var isPasswordVisible by remember { mutableStateOf(false) }
+    var forgetMe by remember { mutableStateOf(false) }
 
     val signInState by authViewModel.signInState.collectAsState()
 
     LaunchedEffect(signInState) {
         when (signInState) {
             is AuthState.Success -> {
-                navController.navigate("home") {
-                    popUpTo("sign_in") { inclusive = true }
+                navController.navigate(AppRoutes.MOOD_PAGE) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
                 }
             }
-            else -> { /* Do nothing for Idle or Loading states */ }
+            else -> { /* Idle and Error state cases handled separately below */ }
         }
     }
 
@@ -80,99 +75,35 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
             Spacer(modifier = Modifier.height(36.dp))
 
             // Email Input
-            TextField(
+            AppTextField(
                 value = email,
                 onValueChange = { email = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(color = secondaryWhite)
-                    .padding(vertical = 8.dp),
-                placeholder = {
-                    Text(
-                        text = "Email",
-                        color = primaryGrey,
-                        fontFamily = poppinsFontFamily,
-                        fontSize = 16.sp
-                    )
-                },
+                placeholder = "Email",
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Filled.Email,
                         contentDescription = "Email Icon"
                     )
                 },
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email,
+                keyboardOptions = KeyboardOptions.Default.copy(
+                    keyboardType = KeyboardType.Text,
                     imeAction = ImeAction.Next
-                ),
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedContainerColor = Color.Transparent,
-                    disabledContainerColor = Color.Transparent,
-                    cursorColor = primaryGreen,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    disabledIndicatorColor = Color.Transparent,
-                    errorIndicatorColor = Color.Transparent,
-                    errorCursorColor = primaryGreen
-                ),
-                textStyle = TextStyle(
-                    color = primaryGrey,
-                    fontFamily = poppinsFontFamily,
-                    fontSize = 16.sp
                 )
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             // Password Input
-            TextField(
+            AppPasswordField(
                 value = password,
                 onValueChange = { password = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(color = secondaryWhite)
-                    .padding(vertical = 8.dp),
-                placeholder = {
-                    Text(
-                        text = "Password",
-                        color = primaryGrey,
-                        fontFamily = poppinsFontFamily,
-                        fontSize = 16.sp
-                    )
-                },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Filled.Lock,
-                        contentDescription = "Password Icon"
-                    )
-                },
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Done
-                ),
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedContainerColor = Color.Transparent,
-                    disabledContainerColor = Color.Transparent,
-                    cursorColor = primaryGreen,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    disabledIndicatorColor = Color.Transparent,
-                    errorIndicatorColor = Color.Transparent,
-                    errorCursorColor = primaryGreen
-                ),
-                textStyle = TextStyle(
-                    color = primaryGrey,
-                    fontFamily = poppinsFontFamily,
-                    fontSize = 16.sp
-                )
+                isPasswordVisible = isPasswordVisible,
+                onTogglePasswordVisibility = { isPasswordVisible = !isPasswordVisible }
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Remember Me & Forgot Password
+            // Forget Me & Forgot Password
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -182,8 +113,8 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(
-                        checked = rememberMe,
-                        onCheckedChange = { rememberMe = it },
+                        checked = forgetMe,
+                        onCheckedChange = { forgetMe = it },
                         colors = CheckboxDefaults.colors(
                             checkedColor = primaryGreen,
                             uncheckedColor = primaryGrey,
@@ -191,9 +122,9 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
                         )
                     )
                     Text(
-                        text = "Remember me",
+                        text = "Forget me",
                         fontFamily = poppinsFontFamily,
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         color = primaryGrey
                     )
                 }
@@ -201,13 +132,13 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
                 Spacer(modifier = Modifier.width(16.dp))
 
                 TextButton(onClick = {
-                    navController.navigate("forgot_password")
+                    navController.navigate(AppRoutes.FORGOT_PASSWORD)
                 }) {
                     Text(
                         text = "Forgot Password?",
                         fontFamily = poppinsFontFamily,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         color = primaryGreen
                     )
                 }
@@ -216,24 +147,12 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
             Spacer(modifier = Modifier.height(24.dp))
 
             // Sign In Button
-            Button(
+            AppButton(
                 onClick = {
                     authViewModel.signIn(email, password)
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
-                shape = RoundedCornerShape(8.dp),
-            ) {
-                Text(
-                    text = "SIGN IN",
-                    fontFamily = poppinsFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = Color.White
-                )
-            }
+                text = "SIGN IN"
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -251,7 +170,7 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
 
                 TextButton(
                     onClick = {
-                        navController.navigate("sign_up")
+                        navController.navigate(AppRoutes.SIGN_UP_1)
                     },
                 ) {
                     Text(
@@ -262,68 +181,24 @@ fun SignInPage(navController: NavController, authViewModel: AuthViewModel) {
                         color = primaryGreen
                     )
                 }
-
-                if (signInState is AuthState.Loading || signInState is AuthState.Error) {
-                    SignInDialog(signInState, navController)
-                }
             }
+
+            if (signInState is AuthState.Loading || signInState is AuthState.Error) {
+                AuthenticationDialog(
+                    showDialog = true,
+                    authState = signInState,
+                    titles = listOf( "Sign In Failed", "Signing In"),
+                    onConfirm = { navController.navigate(AppRoutes.SIGN_IN) }
+                )
+            }
+
+            Spacer(modifier = Modifier.padding(24.dp))
         }
     }
+
+    forgetMyData(forgetMe)
 }
 
-
-@Composable
-fun SignInDialog(signInState: AuthState, navController: NavController) {
-    AlertDialog(
-        onDismissRequest = {},
-        title = {
-            Text(
-                text = if (signInState is AuthState.Error) "Sign In Failed" else "Signing In",
-                fontFamily = poppinsFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 24.sp,
-                color = primaryGreen
-            )
-        },
-        text = {
-            if (signInState is AuthState.Loading) {
-                CircularProgressIndicator(modifier = Modifier.padding(16.dp))
-            } else if (signInState is AuthState.Error) {
-                Text(
-                    text = signInState.message,
-                    fontFamily = poppinsFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                    color = primaryTextBlack
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { navController.navigate("auth") },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
-                shape = RoundedCornerShape(8.dp),
-            ) {
-                Text(
-                    text = "OK",
-                    fontFamily = poppinsFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = Color.White
-                )
-            }
-        },
-        containerColor = primaryWhite
-    )
+fun forgetMyData(forgetMe: Boolean): Boolean {
+    return forgetMe
 }
-
-
-/*
-@Preview
-@Composable
-fun SignInPagePreview() {
-    SignInPage(navController = NavController(context = LocalContext.current))
-} */
