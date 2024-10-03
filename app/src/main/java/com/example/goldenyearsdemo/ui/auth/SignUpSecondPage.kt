@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -19,7 +18,6 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -30,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -45,7 +42,6 @@ import com.example.goldenyearsdemo.ui.customComposable.AuthenticationDialog
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
-import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import java.util.Locale
 
 @Composable
@@ -56,8 +52,6 @@ fun SignUpSecondPage(
     signUpViewModel: SignUpViewModel
 ) {
 
-    val email by remember { mutableStateOf(signUpViewModel.signUpEmail) }
-    val password by remember { mutableStateOf(signUpViewModel.signUpPassword) }
     var fullName by remember { mutableStateOf(signUpViewModel.fullName) }
     var contactNumber by remember { mutableStateOf(signUpViewModel.contactNumber) }
     var dateOfBirth by remember { mutableStateOf(signUpViewModel.dateOfBirth) }
@@ -67,12 +61,11 @@ fun SignUpSecondPage(
 
     var showAuthenticationDialog by remember { mutableStateOf(false) }
 
-    val signUpState by authViewModel.signUpState.collectAsState()
+    val signUpState by signUpViewModel.signUpState.collectAsState()
 
     LaunchedEffect(signUpState) {
         when (signUpState) {
             is AuthState.Success -> {
-                //authViewModel.isEmailVerified()
                 navController.navigate(AppRoutes.MOOD_PAGE) {
                     popUpTo(navController.graph.startDestinationId) { inclusive = true }
                 }
@@ -191,7 +184,7 @@ fun SignUpSecondPage(
                 onClick = {
                     if (validDataCompletion(fullName, contactNumber, dateOfBirth, identity)
                     ) {
-                        authViewModel.signUp(email, password)
+                        signUpViewModel.createUserData(fullName, contactNumber, dateOfBirth, identity)
                     } else {
                         isDataCompletionValid = !isDataCompletionValid
                     }

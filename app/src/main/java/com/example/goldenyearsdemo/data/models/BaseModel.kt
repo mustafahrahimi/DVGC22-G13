@@ -11,7 +11,7 @@ open class BaseModel(
     private val collection: String? = null
 ) {
     // StateFlow to hold document attributes
-        private val _attributes = MutableStateFlow<MutableMap<String, Any?>>(mutableMapOf())
+    private val _attributes = MutableStateFlow<MutableMap<String, Any?>>(mutableMapOf())
     val attributes: StateFlow<Map<String, Any?>> get() = _attributes
 
     init {

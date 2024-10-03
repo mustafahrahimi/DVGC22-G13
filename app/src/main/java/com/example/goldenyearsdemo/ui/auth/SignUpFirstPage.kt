@@ -58,6 +58,19 @@ fun SignUpFirstPage(
     var showAppAlertDialog by remember { mutableStateOf(false) }
     var isDataFilledCorrectly by remember { mutableStateOf(true) }
 
+    val signUpState by signUpViewModel.signUpState.collectAsState()
+
+    LaunchedEffect(signUpState) {
+        when (signUpState) {
+            is AuthState.FirstStepSuccess -> {
+                navController.navigate(AppRoutes.SIGN_UP_2) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                }
+            }
+            else -> { /* Idle and Error state cases handled separately below */ }
+        }
+    }
+
     Surface (
         modifier = Modifier
             .fillMaxSize(),
@@ -162,12 +175,7 @@ fun SignUpFirstPage(
             // Continue Button
             AppButton(
                 onClick = {
-                    if ((isEmailValid(email) && isPasswordValid && (password == confirmPassword))) {
-                        navController.navigate(AppRoutes.SIGN_UP_2)
-                    } else {
-                        showAppAlertDialog = true
-                        isDataFilledCorrectly = false
-                    }
+                    signUpViewModel.createAuthUser(email, password)
                 },
                 text = "CONTINUE",
             )

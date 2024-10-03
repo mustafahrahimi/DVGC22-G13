@@ -10,11 +10,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.goldenyearsdemo.data.models.User
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
@@ -24,7 +27,10 @@ import java.time.format.DateTimeFormatter
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun HeaderSection(username: String) {
+fun HeaderSection(userModel: User) {
+
+    val user by userModel.attributes.collectAsState()
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -50,7 +56,7 @@ fun HeaderSection(username: String) {
                 color = primaryTextBlack
             )
             Text(
-                text = "$username!",
+                text = "${user["name"]}!",
                 fontFamily = poppinsFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 22.sp,

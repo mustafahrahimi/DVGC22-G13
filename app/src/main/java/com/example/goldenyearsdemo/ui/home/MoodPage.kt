@@ -49,6 +49,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.goldenyearsdemo.data.models.User
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
@@ -63,10 +64,11 @@ import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 @Composable
 fun MoodPage(navController: NavController) {
     val authRepo: AuthRepository = AuthRepository()
+    val userModel: User = remember { User(authRepo.getUserId()) }
 
     Scaffold(
         Modifier.padding(top = 36.dp),
-        //bottomBar = { BottomNavigationBar(navController = navController) },
+        bottomBar = { BottomNavigationBar(navController = navController) },
         content = { padding ->
             Column(
                 modifier = Modifier
@@ -74,7 +76,7 @@ fun MoodPage(navController: NavController) {
                     .padding(padding)
                     .background(primaryWhite)
             ) {
-                HeaderSection(username = "Username")
+                HeaderSection(userModel)
                 MoodSelection(navController = navController)
                 Spacer(modifier = Modifier.padding(24.dp))
                 MoodInputSection(navController = navController)
