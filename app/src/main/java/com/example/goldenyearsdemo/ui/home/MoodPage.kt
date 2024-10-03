@@ -294,7 +294,7 @@ fun MoodInputSection(navController: NavController) {
             )
         }
 
-        Spacer(modifier = Modifier.padding(16.dp))
+        Spacer(modifier = Modifier.padding(12.dp))
 
         Box(
             modifier = Modifier.align(Alignment.CenterHorizontally)

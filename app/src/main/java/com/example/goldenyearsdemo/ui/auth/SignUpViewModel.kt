@@ -26,7 +26,7 @@ class SignUpViewModel : ViewModel() {
     var dateOfBirth by mutableStateOf("")
     var identity by mutableStateOf("")
 
-    fun createAuthUser(email: String, password: String) {
+    fun createNewUser(email: String, password: String) {
         viewModelScope.launch {
             _signUpState.value = AuthState.Loading
 
