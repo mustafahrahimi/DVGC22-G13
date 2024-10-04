@@ -80,6 +80,8 @@ fun MoodPage(navController: NavController) {
                 MoodSelection(navController = navController)
                 Spacer(modifier = Modifier.padding(24.dp))
                 MoodInputSection(navController = navController)
+
+
             }
         }
     )

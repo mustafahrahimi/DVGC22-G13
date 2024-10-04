@@ -208,8 +208,6 @@ fun SignUpSecondPage(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-
-
            if (signUpState is AuthState.Loading || signUpState is AuthState.Error) {
                AuthenticationDialog(
                    showDialog = showAuthenticationDialog,

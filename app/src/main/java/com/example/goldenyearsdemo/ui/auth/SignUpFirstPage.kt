@@ -126,7 +126,7 @@ fun SignUpFirstPage(
                 onValueChange = {
                     input ->
                     password = input
-                    isPasswordValid = validPassword(input)
+                    isPasswordValid = isPasswordValid(input)
                 },
                 isPasswordVisible = isPasswordVisible,
                 onTogglePasswordVisibility = { isPasswordVisible = !isPasswordVisible }
@@ -172,7 +172,16 @@ fun SignUpFirstPage(
             // Continue Button
             AppButton(
                 onClick = {
-                    signUpViewModel.createNewUser(email, password)
+                    if (
+                        isEmailValid &&
+                        isPasswordValid &&
+                        arePasswordsMatched(password, confirmPassword)
+                    )  {
+                        signUpViewModel.createNewUser(email, password)
+                    } else {
+                        isDataFilledCorrectly = false
+                        showAppAlertDialog = true
+                    }
                 },
                 text = "CONTINUE",
             )
@@ -205,10 +214,9 @@ fun SignUpFirstPage(
                 }
             }
 
-
             if (!isDataFilledCorrectly) {
-                val dialogMessage: String = "Please make sure each filed is " +
-                                            "completed correctly before proceeding."
+                val dialogMessage: String = "Please ensure all fields " +
+                                            "are filled out correctly before proceeding."
                 AppAlertDialog(
                     showDialog = showAppAlertDialog,
                     title = "!",
@@ -224,10 +232,17 @@ fun SignUpFirstPage(
     }
 }
 
-fun validPassword(password: String): Boolean {
-    return password.length >= 6
+
+fun isEmailValid(email: String): Boolean {
+    return email.isNotEmpty() && android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
 }
 
+fun isPasswordValid(password: String): Boolean {
+    return password.isNotEmpty() && password.length >= 6
+}
 
-
-
+fun arePasswordsMatched(email: String, confirmEmail: String): Boolean {
+    return  email.isNotEmpty() &&
+            confirmEmail.isNotEmpty() &&
+            email == confirmEmail
+}
