@@ -37,9 +37,12 @@ class AuthRepository {
                 try {
                     currentUser.sendEmailVerification().await()
 
+                    var isVerified = false
+
                     while (!currentUser.isEmailVerified)  {
                         currentUser.reload().await()
-                        if (currentUser.isEmailVerified) {
+                        isVerified = currentUser.isEmailVerified
+                        if (isVerified) {
                             break
                         }
                         delay(3000)
@@ -66,5 +69,10 @@ class AuthRepository {
 
     fun firebaseSignOut() {
         fireBaseInstance.signOut()
+    }
+
+    fun getUserId(): String {
+        val userId = fireBaseInstance.currentUser!!.uid
+        return userId
     }
 }

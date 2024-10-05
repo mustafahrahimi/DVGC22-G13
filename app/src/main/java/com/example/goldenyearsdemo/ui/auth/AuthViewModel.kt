@@ -12,11 +12,9 @@ class AuthViewModel() : ViewModel() {
     private val authRepository = AuthRepository()
 
     private val _signInState = MutableStateFlow<AuthState>(AuthState.Idle)
-    private val _signUpState = MutableStateFlow<AuthState>(AuthState.Idle)
     private val _verificationState = MutableStateFlow<AuthState>(AuthState.Idle)
 
     val signInState = _signInState.asStateFlow()
-    val signUpState = _signUpState.asStateFlow()
     val verificationState = _verificationState.asStateFlow()
 
     fun signIn(email: String, password: String) {
@@ -36,33 +34,12 @@ class AuthViewModel() : ViewModel() {
         }
     }
 
-    fun signUp(email: String, password: String) {
-        viewModelScope.launch {
-            _signUpState.value = AuthState.Loading
-
-            try {
-                val user = authRepository.firebaseSignUp(email, password)
-                if (user != null) {
-                    _signUpState.value = AuthState.Success
-                } else {
-                    _signUpState.value = AuthState.Error(
-                            "Account creation failed. \nPlease ensure " +
-                            "that all fields are completed properly."
-                    )
-                }
-            } catch (e: Exception) {
-                _signUpState.value = AuthState.Error(e.message ?: "Unknown error")
-            }
-        }
-    }
-
     fun isEmailVerified() {
         viewModelScope.launch {
            _verificationState.value = AuthState.Loading
-
             try {
-                val verificationResult = authRepository.firebaseEmailVerification()
-                if (verificationResult) {
+                val isEmailVerified = authRepository.firebaseEmailVerification()
+                if (isEmailVerified) {
                     _verificationState.value = AuthState.Success
                 } else {
                     _verificationState.value = AuthState.Error("Email verification failed.")

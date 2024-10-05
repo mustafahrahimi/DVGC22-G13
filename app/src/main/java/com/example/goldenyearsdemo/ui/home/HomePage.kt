@@ -10,12 +10,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.goldenyearsdemo.data.models.User
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
@@ -25,6 +27,7 @@ import com.example.goldenyearsdemo.ui.theme.primaryWhite
 @Composable
 fun HomePage(navController: NavController) {
     val authRepo: AuthRepository = AuthRepository()
+    val userModel: User = remember { User(authRepo.getUserId()) }
 
     Scaffold(
         Modifier.padding(top = 36.dp),
@@ -37,7 +40,7 @@ fun HomePage(navController: NavController) {
                     .background(primaryWhite),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                HeaderSection(username = "Username")
+                HeaderSection(userModel)
 
                 Spacer(modifier = Modifier.padding(64.dp))
 
