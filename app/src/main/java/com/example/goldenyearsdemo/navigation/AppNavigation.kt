@@ -20,7 +20,6 @@ import com.example.goldenyearsdemo.ui.auth.TermsOfServicePage
 import com.example.goldenyearsdemo.ui.cover.CoverPage
 import com.example.goldenyearsdemo.ui.home.CreateNewActivity
 import com.example.goldenyearsdemo.ui.home.CreateNewGoal
-import com.example.goldenyearsdemo.ui.home.GoalActivitySetupPage
 import com.example.goldenyearsdemo.ui.home.DashboardPage
 import com.example.goldenyearsdemo.ui.home.HomePage
 import com.example.goldenyearsdemo.ui.home.LeaderboardPage
@@ -44,7 +43,6 @@ object AppRoutes {
     const val HOME = "home"
     const val DASHBOARD = "dashboard"
     const val LEADERBOARD = "leaderboard"
-    const val GOAL_ACTIVITY_SETUP_PAGE = "goal_activity_setup_page"
     const val CREATE_NEW_GOAL = "create_new_goal"
     const val CREATE_NEW_ACTIVITY = "create_new_activity"
 }
@@ -105,9 +103,6 @@ fun AppNavigation(navController: NavHostController) {
             }
             composable(AppRoutes.LEADERBOARD) {
                 LeaderboardPage(navController = navController)
-            }
-            composable(AppRoutes.GOAL_ACTIVITY_SETUP_PAGE) {
-                GoalActivitySetupPage(navController = navController)
             }
             composable(AppRoutes.CREATE_NEW_GOAL) {
                 CreateNewGoal(navController = navController)

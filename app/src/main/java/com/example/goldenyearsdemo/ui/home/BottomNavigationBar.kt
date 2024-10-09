@@ -1,6 +1,7 @@
 package com.example.goldenyearsdemo.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -9,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -35,10 +37,12 @@ import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 fun BottomNavigationBar(navController: NavController) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     var addButtonClicked by remember { mutableStateOf(false) }
+    var showActivityDialog by remember { mutableStateOf(false) }
+
 
     NavigationBar(
         containerColor = primaryWhite,
-        contentColor = primaryGrey
+        contentColor = primaryGrey,
     ) {
         NavigationBarItem(
             icon = {
@@ -94,7 +98,7 @@ fun BottomNavigationBar(navController: NavController) {
             selected = false,
             onClick = {
                 addButtonClicked = true
-                navController.navigate(AppRoutes.GOAL_ACTIVITY_SETUP_PAGE)
+                showActivityDialog = true
             }
         )
         NavigationBarItem(
@@ -128,6 +132,25 @@ fun BottomNavigationBar(navController: NavController) {
             }
         )
     }
+
+    AddActivityDialog(
+        onCancel = { showActivityDialog = false },
+        showDialog = showActivityDialog,
+        leftButtonText = "Create new goal",
+        rightButtonText = "Plan new activity",
+        onLeftButtonClick = {
+            showActivityDialog = false
+            navController.navigate(AppRoutes.CREATE_NEW_GOAL) {
+                popUpTo(AppRoutes.HOME)
+            }
+        },
+        onRightButtonClick = {
+            showActivityDialog = false
+            navController.navigate(AppRoutes.CREATE_NEW_ACTIVITY) {
+                popUpTo(AppRoutes.HOME)
+            }
+        }
+    )
 }
 
 // TODO: Fix the unnecessary back navigation

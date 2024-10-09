@@ -29,8 +29,6 @@ import com.example.goldenyearsdemo.ui.theme.primaryWhite
 fun HomePage(navController: NavController) {
     val authRepo: AuthRepository = AuthRepository()
     val userModel: User = remember { User(authRepo.getUserId()) }
-    var isHabitCompleted by remember { mutableStateOf(false) }
-    var showDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         Modifier.padding(top = 36.dp),
@@ -49,32 +47,7 @@ fun HomePage(navController: NavController) {
                 ProgressBox(completedHabits = 3, totalHabits = 5)
 
                 Spacer(modifier = Modifier.padding(8.dp))
-
-                /*GoalActivityComponentBox(
-                    name = "Meditating",
-                    isHabitCompleted = isHabitCompleted,
-                    onCheckChange = {
-                        isHabitCompleted = it
-                    },
-                    onEdit = {},
-                    onDelete = {
-                        showDialog = true
-                    }
-                )*/
-
                 ActivityFocusList()
-
-                if (showDialog) {
-                    AppAlertDialog(
-                        showDialog = showDialog,
-                        showDismissButton = true,
-                        title = "😔",
-                        message = "Are you sure you want to delete this item?",
-                        confirmButtonText = "DELETE",
-                        onConfirm = { showDialog = false },
-                        onDismiss = { showDialog = false }
-                    )
-                }
             }
         }
     )

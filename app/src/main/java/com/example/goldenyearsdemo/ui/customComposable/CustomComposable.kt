@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,6 +34,7 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -51,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
@@ -62,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.goldenyearsdemo.R
@@ -519,13 +519,14 @@ fun GoalActivityComponentBox(
     var showMenu by remember { mutableStateOf(false) }
     var isEditItemSelected by remember { mutableStateOf(false) }
     var isDeleteItemSelected by remember { mutableStateOf(false) }
+    var isDescriptionItemSelected by remember { mutableStateOf(false) }
 
     Row(
         modifier = Modifier
-            .padding(horizontal = 16.dp ,vertical = 8.dp)
-            .height(58.dp)
+            .padding(horizontal = 16.dp ,vertical = 4.dp)
+            .height(50.dp)
             .fillMaxWidth()
-            .background(secondaryWhite),
+            .background(if (isHabitCompleted) secondaryGreen else secondaryWhite),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -533,7 +534,7 @@ fun GoalActivityComponentBox(
             text = name,
             fontFamily = poppinsFontFamily,
             fontSize = 16.sp,
-            modifier = Modifier.padding(8.dp),
+            modifier = Modifier.padding(horizontal =  8.dp, vertical = 4.dp),
             fontWeight = FontWeight.Bold,
             color = if (isHabitCompleted) primaryGreen else primaryTextBlack
         )
@@ -559,6 +560,7 @@ fun GoalActivityComponentBox(
                 showMenu = true
                 isEditItemSelected = false
                 isDeleteItemSelected = false
+                isDescriptionItemSelected = false
             }) {
                 Icon(Icons.Default.MoreVert, contentDescription = "More options")
             }
@@ -572,6 +574,25 @@ fun GoalActivityComponentBox(
                     .background(primaryWhite)
                     .padding(end = 4.dp)
             ) {
+                DropdownMenuItem(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(if (isDescriptionItemSelected) primaryGreen else primaryWhite),
+                    text = {
+                        Text(
+                            modifier = Modifier.fillMaxWidth(),
+                            text = "Description",
+                            fontFamily = poppinsFontFamily,
+                            fontSize = 15.sp,
+                            color = if (isDescriptionItemSelected) primaryWhite else primaryTextBlack
+                        )
+                    },
+                    onClick = {
+                        isDescriptionItemSelected = true
+                        showMenu = false
+                        onEdit()
+                    }
+                )
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -618,10 +639,10 @@ fun GoalActivityComponentBox(
 @Composable
 fun ActivityFocusList() {
     var habitNames by remember { mutableStateOf(listOf<String>()) }
-
     var showAllHabits by remember { mutableStateOf(false) }
-    var showDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
     var habitCompletionStates by remember { mutableStateOf(habitNames.map { false }) }
+    var habitToDelete by remember { mutableStateOf("") }
 
     LaunchedEffect(Unit) {
         habitNames = fetchHabitsFromFirebase()
@@ -631,9 +652,8 @@ fun ActivityFocusList() {
     Card (
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 100.dp, max = 500.dp)
-            .offset(x = 0.dp, y = (-16).dp)
-            .padding(horizontal = 16.dp, vertical = 36.dp),
+            .heightIn(min = 100.dp, max = 524.dp)
+            .padding(horizontal = 16.dp, vertical = 24.dp),
         shape = RoundedCornerShape(0.dp),
         colors = CardColors(
             containerColor = primaryWhite,
@@ -641,40 +661,48 @@ fun ActivityFocusList() {
             disabledContainerColor = primaryWhite,
             disabledContentColor = primaryTextBlack),
     ) {
-        LazyColumn () {
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Today's Focus",
+                fontFamily = poppinsFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                color = primaryTextBlack
+            )
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            if (habitNames.size > 5) {
+                TextButton(onClick = { showAllHabits = !showAllHabits }) {
                     Text(
-                        text = "Today's Focus",
-                        fontFamily = poppinsFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp,
-                        color = primaryTextBlack
+                        text = if (showAllHabits) "Show Less" else "Show All",
+                        style = TextStyle(
+                            textDecoration = TextDecoration.Underline,
+                            fontFamily = poppinsFontFamily,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = primaryGreen
+                        ),
                     )
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    if (habitNames.size > 5) {
-                        TextButton(onClick = { showAllHabits = !showAllHabits }) {
-                            Text(
-                                text = if (showAllHabits) "See Less" else "See All",
-                                fontFamily = poppinsFontFamily,
-                                fontSize = 16.sp,
-                                color = primaryGreen
-                            )
-                        }
-                    }
                 }
             }
+        }
 
-            val displayedHabits: List<String> =
-                if (showAllHabits) habitNames else habitNames.take(5)
+        HorizontalDivider(
+            modifier = Modifier
+                .padding(horizontal = 18.dp),
+            thickness = 0.4.dp
+        )
+
+        LazyColumn () {
+            val displayedHabits: MutableList<String> =  if (showAllHabits) habitNames.toMutableList()
+                                                        else habitNames.take(6).toMutableList()
 
             items(displayedHabits.size) { index ->
                 val habitName = displayedHabits[index]
@@ -693,31 +721,37 @@ fun ActivityFocusList() {
                            }
                        },
                        onEdit = {
-                           // Handle edit action
+
                        },
                        onDelete = {
-                           showDialog = true
+                           showDeleteDialog = true
+                           habitToDelete = habitName
                        }
                    )
                }
-
-                if (showDialog) {
-                    AppAlertDialog(
-                        showDialog = showDialog,
-                        showDismissButton = true,
-                        title = "😔",
-                        message = "Are you sure you want to delete this item?",
-                        confirmButtonText = "DELETE",
-                        onConfirm = { showDialog = false },
-                        onDismiss = { showDialog = false }
-                    )
-                }
             }
         }
     }
+
+    AppAlertDialog(
+        showDialog = showDeleteDialog,
+        showDismissButton = true,
+        title = "😔",
+        message = "Are you sure you want to delete this activity from the list?",
+        confirmButtonText = "DELETE",
+        onConfirm = {
+
+            showDeleteDialog = false
+        },
+        onDismiss = { showDeleteDialog = false }
+    )
 }
+
 
 // test func
 suspend fun fetchHabitsFromFirebase(): List<String> {
-    return listOf("Meditating", "Exercising", "Reading", "Writing", "Jogging", "Cooking")
+    return listOf(
+        "Meditating", "Exercising", "Reading", "Writing", "Jogging",
+        "Cooking", "Reading", "Writing", "Jogging", "Cooking"
+    )
 }

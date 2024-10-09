@@ -19,7 +19,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -190,12 +192,12 @@ fun AuthenticationDialog(
 
 @Composable
 fun AddActivityDialog(
-    navController: NavController,
     showDialog: Boolean,
     leftButtonText: String,
     rightButtonText: String,
     onLeftButtonClick: () -> Unit,
-    onRightButtonClick: () -> Unit
+    onRightButtonClick: () -> Unit,
+    onCancel: () -> Unit,
 ) {
     if (showDialog) {
         Dialog(
@@ -207,16 +209,19 @@ fun AddActivityDialog(
             ) {
                 Column(
                     modifier = Modifier
-                        .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp)
+                        .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 4.dp)
                         .fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
 
-                    AppCloseButton(
-                        onClick = { navController.navigate(AppRoutes.HOME) }
+                    Text(
+                        text = "🤓",
+                        fontFamily = poppinsFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 46.sp,
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(24.dp))
 
                     AppButton(
                         onClick = {
@@ -233,6 +238,22 @@ fun AddActivityDialog(
                         },
                         text = rightButtonText
                     )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    TextButton(
+                        onClick = { onCancel() }
+                    ) {
+                        Text(
+                            text = "CANCEL",
+                            style = TextStyle(
+                                fontFamily = poppinsFontFamily,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp,
+                                color = primaryTextBlack
+                            )
+                        )
+                    }
                 }
             }
         }

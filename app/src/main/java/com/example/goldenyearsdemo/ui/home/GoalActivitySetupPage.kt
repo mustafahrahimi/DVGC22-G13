@@ -21,6 +21,7 @@ import com.example.goldenyearsdemo.R
 import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.customComposable.AddActivityDialog
 
+/*
 @Composable
 fun GoalActivitySetupPage(navController: NavController) {
 
@@ -49,26 +50,5 @@ fun GoalActivitySetupPage(navController: NavController) {
         if (currentRoute == AppRoutes.GOAL_ACTIVITY_SETUP_PAGE)  {
             showActivityDialog = true
         }
-
-        if (showActivityDialog) {
-            AddActivityDialog(
-                navController = navController,
-                showDialog = true,
-                leftButtonText = "CREATE GOAL",
-                rightButtonText = "PLAN ACTIVITY",
-                onLeftButtonClick = {
-                    showActivityDialog = false
-                    navController.navigate(AppRoutes.CREATE_NEW_GOAL) {
-                        popUpTo(AppRoutes.GOAL_ACTIVITY_SETUP_PAGE)
-                    }
-                },
-                onRightButtonClick = {
-                    showActivityDialog = false
-                    navController.navigate(AppRoutes.CREATE_NEW_ACTIVITY) {
-                        popUpTo(AppRoutes.GOAL_ACTIVITY_SETUP_PAGE)
-                    }
-                }
-            )
-        }
     }
-}
+} */

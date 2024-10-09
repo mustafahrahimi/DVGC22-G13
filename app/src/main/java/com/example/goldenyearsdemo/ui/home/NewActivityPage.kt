@@ -26,6 +26,7 @@ import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.auth.models.AuthViewModel
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
 import com.example.goldenyearsdemo.ui.customComposable.AppButton
+import com.example.goldenyearsdemo.ui.customComposable.AppCloseButton
 import com.example.goldenyearsdemo.ui.customComposable.AppReturnButton
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField
 import com.example.goldenyearsdemo.ui.customComposable.PeriodInputField
@@ -77,8 +78,11 @@ fun CreateNewActivity(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                AppReturnButton(
-                    onClick = { navController.navigate(AppRoutes.GOAL_ACTIVITY_SETUP_PAGE) }
+                AppCloseButton(
+                    modifier = Modifier
+                        .width(30.dp)
+                        .height(30.dp),
+                    onClick = { navController.navigate(AppRoutes.HOME) }
                 )
             }
 
