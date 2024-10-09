@@ -8,19 +8,20 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.data.models.User
 import com.example.goldenyearsdemo.data.repository.AuthRepository
-import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
-import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
+import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
+import com.example.goldenyearsdemo.ui.customComposable.ProgressBox
+import com.example.goldenyearsdemo.ui.customComposable.ActivityFocusList
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -28,6 +29,8 @@ import com.example.goldenyearsdemo.ui.theme.primaryWhite
 fun HomePage(navController: NavController) {
     val authRepo: AuthRepository = AuthRepository()
     val userModel: User = remember { User(authRepo.getUserId()) }
+    var isHabitCompleted by remember { mutableStateOf(false) }
+    var showDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         Modifier.padding(top = 36.dp),
@@ -40,19 +43,41 @@ fun HomePage(navController: NavController) {
                     .background(primaryWhite),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                HeaderSection(userModel)
+                HeaderSection(navController  = navController, userModel = userModel)
 
-                Spacer(modifier = Modifier.padding(64.dp))
+                Spacer(modifier = Modifier.padding(8.dp))
+                ProgressBox(completedHabits = 3, totalHabits = 5)
 
-                Text(
-                    text = "Home Page",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 48.sp,
-                    fontFamily = poppinsFontFamily,
-                    color = primaryTextBlack
-                )
+                Spacer(modifier = Modifier.padding(8.dp))
+
+                /*GoalActivityComponentBox(
+                    name = "Meditating",
+                    isHabitCompleted = isHabitCompleted,
+                    onCheckChange = {
+                        isHabitCompleted = it
+                    },
+                    onEdit = {},
+                    onDelete = {
+                        showDialog = true
+                    }
+                )*/
+
+                ActivityFocusList()
+
+                if (showDialog) {
+                    AppAlertDialog(
+                        showDialog = showDialog,
+                        showDismissButton = true,
+                        title = "😔",
+                        message = "Are you sure you want to delete this item?",
+                        confirmButtonText = "DELETE",
+                        onConfirm = { showDialog = false },
+                        onDismiss = { showDialog = false }
+                    )
+                }
             }
         }
     )
 }
+
 

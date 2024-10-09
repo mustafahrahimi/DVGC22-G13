@@ -35,6 +35,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -53,6 +55,7 @@ import com.example.goldenyearsdemo.data.models.User
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
+import com.example.goldenyearsdemo.ui.customComposable.AppCloseButton
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryRed
@@ -76,12 +79,10 @@ fun MoodPage(navController: NavController) {
                     .padding(padding)
                     .background(primaryWhite)
             ) {
-                HeaderSection(userModel)
+                HeaderSection(navController = navController, userModel = userModel)
                 MoodSelection(navController = navController)
                 Spacer(modifier = Modifier.padding(24.dp))
                 MoodInputSection(navController = navController)
-
-
             }
         }
     )
@@ -110,6 +111,7 @@ val moods = listOf(
 fun MoodSelection(navController: NavController) {
 
     val scores = remember { mutableStateListOf<Int>() }
+    val score by remember { mutableIntStateOf(0) }
 
     Column(
         modifier = Modifier
@@ -122,24 +124,9 @@ fun MoodSelection(navController: NavController) {
 
         Spacer(modifier = Modifier.padding(4.dp))
 
-        Button(
-            onClick = {
-                navController.navigate(AppRoutes.HOME)
-            },
-            modifier = Modifier
-                .height(34.dp)
-                .width(34.dp),
-            contentPadding = PaddingValues(vertical = 0.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = primaryRed),
-            shape = RoundedCornerShape(4.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.Close,
-                contentDescription = "Close",
-                tint = primaryWhite,
-                modifier = Modifier.size(24.dp)
-            )
-        }
+        AppCloseButton(
+            onClick = { navController.navigate(AppRoutes.HOME) }
+        )
 
         Spacer(modifier = Modifier.padding(48.dp))
 
@@ -228,6 +215,7 @@ fun MoodInputSection(navController: NavController) {
 
         Spacer(modifier = Modifier.padding(4.dp))
 
+        val focusManager = LocalFocusManager.current
         TextField(
             value = moodMessage,
             onValueChange = { moodMessage = it },
@@ -236,13 +224,13 @@ fun MoodInputSection(navController: NavController) {
                 .height(96.dp)
                 .border(0.2.dp, primaryGreen)
                 .fillMaxSize()
-                .background(primaryWhite),
+                .background(primaryWhite)
+                .clickable { focusManager.clearFocus() },
 
             keyboardOptions = KeyboardOptions.Default.copy(
                 keyboardType = KeyboardType.Text,
                 imeAction = ImeAction.Next
             ),
-
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = primaryWhite,
                 unfocusedContainerColor = primaryWhite,
@@ -250,15 +238,14 @@ fun MoodInputSection(navController: NavController) {
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent
             ),
-
             textStyle = TextStyle(
                 fontSize = 16.sp,
                 fontFamily = poppinsFontFamily,
                 color = primaryTextBlack,
-            )
+            ),
         )
 
-        Spacer(modifier = Modifier.padding(4.dp))
+        Spacer(modifier = Modifier.padding(6.dp))
 
         Box(
             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -288,16 +275,17 @@ fun MoodInputSection(navController: NavController) {
         if (showDialog) {
             AppAlertDialog(
                 showDialog = true,
-                title = "\u2714",
+                title = "😊",
                 confirmButtonText = "OK",
                 onDismiss = { showDialog = false },
                 onConfirm = { showDialog = false },
-                message = "Message is added to your mode diary."
+                message = "Message is successfully added to your mode diary."
             )
         }
 
         Spacer(modifier = Modifier.padding(12.dp))
 
+        /*
         Box(
             modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
@@ -306,7 +294,7 @@ fun MoodInputSection(navController: NavController) {
                 shape = CircleShape,
                 contentPadding = PaddingValues(0.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
-                modifier = Modifier.size(68.dp),
+                modifier = Modifier.size(62.dp),
             ) {
                 Icon(
                     imageVector = Icons.Default.Home,
@@ -315,6 +303,6 @@ fun MoodInputSection(navController: NavController) {
                     modifier = Modifier.size(32.dp)
                 )
             }
-        }
+        } */
     }
 }

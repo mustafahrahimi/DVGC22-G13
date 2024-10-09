@@ -14,7 +14,6 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -26,8 +25,10 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.goldenyearsdemo.R
 import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.customComposable.AddActivityDialog
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
+import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 
 @Composable
@@ -36,7 +37,7 @@ fun BottomNavigationBar(navController: NavController) {
     var addButtonClicked by remember { mutableStateOf(false) }
 
     NavigationBar(
-        containerColor = Color.White,
+        containerColor = primaryWhite,
         contentColor = primaryGrey
     ) {
         NavigationBarItem(
@@ -93,9 +94,7 @@ fun BottomNavigationBar(navController: NavController) {
             selected = false,
             onClick = {
                 addButtonClicked = true
-                navController.navigate(AppRoutes.MOOD_PAGE) {
-                    popUpTo(AppRoutes.HOME) { inclusive = false }
-                }
+                navController.navigate(AppRoutes.GOAL_ACTIVITY_SETUP_PAGE)
             }
         )
         NavigationBarItem(
@@ -115,9 +114,9 @@ fun BottomNavigationBar(navController: NavController) {
         NavigationBarItem(
             icon = {
                 Icon(
-                    Icons.Default.Settings,
+                    painter = painterResource(id = R.drawable.user_check_solid),
                     contentDescription = "Settings",
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(26.dp),
                     tint = if (currentRoute == AppRoutes.SETTINGS) primaryGreen else primaryGrey
                 )
             },
@@ -130,4 +129,6 @@ fun BottomNavigationBar(navController: NavController) {
         )
     }
 }
+
+// TODO: Fix the unnecessary back navigation
 
