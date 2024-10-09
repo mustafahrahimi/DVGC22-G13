@@ -24,7 +24,6 @@ import com.example.goldenyearsdemo.ui.customComposable.AuthenticationDialog
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryGrey
-import com.example.goldenyearsdemo.ui.theme.primaryRed
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 
 @Composable
@@ -202,3 +201,4 @@ fun SignInPage(
 fun forgetMyData(forgetMe: Boolean): Boolean {
     return forgetMe
 }
+

@@ -37,12 +37,9 @@ class AuthRepository {
                 try {
                     currentUser.sendEmailVerification().await()
 
-                    var isVerified = false
-
                     while (!currentUser.isEmailVerified)  {
                         currentUser.reload().await()
-                        isVerified = currentUser.isEmailVerified
-                        if (isVerified) {
+                        if (currentUser.isEmailVerified) {
                             break
                         }
                         delay(3000)

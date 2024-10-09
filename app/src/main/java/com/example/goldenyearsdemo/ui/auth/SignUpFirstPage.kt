@@ -1,7 +1,5 @@
 package com.example.goldenyearsdemo.ui.auth
 
-import android.util.Log
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
@@ -129,7 +126,7 @@ fun SignUpFirstPage(
                 onValueChange = {
                     input ->
                     password = input
-                    isPasswordValid = validPassword(input)
+                    isPasswordValid = isPasswordValid(input)
                 },
                 isPasswordVisible = isPasswordVisible,
                 onTogglePasswordVisibility = { isPasswordVisible = !isPasswordVisible }
@@ -175,7 +172,16 @@ fun SignUpFirstPage(
             // Continue Button
             AppButton(
                 onClick = {
-                    signUpViewModel.createAuthUser(email, password)
+                    if (
+                        isEmailValid &&
+                        isPasswordValid &&
+                        arePasswordsMatched(password, confirmPassword)
+                    )  {
+                        signUpViewModel.createNewUser(email, password)
+                    } else {
+                        isDataFilledCorrectly = false
+                        showAppAlertDialog = true
+                    }
                 },
                 text = "CONTINUE",
             )
@@ -208,10 +214,9 @@ fun SignUpFirstPage(
                 }
             }
 
-
             if (!isDataFilledCorrectly) {
-                val dialogMessage: String = "Please make sure each filed is " +
-                                            "completed correctly before proceeding."
+                val dialogMessage: String = "Please ensure all fields " +
+                                            "are filled out correctly before proceeding."
                 AppAlertDialog(
                     showDialog = showAppAlertDialog,
                     title = "!",
@@ -227,10 +232,17 @@ fun SignUpFirstPage(
     }
 }
 
-fun validPassword(password: String): Boolean {
-    return password.length >= 6
+
+fun isEmailValid(email: String): Boolean {
+    return email.isNotEmpty() && android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
 }
 
+fun isPasswordValid(password: String): Boolean {
+    return password.isNotEmpty() && password.length >= 6
+}
 
-
-
+fun arePasswordsMatched(email: String, confirmEmail: String): Boolean {
+    return  email.isNotEmpty() &&
+            confirmEmail.isNotEmpty() &&
+            email == confirmEmail
+}

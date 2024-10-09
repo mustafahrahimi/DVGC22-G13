@@ -1,24 +1,44 @@
 package com.example.goldenyearsdemo.ui.customComposable
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.auth.AuthState
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
@@ -30,6 +50,7 @@ import com.example.goldenyearsdemo.ui.theme.primaryWhite
 @Composable
 fun AppAlertDialog(
     showDialog: Boolean,
+    showDismissButton: Boolean = false,
     title: String = "!",
     message: String,
     confirmButtonText: String,
@@ -49,15 +70,15 @@ fun AppAlertDialog(
                         fontFamily = poppinsFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 36.sp,
-                        color = if (title == "!")  primaryRed else primaryGreen
+                        color = if (title == "!" || title == "😔")  primaryRed else primaryGreen
                     )
                 }
             },
             text = {
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 8.dp, end = 8.dp),
+                        .fillMaxWidth(),
+                        //.padding(start = 4.dp, end = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
@@ -75,7 +96,7 @@ fun AppAlertDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    colors = if (title == "!") ButtonDefaults.buttonColors(containerColor = primaryRed)
+                    colors = if (title == "!" || title == "😔") ButtonDefaults.buttonColors(containerColor = primaryRed)
                              else ButtonDefaults.buttonColors(containerColor = primaryGreen),
                     shape = RoundedCornerShape(8.dp),
                 ) {
@@ -84,9 +105,28 @@ fun AppAlertDialog(
                         fontFamily = poppinsFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
-                        color = Color.White
+                        color = primaryWhite
                     )
                 }
+            },
+            dismissButton =  {
+               if (showDismissButton) {
+                   TextButton(
+                       onClick = { onDismiss() },
+                       modifier = Modifier
+                   ) {
+                       Text(
+                           text = "CANCEL",
+                           fontFamily = poppinsFontFamily,
+                           fontWeight = FontWeight.Bold,
+                           fontSize = 16.sp,
+                           color = primaryTextBlack,
+                           modifier = Modifier
+                               .fillMaxWidth()
+                               .wrapContentSize(Alignment.Center)
+                       )
+                   }
+               }
             },
             containerColor = primaryWhite
         )
@@ -113,7 +153,7 @@ fun AuthenticationDialog(
                         fontFamily = poppinsFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 24.sp,
-                        color = primaryGreen
+                        color = if (authState is AuthState.Error) primaryRed else primaryGreen
                     )
                 }
             },
@@ -143,7 +183,9 @@ fun AuthenticationDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                    colors =
+                    if (authState is AuthState.Error) ButtonDefaults.buttonColors(containerColor = primaryRed)
+                    else ButtonDefaults.buttonColors(containerColor = primaryGreen),
                     shape = RoundedCornerShape(8.dp),
                 ) {
                     Text(
@@ -163,6 +205,51 @@ fun AuthenticationDialog(
 @Composable
 fun AddActivityDialog(
     navController: NavController,
-    navigationRoute: String,) {
+    showDialog: Boolean,
+    leftButtonText: String,
+    rightButtonText: String,
+    onLeftButtonClick: () -> Unit,
+    onRightButtonClick: () -> Unit
+) {
+    if (showDialog) {
+        Dialog(
+            onDismissRequest = { }
+        ) {
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = Color.White,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp)
+                        .fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
 
+                    AppCloseButton(
+                        onClick = { navController.navigate(AppRoutes.HOME) }
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    AppButton(
+                        onClick = {
+                            onLeftButtonClick()
+                        },
+                        text = leftButtonText,
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    AppButton(
+                        onClick = {
+                            onRightButtonClick()
+                        },
+                        text = rightButtonText
+                    )
+                }
+            }
+        }
+    }
 }
+

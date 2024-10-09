@@ -26,7 +26,7 @@ class SignUpViewModel : ViewModel() {
     var dateOfBirth by mutableStateOf("")
     var identity by mutableStateOf("")
 
-    fun createAuthUser(email: String, password: String) {
+    fun createNewUser(email: String, password: String) {
         viewModelScope.launch {
             _signUpState.value = AuthState.Loading
 
@@ -47,19 +47,19 @@ class SignUpViewModel : ViewModel() {
     }
 
     fun createUserData(
-        testfullName: String,
-        testcontactNumber: String,
-        testdateOfBirth: String,
-        testidentity: String
+        fullName: String,
+        contactNumber: String,
+        dateOfBirth: String,
+        identity: String
     ) {
         _signUpState.value = AuthState.Loading
 
         val userModel = User(authRepository.getUserId())
 
-        userModel.updateAttribute("name", testfullName)
-        userModel.updateAttribute("date_of_birth", testdateOfBirth)
-        userModel.updateAttribute("contact_number", testcontactNumber)
-        userModel.updateAttribute("gender", testidentity)
+        userModel.updateAttribute("name", fullName)
+        userModel.updateAttribute("date_of_birth", dateOfBirth)
+        userModel.updateAttribute("contact_number", contactNumber)
+        userModel.updateAttribute("gender", identity)
 
         userModel.save(
             onSuccess = {
