@@ -1,4 +1,4 @@
-package com.example.goldenyearsdemo.ui.auth
+package com.example.goldenyearsdemo.ui.auth.models
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

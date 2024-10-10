@@ -9,13 +9,13 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.example.goldenyearsdemo.ui.auth.AuthViewModel
+import com.example.goldenyearsdemo.ui.auth.models.AuthViewModel
 import com.example.goldenyearsdemo.ui.auth.ConfirmEmailPage
 import com.example.goldenyearsdemo.ui.auth.ForgotPasswordPage
 import com.example.goldenyearsdemo.ui.auth.SignInPage
 import com.example.goldenyearsdemo.ui.auth.SignUpSecondPage
 import com.example.goldenyearsdemo.ui.auth.SignUpFirstPage
-import com.example.goldenyearsdemo.ui.auth.SignUpViewModel
+import com.example.goldenyearsdemo.ui.auth.models.SignUpViewModel
 import com.example.goldenyearsdemo.ui.auth.TermsOfServicePage
 import com.example.goldenyearsdemo.ui.cover.CoverPage
 import com.example.goldenyearsdemo.ui.home.CreateNewActivity
@@ -24,8 +24,10 @@ import com.example.goldenyearsdemo.ui.home.GoalActivitySetupPage
 import com.example.goldenyearsdemo.ui.home.DashboardPage
 import com.example.goldenyearsdemo.ui.home.HomePage
 import com.example.goldenyearsdemo.ui.home.LeaderboardPage
+import com.example.goldenyearsdemo.ui.home.Mood
 import com.example.goldenyearsdemo.ui.home.MoodPage
 import com.example.goldenyearsdemo.ui.home.SettingsPage
+import com.example.goldenyearsdemo.ui.home.models.MoodViewModel
 
 object AppRoutes {
     const val COVER = "cover"
@@ -52,7 +54,8 @@ object AppRoutes {
 fun AppNavigation(navController: NavHostController) {
 
     val authViewModel: AuthViewModel = AuthViewModel()
-    val signUpViewModel: SignUpViewModel = viewModel()
+    val signUpViewModel: SignUpViewModel = SignUpViewModel()
+    val moodViewModel: MoodViewModel = MoodViewModel()
 
     val appStartPage = if (authViewModel.isUserAuthenticated()) AppRoutes.HOME_PAGES else AppRoutes.COVER
 
@@ -89,7 +92,7 @@ fun AppNavigation(navController: NavHostController) {
 
         navigation(startDestination = AppRoutes.MOOD_PAGE, route = AppRoutes.HOME_PAGES) {
             composable(AppRoutes.MOOD_PAGE) {
-                MoodPage(navController = navController)
+                MoodPage(navController = navController, moodViewModel = moodViewModel)
             }
             composable(AppRoutes.SETTINGS) {
                 SettingsPage(navController = navController)

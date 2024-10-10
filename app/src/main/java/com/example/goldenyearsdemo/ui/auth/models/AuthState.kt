@@ -1,4 +1,4 @@
-package com.example.goldenyearsdemo.ui.auth
+package com.example.goldenyearsdemo.ui.auth.models
 
 sealed class AuthState {
     data object Idle : AuthState()

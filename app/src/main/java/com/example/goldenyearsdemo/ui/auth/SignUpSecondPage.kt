@@ -35,6 +35,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.auth.models.AuthState
+import com.example.goldenyearsdemo.ui.auth.models.AuthViewModel
+import com.example.goldenyearsdemo.ui.auth.models.SignUpViewModel
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
 import com.example.goldenyearsdemo.ui.customComposable.AppButton
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField

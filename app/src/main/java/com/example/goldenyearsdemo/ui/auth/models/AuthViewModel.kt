@@ -1,4 +1,4 @@
-package com.example.goldenyearsdemo.ui.auth
+package com.example.goldenyearsdemo.ui.auth.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -28,7 +28,8 @@ class AuthViewModel() : ViewModel() {
                 if (user != null) {
                     _signInState.value = AuthState.Success
                 } else {
-                    _signInState.value = AuthState.Error("Please check your credentials and try again.")
+                    _signInState.value =
+                        AuthState.Error("Please check your credentials and try again.")
                 }
             } catch (e: Exception) {
                 _signInState.value = AuthState.Error(e.message ?: "Unknown error")
@@ -46,8 +47,8 @@ class AuthViewModel() : ViewModel() {
                     _signUpState.value = AuthState.Success
                 } else {
                     _signUpState.value = AuthState.Error(
-                            "Account creation failed. \nPlease ensure " +
-                            "that all fields are completed properly."
+                        "Account creation failed. \nPlease ensure " +
+                                "that all fields are completed properly."
                     )
                 }
             } catch (e: Exception) {

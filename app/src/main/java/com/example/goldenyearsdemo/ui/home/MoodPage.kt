@@ -34,6 +34,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -54,8 +56,11 @@ import androidx.navigation.NavController
 import com.example.goldenyearsdemo.data.models.User
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.auth.models.AuthState
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
 import com.example.goldenyearsdemo.ui.customComposable.AppCloseButton
+import com.example.goldenyearsdemo.ui.home.models.MoodState
+import com.example.goldenyearsdemo.ui.home.models.MoodViewModel
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryRed
@@ -65,9 +70,24 @@ import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun MoodPage(navController: NavController) {
+fun MoodPage(navController: NavController, moodViewModel: MoodViewModel) {
     val authRepo: AuthRepository = AuthRepository()
     val userModel: User = remember { User(authRepo.getUserId()) }
+
+    val moodState by moodViewModel.moodState.collectAsState()
+
+
+    LaunchedEffect(moodState) {
+        when (moodState) {
+            is MoodState.Success -> {
+                /*navController.navigate(AppRoutes.HOME) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                }
+                 */
+            }
+            else -> { /* Idle and Error state cases handled separately below */ }
+        }
+    }
 
     Scaffold(
         Modifier.padding(top = 36.dp),
@@ -80,9 +100,9 @@ fun MoodPage(navController: NavController) {
                     .background(primaryWhite)
             ) {
                 HeaderSection(navController = navController, userModel = userModel)
-                MoodSelection(navController = navController)
+                MoodSelection(navController = navController, moodViewModel = moodViewModel)
                 Spacer(modifier = Modifier.padding(24.dp))
-                MoodInputSection(navController = navController)
+                MoodInputSection(navController = navController, moodViewModel = moodViewModel)
             }
         }
     )
@@ -108,10 +128,9 @@ val moods = listOf(
 )
 
 @Composable
-fun MoodSelection(navController: NavController) {
+fun MoodSelection(navController: NavController, moodViewModel: MoodViewModel) {
 
-    val scores = remember { mutableStateListOf<Int>() }
-    val score by remember { mutableIntStateOf(0) }
+    var score by remember { mutableIntStateOf(0) }
 
     Column(
         modifier = Modifier
@@ -148,20 +167,7 @@ fun MoodSelection(navController: NavController) {
             items(moods) { mood ->
                 MoodIcon(
                     mood = mood,
-                    onClick = { scores.add(mood.score) }
-                )
-            }
-        }
-
-        Row (
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            scores.forEach { item ->
-                Spacer(modifier = Modifier.padding(4.dp))
-                Text(
-                    text = item.toString(),
-                    color = primaryTextBlack,
-                    fontSize = 20.sp
+                    onClick = { moodViewModel.setMood(mood.score)}
                 )
             }
         }
@@ -194,8 +200,9 @@ fun MoodIcon(mood: Mood, onClick: (Int) -> Unit) {
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun MoodInputSection(navController: NavController) {
+fun MoodInputSection(navController: NavController, moodViewModel: MoodViewModel) {
     var moodMessage by remember { mutableStateOf("") }
     var showDialog by remember { mutableStateOf(false) }
 
@@ -252,7 +259,8 @@ fun MoodInputSection(navController: NavController) {
         ) {
             Button(
                 onClick = {
-                    showDialog = true
+                    //showDialog = true
+                    moodViewModel.save(moodMessage)
                 },
                 shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),

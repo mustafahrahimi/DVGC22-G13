@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 open class BaseModel(
     private val docId: String? = null,
-    private val collection: String? = null
+    val collection: String
 ) {
     // StateFlow to hold document attributes
     private val _attributes = MutableStateFlow<MutableMap<String, Any?>>(mutableMapOf())
@@ -20,7 +20,7 @@ open class BaseModel(
 
     // Function to load data from Firestore
     private fun loadDataFromFirestore() {
-        if (collection != null && docId != null) {
+        if (docId != null) {
             Firebase.firestore.collection(collection)
                 .document(docId)
                 .get()
@@ -43,21 +43,21 @@ open class BaseModel(
 
     // Function to save the local changes to Firestore
     fun save(onSuccess: () -> Unit = {}, onFailure: (Exception) -> Unit = {}) {
-        if (collection != null && docId != null) {
-            val documentReference = Firebase.firestore.collection(collection).document(docId)
+        val documentReference =
+            if (docId != null)
+                Firebase.firestore.collection(collection).document(docId)
+            else
+                Firebase.firestore.collection(collection).document()
 
-            // Save the attributes to Firestore
-            documentReference.set(_attributes.value)
-                .addOnSuccessListener {
-                    loadDataFromFirestore()
-                    onSuccess()
-                }
-                .addOnFailureListener { exception ->
-                    Log.e("BaseModel", "Error writing document: ", exception)
-                    onFailure(exception)
-                }
-        } else {
-            Log.e("BaseModel", "Collection or Document ID is null. Cannot save.")
-        }
+        // Save the attributes to Firestore
+        documentReference.set(_attributes.value)
+            .addOnSuccessListener {
+                loadDataFromFirestore()
+                onSuccess()
+            }
+            .addOnFailureListener { exception ->
+                Log.e("BaseModel", "Error writing document: ", exception)
+                onFailure(exception)
+            }
     }
 }
