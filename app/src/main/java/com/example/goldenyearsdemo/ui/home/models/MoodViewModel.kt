@@ -56,6 +56,10 @@ class MoodViewModel {
     }
 
 
+    fun resetState() {
+        _moodState.value = MoodState.Idle
+    }
+
     @RequiresApi(Build.VERSION_CODES.O)
     private fun getCurrentTime(): String {
         val formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd")

@@ -80,10 +80,10 @@ fun MoodPage(navController: NavController, moodViewModel: MoodViewModel) {
     LaunchedEffect(moodState) {
         when (moodState) {
             is MoodState.Success -> {
-                /*navController.navigate(AppRoutes.HOME) {
+                moodViewModel.resetState()
+                navController.navigate(AppRoutes.HOME) {
                     popUpTo(navController.graph.startDestinationId) { inclusive = true }
                 }
-                 */
             }
             else -> { /* Idle and Error state cases handled separately below */ }
         }
