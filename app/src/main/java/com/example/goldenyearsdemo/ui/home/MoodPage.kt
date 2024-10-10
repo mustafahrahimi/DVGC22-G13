@@ -176,17 +176,21 @@ fun MoodSelection(navController: NavController, moodViewModel: MoodViewModel) {
 
 @Composable
 fun MoodIcon(mood: Mood, onClick: (Int) -> Unit) {
+
+    var moodClicked by remember { mutableStateOf(false) }
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .padding(8.dp)
             .clickable {
                 onClick(mood.score)
+                moodClicked = !moodClicked
             }
     ) {
         Text(
             text = mood.emoji,
-            fontSize = 30.sp
+            fontSize = if (moodClicked) 42.sp else 30.sp,
         )
         Text(
             text = mood.name,
@@ -213,7 +217,7 @@ fun MoodInputSection(navController: NavController, moodViewModel: MoodViewModel)
         horizontalAlignment = Alignment.Start
     ) {
         Text(
-            text = "What affects your mood in one word?",
+            text = "Describe how you feel today!",
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             fontFamily = poppinsFontFamily,

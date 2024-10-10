@@ -74,6 +74,7 @@ import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
+import kotlin.math.round
 
 @Composable
 fun AppTextField(
@@ -442,7 +443,7 @@ fun TypePeriodIcon(
 
 @Composable
 fun CircularProgressWithPercentage(
-    percentage: Int,
+    percentage: Float,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -457,14 +458,14 @@ fun CircularProgressWithPercentage(
             strokeWidth = 12.dp,
         )
         CircularProgressIndicator(
-            progress = { percentage / 100f },
+            progress = { percentage },
             modifier = modifier
                 .size(116.dp),
             color = primaryGreen,
             strokeWidth = 12.dp,
         )
         Text(
-            text = "$percentage%",
+            text = "${(percentage *  100).toInt()}%",
             fontFamily = poppinsFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 22.sp,
@@ -491,7 +492,7 @@ fun ProgressBox(completedHabits: Int, totalHabits: Int) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             CircularProgressWithPercentage(
-                percentage = 60,
+                percentage = (completedHabits.toFloat() / totalHabits),
             )
 
             Spacer(modifier = Modifier.height(8.dp))
