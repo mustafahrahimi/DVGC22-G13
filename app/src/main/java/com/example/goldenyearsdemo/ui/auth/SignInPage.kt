@@ -17,6 +17,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.auth.models.AuthState
+import com.example.goldenyearsdemo.ui.auth.models.AuthViewModel
 import com.example.goldenyearsdemo.ui.customComposable.AppButton
 import com.example.goldenyearsdemo.ui.customComposable.AppPasswordField
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField
