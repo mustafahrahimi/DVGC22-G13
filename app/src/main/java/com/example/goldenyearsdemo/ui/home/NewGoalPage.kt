@@ -1,5 +1,7 @@
 package com.example.goldenyearsdemo.ui.home
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,21 +35,38 @@ import com.example.goldenyearsdemo.ui.customComposable.AppCloseButton
 import com.example.goldenyearsdemo.ui.customComposable.AppReturnButton
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField
 import com.example.goldenyearsdemo.ui.customComposable.PeriodInputField
+import com.example.goldenyearsdemo.ui.home.models.GoalState
+import com.example.goldenyearsdemo.ui.home.models.GoalViewModel
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun CreateNewGoal(
     navController: NavController,
-    authViewModel: AuthViewModel = viewModel()
+    authViewModel: AuthViewModel = viewModel(),
+    goalViewModel: GoalViewModel = GoalViewModel()
 ) {
     var showDialog by remember { mutableStateOf(false) }
     var goalDescription by remember { mutableStateOf("") }
     var goalDuration by remember { mutableStateOf("") }
-    var frequency by remember { mutableStateOf("1X") }
+    //var frequency by remember { mutableStateOf("1X") }
     var period by remember { mutableStateOf("Daily") }
+
+    val goalState by goalViewModel.goalState.collectAsState()
+
+    LaunchedEffect(goalState) {
+        when (goalState) {
+            is GoalState.Success -> {
+                goalViewModel.resetState()
+                navController.navigate(AppRoutes.HOME) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                }
+            } else -> { /* Handle rest of states */}
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -118,7 +139,7 @@ fun CreateNewGoal(
             Spacer(modifier = Modifier.height(24.dp))
             AppButton(
                 onClick = {
-                    showDialog = true
+                    goalViewModel.save(goalDuration.toInt(), goalDescription, period)
                 },
                 text = "CREATE NEW GOAL"
             )

@@ -1,6 +1,8 @@
 package com.example.goldenyearsdemo.data.models
 
-import android.util.Log
+import android.os.Build
+import androidx.annotation.RequiresApi
+import com.example.goldenyearsdemo.utils.Utils
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 
@@ -10,12 +12,12 @@ class MoodLog(docId: String? = null) : BaseModel(docId, "mood_logs") {
 
         val collection = "mood_logs"
 
-        fun getLogs(date: String, user_id: String, onResult: (Map.Entry<String, Map<String, Any>>?) -> Unit, onFailure: (Exception) -> Unit) {
-            val ref = Firebase.firestore.collection(collection)
-            val query = ref.whereEqualTo("date", date)
+        @RequiresApi(Build.VERSION_CODES.O)
+        fun getTodayLog(date: String, user_id: String, onResult: (Map.Entry<String, Map<String, Any>>?) -> Unit, onFailure: (Exception) -> Unit) {
+            Firebase.firestore.collection(collection)
+                .whereEqualTo("date", Utils.convertStringToTimestamp(date))
                 .whereEqualTo("user_id", user_id)
-
-            query.get()
+                .get()
                 .addOnSuccessListener { documents ->
                     // Collect all documents into a list of maps
                     val documentList = documents.associate { document->

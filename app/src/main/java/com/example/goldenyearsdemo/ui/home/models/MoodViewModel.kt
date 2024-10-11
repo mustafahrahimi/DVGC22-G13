@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.annotation.RequiresApi
 import com.example.goldenyearsdemo.data.models.MoodLog
 import com.example.goldenyearsdemo.data.repository.AuthRepository
+import com.example.goldenyearsdemo.utils.Utils
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.time.LocalDateTime
@@ -26,7 +27,7 @@ class MoodViewModel {
     @RequiresApi(Build.VERSION_CODES.O)
     fun save(msg: String) {
         var moodLogModel: MoodLog
-        MoodLog.getLogs(getCurrentTime(), authRepo.getUserId(),
+        MoodLog.getTodayLog(Utils.getCurrentTime(), authRepo.getUserId(),
             onResult = { documentList ->
                 // Handle the returned list of documents
                 if (documentList != null ) {
@@ -34,7 +35,7 @@ class MoodViewModel {
                 } else {
                     moodLogModel = MoodLog()
                 }
-                moodLogModel.updateAttribute("date", getCurrentTime())
+                moodLogModel.updateAttribute("date", Utils.convertStringToTimestamp(Utils.getCurrentTime()))
                 moodLogModel.updateAttribute("log", msg)
                 moodLogModel.updateAttribute("value", this._selectedMood)
                 moodLogModel.updateAttribute("user_id", authRepo.getUserId())
@@ -58,11 +59,5 @@ class MoodViewModel {
 
     fun resetState() {
         _moodState.value = MoodState.Idle
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    private fun getCurrentTime(): String {
-        val formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd")
-        return LocalDateTime.now().format(formatter)
     }
 }

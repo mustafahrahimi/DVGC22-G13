@@ -1,5 +1,7 @@
 package com.example.goldenyearsdemo.ui.home
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,16 +36,20 @@ import com.example.goldenyearsdemo.ui.customComposable.AppReturnButton
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField
 import com.example.goldenyearsdemo.ui.customComposable.PeriodInputField
 import com.example.goldenyearsdemo.ui.customComposable.TypeInputField
+import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
+import com.example.goldenyearsdemo.ui.home.models.GoalState
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun CreateNewActivity(
     navController: NavController,
-    authViewModel: AuthViewModel = viewModel()
+    authViewModel: AuthViewModel = viewModel(),
+    activityViewModel: ActivityViewModel = ActivityViewModel()
 ) {
     var showDialog by remember { mutableStateOf(false) }
     var activityDescription by remember { mutableStateOf("") }
@@ -49,6 +57,21 @@ fun CreateNewActivity(
     var activityType by remember { mutableStateOf("Social") }
     var frequency by remember { mutableStateOf("1X") }
     var period by remember { mutableStateOf("Daily") }
+
+    val activityState by activityViewModel.activityState.collectAsState()
+
+    LaunchedEffect(activityState) {
+        when(activityState) {
+            is GoalState.Success -> {
+                activityViewModel.resetState()
+                navController.navigate(AppRoutes.HOME) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                }
+            } else -> {
+                /* Handle error loading... */
+            }
+        }
+    }
 
     Surface(
         modifier = Modifier
@@ -129,7 +152,7 @@ fun CreateNewActivity(
             Spacer(modifier = Modifier.height(24.dp))
             AppButton(
                 onClick = {
-                    showDialog = true
+                    activityViewModel.save(activityDescription, activityDuration, activityType, period)
                 },
                 text = "PLAN NEW ACTIVITY"
             )

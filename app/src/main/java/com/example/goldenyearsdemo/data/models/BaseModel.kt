@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 open class BaseModel(
-    private val docId: String? = null,
-    val collection: String
+    val docId: String? = null,
+    private val collection: String
 ) {
     // StateFlow to hold document attributes
     private val _attributes = MutableStateFlow<MutableMap<String, Any?>>(mutableMapOf())
@@ -39,6 +39,10 @@ open class BaseModel(
 
     fun updateAttribute(key: String, value: Any?) {
         _attributes.value[key] = value
+    }
+
+    fun getAttribute(key: String): Any? {
+        return _attributes.value[key]
     }
 
     // Function to save the local changes to Firestore

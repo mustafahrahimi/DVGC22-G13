@@ -1,5 +1,7 @@
 package com.example.goldenyearsdemo.ui.customComposable
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +46,7 @@ import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,6 +68,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.goldenyearsdemo.R
+import com.example.goldenyearsdemo.data.models.Activity
+import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryButtonGrey
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
@@ -637,16 +642,18 @@ fun GoalActivityComponentBox(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
-fun ActivityFocusList() {
-    var habitNames by remember { mutableStateOf(listOf<String>()) }
+fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
+
+    val habitNames by remember { homeViewModel.activities }
     var showAllHabits by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var habitCompletionStates by remember { mutableStateOf(habitNames.map { false }) }
     var habitToDelete by remember { mutableStateOf("") }
 
     LaunchedEffect(Unit) {
-        habitNames = fetchHabitsFromFirebase()
+        homeViewModel.getActivities()
         habitCompletionStates = habitNames.map { false }
     }
 
@@ -702,34 +709,37 @@ fun ActivityFocusList() {
         )
 
         LazyColumn () {
-            val displayedHabits: MutableList<String> =  if (showAllHabits) habitNames.toMutableList()
+            val displayedHabits: MutableList<Activity> =  if (showAllHabits) habitNames.toMutableList()
                                                         else habitNames.take(6).toMutableList()
+            if (displayedHabits.isNotEmpty()) {
+                items(displayedHabits.size) { index ->
+                    val activityModel = displayedHabits[index]
+                    val activity by activityModel.attributes.collectAsState()
 
-            items(displayedHabits.size) { index ->
-                val habitName = displayedHabits[index]
-                var isHabitCompleted by remember { mutableStateOf(habitCompletionStates[index]) }
+                    //var isHabitCompleted by remember { mutableStateOf(habitCompletionStates[index]) }
 
-               Column (
-                   modifier = Modifier.padding(vertical = 0.dp)
-               ) {
-                   GoalActivityComponentBox(
-                       name = habitName,
-                       isHabitCompleted = isHabitCompleted,
-                       onCheckChange = {
-                           isHabitCompleted = it
-                           habitCompletionStates = habitCompletionStates.toMutableList().apply {
-                               set(index, it)
+                   Column (
+                       modifier = Modifier.padding(vertical = 0.dp)
+                   ) {
+                       GoalActivityComponentBox(
+                           name = activity["desc"].toString(),
+                           isHabitCompleted = false,
+                           onCheckChange = {
+                               /*isHabitCompleted = it
+                               habitCompletionStates = habitCompletionStates.toMutableList().apply {
+                                   set(index, it)
+                               }*/
+                           },
+                           onEdit = {
+
+                           },
+                           onDelete = {
+                               showDeleteDialog = true
+                               habitToDelete = activityModel.docId.toString()
                            }
-                       },
-                       onEdit = {
-
-                       },
-                       onDelete = {
-                           showDeleteDialog = true
-                           habitToDelete = habitName
-                       }
-                   )
-               }
+                       )
+                    }
+                }
             }
         }
     }

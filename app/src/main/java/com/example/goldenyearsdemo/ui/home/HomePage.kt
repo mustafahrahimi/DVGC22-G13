@@ -24,7 +24,7 @@ import com.example.goldenyearsdemo.ui.customComposable.ProgressBox
 import com.example.goldenyearsdemo.ui.customComposable.ActivityFocusList
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 
-@RequiresApi(Build.VERSION_CODES.O)
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
 fun HomePage(navController: NavController) {
     val authRepo: AuthRepository = AuthRepository()
