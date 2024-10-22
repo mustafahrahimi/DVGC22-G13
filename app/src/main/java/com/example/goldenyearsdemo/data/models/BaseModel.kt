@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 open class BaseModel(
-    val docId: String? = null,
+    var docId: String? = null,
     private val collection: String
 ) {
     // StateFlow to hold document attributes
@@ -22,7 +22,7 @@ open class BaseModel(
     private fun loadDataFromFirestore() {
         if (docId != null) {
             Firebase.firestore.collection(collection)
-                .document(docId)
+                .document(docId!!)
                 .get()
                 .addOnSuccessListener { result ->
                     // Update the attributes with the loaded data
@@ -49,13 +49,16 @@ open class BaseModel(
     fun save(onSuccess: () -> Unit = {}, onFailure: (Exception) -> Unit = {}) {
         val documentReference =
             if (docId != null)
-                Firebase.firestore.collection(collection).document(docId)
+                Firebase.firestore.collection(collection).document(docId!!)
             else
                 Firebase.firestore.collection(collection).document()
 
         // Save the attributes to Firestore
         documentReference.set(_attributes.value)
             .addOnSuccessListener {
+                if (docId == null) {
+                    docId = documentReference.id
+                }
                 loadDataFromFirestore()
                 onSuccess()
             }

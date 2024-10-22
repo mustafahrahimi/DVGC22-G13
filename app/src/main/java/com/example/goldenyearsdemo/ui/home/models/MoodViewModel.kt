@@ -26,30 +26,17 @@ class MoodViewModel {
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun save(msg: String) {
-        var moodLogModel: MoodLog
-        MoodLog.getTodayLog(Utils.getCurrentTime(), authRepo.getUserId(),
-            onResult = { documentList ->
-                // Handle the returned list of documents
-                if (documentList != null ) {
-                    moodLogModel = MoodLog(documentList.key)
-                } else {
-                    moodLogModel = MoodLog()
-                }
-                moodLogModel.updateAttribute("date", Utils.convertStringToTimestamp(Utils.getCurrentTime()))
-                moodLogModel.updateAttribute("log", msg)
-                moodLogModel.updateAttribute("value", this._selectedMood)
-                moodLogModel.updateAttribute("user_id", authRepo.getUserId())
-                moodLogModel.save(
-                    onSuccess = {
-                        _moodState.value = MoodState.Success
-                    },
-                    onFailure = {
-                        _moodState.value = MoodState.Error("Error creating document in firebase")
-                    }
-                )
+        var moodLogModel = MoodLog()
+        moodLogModel.updateAttribute("date", Utils.convertStringToTimestamp(Utils.getCurrentTime()))
+        moodLogModel.updateAttribute("log", msg)
+        moodLogModel.updateAttribute("value", this._selectedMood)
+        moodLogModel.updateAttribute("user_id", authRepo.getUserId())
+        moodLogModel.save(
+            onSuccess = {
+                _moodState.value = MoodState.Success
             },
-            onFailure = { exception ->
-                Log.w("Firestore", "Error getting documents: ", exception)
+            onFailure = {
+                _moodState.value = MoodState.Error("Error creating document in firebase")
             }
         )
 

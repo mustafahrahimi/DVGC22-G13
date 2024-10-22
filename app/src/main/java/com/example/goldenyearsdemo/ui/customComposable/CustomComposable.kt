@@ -649,12 +649,10 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
     val habitNames by remember { homeViewModel.activities }
     var showAllHabits by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
-    var habitCompletionStates by remember { mutableStateOf(habitNames.map { false }) }
     var habitToDelete by remember { mutableStateOf("") }
 
     LaunchedEffect(Unit) {
         homeViewModel.getActivities()
-        habitCompletionStates = habitNames.map { false }
     }
 
     Card (
@@ -716,8 +714,6 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
                     val activityModel = displayedHabits[index]
                     val activity by activityModel.attributes.collectAsState()
 
-                    //var isHabitCompleted by remember { mutableStateOf(habitCompletionStates[index]) }
-
                    Column (
                        modifier = Modifier.padding(vertical = 0.dp)
                    ) {
@@ -725,10 +721,7 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
                            name = activity["desc"].toString(),
                            isHabitCompleted = false,
                            onCheckChange = {
-                               /*isHabitCompleted = it
-                               habitCompletionStates = habitCompletionStates.toMutableList().apply {
-                                   set(index, it)
-                               }*/
+                               activityModel.complete()
                            },
                            onEdit = {
 

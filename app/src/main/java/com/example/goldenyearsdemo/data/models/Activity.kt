@@ -1,7 +1,10 @@
 package com.example.goldenyearsdemo.data.models
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.example.goldenyearsdemo.data.models.MoodLog.Companion
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.utils.Utils
@@ -9,6 +12,9 @@ import com.google.firebase.Timestamp
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.firestore.util.Util
 import com.google.firebase.ktx.Firebase
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.time.LocalDate
 import kotlin.coroutines.resume
@@ -17,53 +23,115 @@ import kotlin.coroutines.suspendCoroutine
 
 class Activity(docId: String? = null) : BaseModel(docId, "activities"){
 
-    private val log_collection = "activty_logs"
+    private val _logCollection = "activity_logs"
     private val authRepo = AuthRepository()
+
+
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun complete() {
+        CoroutineScope(Dispatchers.Main).launch {
+            attributes.collect { attributes ->
+                if (attributes.isNotEmpty()) {
+                    val activityLogModel = ActivityLog()
+                    activityLogModel.updateAttribute("user_id", authRepo.getUserId())
+                    activityLogModel.updateAttribute(
+                        "date",
+                        Utils.convertStringToTimestamp(Utils.getCurrentTime())
+                    )
+                    activityLogModel.updateAttribute("activity_id", docId)
+                    activityLogModel.updateAttribute("use_leaderboard", attributes["from_template"])
+                    activityLogModel.save()
+                }
+            }
+        }
+    }
+
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     suspend fun isCompletedThisPeriod(): Boolean {
-        val ref = Firebase.firestore.collection(log_collection)
+        val ref = Firebase.firestore.collection(_logCollection)
+        return suspendCoroutine { continuation ->
+            CoroutineScope(Dispatchers.Main).launch {
+                attributes.collect { attributes ->
+                    if (attributes.isNotEmpty()) {
+                        val startDate: Timestamp = when (attributes["type"]) {
+                            "Weekly" -> Utils.getStartOfWeeklyPeriod(attributes["date"] as Timestamp)
+                            "Monthly" -> Utils.getStartOfMonthlyPeriod(attributes["date"] as Timestamp)
+                            else -> Utils.convertStringToTimestamp(Utils.getCurrentTime())
+                        }
 
-        val startDate: Timestamp = when (this.getAttribute("type")) {
-            "Weekly" -> Utils.getStartOfWeeklyPeriod(this.getAttribute("date") as Timestamp)
-            "Monthly" -> Utils.getStartOfMonthlyPeriod(this.getAttribute("date") as Timestamp)
-            else -> Utils.convertStringToTimestamp(Utils.getCurrentTime())
-        }
-
-        return suspendCancellableCoroutine { continuation ->
-            ref.whereEqualTo("user_id", authRepo.getUserId())
-                .whereGreaterThanOrEqualTo("date", startDate)
-                .get()
-                .addOnSuccessListener { documents ->
-                    val documentList = documents.associate { document ->
-                        document.id to document.data
+                        ref.whereEqualTo("user_id", authRepo.getUserId())
+                            .whereEqualTo("activity_id", docId)
+                            .whereGreaterThanOrEqualTo("date", startDate)
+                            .get()
+                            .addOnSuccessListener { documents ->
+                                val documentList = documents.associate { document ->
+                                    document.id to document.data
+                                }
+                                continuation.resume(documentList.isEmpty())
+                            }
+                            .addOnFailureListener { exception ->
+                                continuation.resumeWithException(exception)
+                            }
                     }
-                    // If no documents are found, return false, otherwise true
-                    continuation.resume(documentList.isNotEmpty())
                 }
-                .addOnFailureListener { exception ->
-                    continuation.resumeWithException(exception)
-                }
+            }
         }
     }
 
     companion object {
+
+        val authRepo = AuthRepository()
+
         @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
         suspend fun getAllForCurrentUser(): List<Activity> {
-            return suspendCoroutine { continuation ->
+            return suspendCancellableCoroutine { continuation ->
                 Firebase.firestore.collection("activities")
-                    .whereEqualTo("user_id", AuthRepository().getUserId())
+                    .whereEqualTo("user_id", authRepo.getUserId())
                     .get()
                     .addOnSuccessListener { documents ->
-                        val documentList = documents.map { document ->
-                            Activity(document.id)
+                        CoroutineScope(Dispatchers.Main).launch {
+                            val filteredActivities = documents.mapNotNull { document ->
+                                val activity = Activity(document.id)
+                                if (activity.isCompletedThisPeriod()) {
+                                    activity
+                                } else {
+                                    null
+                                }
+                            }
+                            continuation.resume(filteredActivities)
                         }
-                        continuation.resume(documentList)
                     }
                     .addOnFailureListener { exception ->
                         continuation.resumeWithException(exception)
                     }
             }
+        }
+
+        @RequiresApi(Build.VERSION_CODES.O)
+        fun createFromTemplate(templateModel: Template, onSuccess: () -> Unit = {}) {
+            val activityModel = Activity()
+
+            CoroutineScope(Dispatchers.Main).launch {
+                templateModel.attributes.collect { attributes ->
+                    if (attributes.isNotEmpty()) {
+                        // Now you can safely access the attributes when they are available
+                        activityModel.updateAttribute("desc", attributes["desc"])
+                        activityModel.updateAttribute("goal", attributes["goal"])
+                        activityModel.updateAttribute("type", attributes["type"])
+                        activityModel.updateAttribute("period", attributes["period"])
+                        activityModel.updateAttribute("from_template", true)
+                        activityModel.updateAttribute("xp", attributes["xp"])
+                        activityModel.updateAttribute("user_id", authRepo.getUserId())
+                        activityModel.updateAttribute("date", Utils.convertStringToTimestamp(Utils.getCurrentTime()))
+                        activityModel.save(
+                            onSuccess = { onSuccess() }
+                        )
+                    }
+                }
+            }
+
         }
     }
 }

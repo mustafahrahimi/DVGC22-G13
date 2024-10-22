@@ -1,7 +1,6 @@
 package com.example.goldenyearsdemo.ui.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -9,8 +8,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -136,11 +133,11 @@ fun BottomNavigationBar(navController: NavController) {
     AddActivityDialog(
         onCancel = { showActivityDialog = false },
         showDialog = showActivityDialog,
-        leftButtonText = "Create new goal",
+        leftButtonText = "Create using Template!",
         rightButtonText = "Plan new activity",
         onLeftButtonClick = {
             showActivityDialog = false
-            navController.navigate(AppRoutes.CREATE_NEW_GOAL) {
+            navController.navigate(AppRoutes.CREATE_USING_TEMPLATE) {
                 popUpTo(AppRoutes.HOME)
             }
         },
