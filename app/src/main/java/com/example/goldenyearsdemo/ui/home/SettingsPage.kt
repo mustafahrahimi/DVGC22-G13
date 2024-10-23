@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.customComposable.AccessibilityDialog
 import com.example.goldenyearsdemo.ui.customComposable.AppButton
 import com.example.goldenyearsdemo.ui.customComposable.SettingsTextButton
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
