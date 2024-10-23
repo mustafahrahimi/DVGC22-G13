@@ -13,6 +13,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.navigation.AppRoutes
+import com.example.goldenyearsdemo.ui.auth.models.AuthState
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
 import com.example.goldenyearsdemo.ui.customComposable.AppButton
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField
@@ -34,8 +37,11 @@ import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 
 @Composable
-fun ForgotPasswordPage(navController: NavController) {
-    var email by remember { mutableStateOf("") }
+fun ForgotPasswordPage(
+    forgotPasswordViewModel: ForgotPasswordViewModel,
+    navController: NavController
+) {
+    var email by remember { mutableStateOf(forgotPasswordViewModel.forgotEmail) }
     var isEmailValid by remember { mutableStateOf(true) }
     var showAppAlertDialog by remember { mutableStateOf(false) }
     var submitButtonClicked by remember { mutableStateOf(false) }
@@ -90,6 +96,7 @@ fun ForgotPasswordPage(navController: NavController) {
                 onClick = {
                     submitButtonClicked = true
                     showAppAlertDialog = true
+                    forgotPasswordViewModel.forgotPassword(email)
                 },
                 text = "SUBMIT"
             )
@@ -125,7 +132,7 @@ fun ForgotPasswordPage(navController: NavController) {
                 message = dialogMessage,
                 confirmButtonText = "OK",
                 onConfirm = {
-                    navController.navigate(AppRoutes.SIGN_IN)
+                    navController.navigate(AppRoutes.COVER)
                 },
                 onDismiss = {}
             )

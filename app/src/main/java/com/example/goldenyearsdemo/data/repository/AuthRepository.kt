@@ -72,4 +72,8 @@ class AuthRepository {
         val userId = fireBaseInstance.currentUser!!.uid
         return userId
     }
+
+    fun sendEmailPassword(forgotEmail: String) {
+        fireBaseInstance.sendPasswordResetEmail(forgotEmail)
+    }
 }

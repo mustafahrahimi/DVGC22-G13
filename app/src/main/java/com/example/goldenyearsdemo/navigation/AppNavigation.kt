@@ -12,6 +12,7 @@ import androidx.navigation.navigation
 import com.example.goldenyearsdemo.ui.auth.models.AuthViewModel
 import com.example.goldenyearsdemo.ui.auth.ConfirmEmailPage
 import com.example.goldenyearsdemo.ui.auth.ForgotPasswordPage
+import com.example.goldenyearsdemo.ui.auth.ForgotPasswordViewModel
 import com.example.goldenyearsdemo.ui.auth.SignInPage
 import com.example.goldenyearsdemo.ui.auth.SignUpSecondPage
 import com.example.goldenyearsdemo.ui.auth.SignUpFirstPage
@@ -49,7 +50,7 @@ object AppRoutes {
     const val CREATE_NEW_ACTIVITY = "create_new_activity"
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
 fun AppNavigation(navController: NavHostController) {
 
@@ -58,6 +59,7 @@ fun AppNavigation(navController: NavHostController) {
     val moodViewModel: MoodViewModel = MoodViewModel()
     val goalViewModel: GoalViewModel = GoalViewModel()
     val activityViewModel: ActivityViewModel = ActivityViewModel()
+    val forgotPasswordViewModel  = ForgotPasswordViewModel()
 
     val appStartPage = if (authViewModel.isUserAuthenticated()) AppRoutes.HOME_PAGES else AppRoutes.COVER
 
@@ -84,7 +86,7 @@ fun AppNavigation(navController: NavHostController) {
             }
 
             composable(AppRoutes.FORGOT_PASSWORD) {
-                ForgotPasswordPage(navController = navController)
+                ForgotPasswordPage(navController = navController, forgotPasswordViewModel = forgotPasswordViewModel)
             }
 
             composable(AppRoutes.TERMS_OF_SERVICE) {
