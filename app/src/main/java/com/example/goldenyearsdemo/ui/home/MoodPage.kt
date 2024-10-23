@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -151,10 +152,7 @@ fun MoodSelection(navController: NavController, moodViewModel: MoodViewModel) {
 
         Text(
             text = "How are you feeling today?",
-            fontFamily = poppinsFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 24.sp,
-            color = primaryTextBlack,
+            style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(vertical = 16.dp)
         )
 
@@ -182,7 +180,7 @@ fun MoodIcon(mood: Mood, onClick: (Int) -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .padding(8.dp)
+            .padding(4.dp)
             .clickable {
                 onClick(mood.score)
                 moodClicked = !moodClicked
@@ -190,16 +188,16 @@ fun MoodIcon(mood: Mood, onClick: (Int) -> Unit) {
     ) {
         Text(
             text = mood.emoji,
-            fontSize = if (moodClicked) 42.sp else 30.sp,
+            fontSize = if (moodClicked) 42.sp else 34.sp,
         )
         Text(
-            text = mood.name,
+            text = if (!moodClicked) mood.name else "",
             fontSize = 13.sp,
             fontFamily = poppinsFontFamily,
             color = primaryTextBlack,
             modifier = Modifier
                 .background(color = primaryWhite)
-                .padding(2.dp)
+                .padding(horizontal = 2.dp, vertical = 0.dp)
         )
     }
 }
@@ -218,10 +216,7 @@ fun MoodInputSection(navController: NavController, moodViewModel: MoodViewModel)
     ) {
         Text(
             text = "Describe how you feel today!",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = poppinsFontFamily,
-            color = primaryTextBlack,
+            style = MaterialTheme.typography.titleSmall
         )
 
         Spacer(modifier = Modifier.padding(4.dp))
@@ -249,11 +244,7 @@ fun MoodInputSection(navController: NavController, moodViewModel: MoodViewModel)
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent
             ),
-            textStyle = TextStyle(
-                fontSize = 16.sp,
-                fontFamily = poppinsFontFamily,
-                color = primaryTextBlack,
-            ),
+            textStyle = MaterialTheme.typography.bodySmall
         )
 
         Spacer(modifier = Modifier.padding(6.dp))
@@ -268,18 +259,10 @@ fun MoodInputSection(navController: NavController, moodViewModel: MoodViewModel)
                 },
                 shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
-                modifier = Modifier
-                    .height(38.dp)
-                    .width(94.dp)
             ) {
                 Text(
                     text = "SEND",
-                    style = TextStyle(
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = poppinsFontFamily,
-                        color = primaryWhite,
-                    )
+                    style = MaterialTheme.typography.labelSmall
                 )
             }
         }

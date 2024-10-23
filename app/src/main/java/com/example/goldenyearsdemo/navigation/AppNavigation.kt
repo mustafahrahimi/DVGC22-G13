@@ -18,6 +18,7 @@ import com.example.goldenyearsdemo.ui.auth.SignUpFirstPage
 import com.example.goldenyearsdemo.ui.auth.models.SignUpViewModel
 import com.example.goldenyearsdemo.ui.auth.TermsOfServicePage
 import com.example.goldenyearsdemo.ui.cover.CoverPage
+import com.example.goldenyearsdemo.ui.home.AccessibilityPage
 import com.example.goldenyearsdemo.ui.home.CreateNewActivity
 import com.example.goldenyearsdemo.ui.home.DashboardPage
 import com.example.goldenyearsdemo.ui.home.FromTemplate
@@ -47,11 +48,16 @@ object AppRoutes {
     const val LEADERBOARD = "leaderboard"
     const val CREATE_USING_TEMPLATE = "use_template"
     const val CREATE_NEW_ACTIVITY = "create_new_activity"
+    const val ACCESSIBILITY_PAGE = "accessibility_page"
 }
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
-fun AppNavigation(navController: NavHostController) {
+fun AppNavigation(
+    navController: NavHostController,
+    textSizeToggled: Boolean,
+    onTextSizeToggleChange: (Boolean) -> Unit,
+) {
 
     val authViewModel: AuthViewModel = AuthViewModel()
     val signUpViewModel: SignUpViewModel = SignUpViewModel()
@@ -116,6 +122,13 @@ fun AppNavigation(navController: NavHostController) {
             }
             composable(AppRoutes.CREATE_NEW_ACTIVITY) {
                 CreateNewActivity(navController = navController, activityViewModel = activityViewModel)
+            }
+            composable(AppRoutes.ACCESSIBILITY_PAGE) {
+                AccessibilityPage(
+                    navController = navController,
+                    textSizeToggled = textSizeToggled,
+                    onTextSizeToggleChange = onTextSizeToggleChange
+                )
             }
         }
     }

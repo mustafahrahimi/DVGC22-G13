@@ -2,6 +2,11 @@ package com.example.goldenyearsdemo.ui.home
 
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -96,13 +101,10 @@ fun LeaderboardPage(navController: NavController) {
             ) {
 
                 Text(
-                    text = "Leaderboard",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 36.sp,
-                    fontFamily = poppinsFontFamily,
-                    color = primaryTextBlack,
-                    textAlign = TextAlign.Left
+                    text = "Leaderboard Page",
+                    style = MaterialTheme.typography.bodyLarge
                 )
+
 
                 Spacer(modifier = Modifier.size(30.dp))
 
@@ -169,6 +171,7 @@ fun LeaderboardItem(user: User, rank: Int) {
                     fontFamily = poppinsFontFamily,
                     color = primaryTextBlack
                 )
+
                 Text(
                     text = "${user.value} Points",
                     fontWeight = FontWeight.Normal,
