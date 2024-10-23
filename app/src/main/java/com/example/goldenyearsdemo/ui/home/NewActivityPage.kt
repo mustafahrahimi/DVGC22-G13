@@ -38,6 +38,7 @@ import com.example.goldenyearsdemo.ui.customComposable.PeriodInputField
 import com.example.goldenyearsdemo.ui.customComposable.TypeInputField
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
 import com.example.goldenyearsdemo.ui.home.models.GoalState
+import com.example.goldenyearsdemo.ui.home.models.MoodState
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite

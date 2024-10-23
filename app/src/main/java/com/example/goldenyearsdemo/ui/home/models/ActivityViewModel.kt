@@ -26,7 +26,8 @@ class ActivityViewModel {
         activityModel.updateAttribute("goal", goal)
         activityModel.updateAttribute("type", type)
         activityModel.updateAttribute("period", period)
-
+        activityModel.updateAttribute("from_template", false)
+        activityModel.updateAttribute("xp", 0)
         activityModel.updateAttribute("user_id", authRepo.getUserId())
         activityModel.updateAttribute("date", Utils.convertStringToTimestamp(Utils.getCurrentTime()))
 
