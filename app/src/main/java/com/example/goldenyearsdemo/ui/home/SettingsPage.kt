@@ -46,7 +46,7 @@ fun SettingsPage(navController: NavController) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                Spacer(modifier = Modifier.padding(64.dp))
+                Spacer(modifier = Modifier.padding(100.dp))
 
                 Text(
                     text = "Setting Page",

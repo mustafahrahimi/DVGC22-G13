@@ -61,6 +61,3 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
-
-
