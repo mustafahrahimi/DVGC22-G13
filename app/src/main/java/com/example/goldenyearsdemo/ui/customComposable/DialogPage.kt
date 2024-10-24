@@ -2,6 +2,7 @@ package com.example.goldenyearsdemo.ui.customComposable
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,10 +13,18 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,11 +42,14 @@ import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryRed
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
+import com.example.goldenyearsdemo.ui.theme.secondaryTextBlack
+import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 
 @Composable
 fun AppAlertDialog(
     showDialog: Boolean,
+    showButton: Boolean = true,
     showDismissButton: Boolean = false,
     title: String = "!",
     message: String,
@@ -55,9 +67,7 @@ fun AppAlertDialog(
                 ) {
                     Text(
                         text = title,
-                        fontFamily = poppinsFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 36.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                         color = if (title == "!" || title == "😔")  primaryRed else primaryGreen
                     )
                 }
@@ -71,30 +81,26 @@ fun AppAlertDialog(
                 ) {
                     Text(
                         text = message,
-                        fontFamily = poppinsFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
-                        color = primaryTextBlack
+                        style = MaterialTheme.typography.bodySmall
                     )
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = onConfirm,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp),
-                    colors = if (title == "!" || title == "😔") ButtonDefaults.buttonColors(containerColor = primaryRed)
-                             else ButtonDefaults.buttonColors(containerColor = primaryGreen),
-                    shape = RoundedCornerShape(8.dp),
-                ) {
-                    Text(
-                        text = confirmButtonText,
-                        fontFamily = poppinsFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp,
-                        color = primaryWhite
-                    )
+                if (showButton) {
+                    Button(
+                        onClick = onConfirm,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                        colors = if (title == "!" || title == "😔") ButtonDefaults.buttonColors(containerColor = primaryRed)
+                        else ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                        shape = RoundedCornerShape(8.dp),
+                    ) {
+                        Text(
+                            text = confirmButtonText,
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
                 }
             },
             dismissButton =  {
@@ -105,10 +111,7 @@ fun AppAlertDialog(
                    ) {
                        Text(
                            text = "CANCEL",
-                           fontFamily = poppinsFontFamily,
-                           fontWeight = FontWeight.Bold,
-                           fontSize = 16.sp,
-                           color = primaryTextBlack,
+                           style = MaterialTheme.typography.bodySmall,
                            modifier = Modifier
                                .fillMaxWidth()
                                .wrapContentSize(Alignment.Center)
@@ -138,9 +141,7 @@ fun AuthenticationDialog(
                 ) {
                     Text(
                         text = if (authState is AuthState.Error) titles[0] else titles[1],
-                        fontFamily = poppinsFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 24.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = if (authState is AuthState.Error) primaryRed else primaryGreen
                     )
                 }
@@ -157,10 +158,7 @@ fun AuthenticationDialog(
                     } else if (authState is AuthState.Error) {
                         Text(
                             text = authState.message,
-                            fontFamily = poppinsFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp,
-                            color = primaryTextBlack
+                            style = MaterialTheme.typography.bodySmall
                         )
                     }
                 }
@@ -178,10 +176,7 @@ fun AuthenticationDialog(
                 ) {
                     Text(
                         text = "OK",
-                        fontFamily = poppinsFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp,
-                        color = primaryWhite
+                        style = MaterialTheme.typography.labelSmall
                     )
                 }
             },
@@ -201,7 +196,7 @@ fun AddActivityDialog(
 ) {
     if (showDialog) {
         Dialog(
-            onDismissRequest = { }
+            onDismissRequest = { onCancel() }
         ) {
             Surface(
                 shape = RoundedCornerShape(8.dp),
@@ -246,12 +241,7 @@ fun AddActivityDialog(
                     ) {
                         Text(
                             text = "CANCEL",
-                            style = TextStyle(
-                                fontFamily = poppinsFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 16.sp,
-                                color = primaryTextBlack
-                            )
+                            style = MaterialTheme.typography.bodySmall
                         )
                     }
                 }

@@ -29,6 +29,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,9 +57,20 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
+
             val navController = rememberNavController()
-            Surface(color = primaryWhite) {
-                AppNavigation(navController = navController)
+            var textSizeToggled by remember { mutableStateOf(false) }
+
+            GoldenYearsDemoTheme ( dynamicText = textSizeToggled ) {
+                Surface(color = primaryWhite) {
+                    AppNavigation(
+                        navController = navController,
+                        textSizeToggled = textSizeToggled,
+                        onTextSizeToggleChange = { isToggled ->
+                            textSizeToggled = isToggled
+                        }
+                    )
+                }
             }
         }
     }

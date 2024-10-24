@@ -19,6 +19,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -68,6 +69,7 @@ fun HeaderSection(
         "Renew car insurance",
         "Walk the dog",
     )
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -78,7 +80,7 @@ fun HeaderSection(
             text = getCurrentDate(),
             fontFamily = poppinsFontFamily,
             fontWeight = FontWeight.Medium,
-            fontSize = 12.sp,
+            fontSize = 14.sp,
             color = primaryTextBlack
         )
         Row (
@@ -86,25 +88,15 @@ fun HeaderSection(
         ) {
             Text(
                 text = "Hello, ",
-                fontFamily = poppinsFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 22.sp,
-                color = primaryTextBlack
+                style = MaterialTheme.typography.bodyMedium
             )
             Text(
                 text = "${user["name"]}!",
-                fontFamily = poppinsFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 22.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = primaryGreen
             )
 
             Spacer(modifier = Modifier.weight(1f))
-
-            /*SignOutIcon(
-                onClick = { authRepo.firebaseSignOut() }
-            )
-            Spacer(modifier = Modifier.width(10.dp)) */
 
             if (currentRoute != AppRoutes.MOOD_PAGE) {
                 MoodPageIcon(
@@ -161,8 +153,8 @@ fun NotificationBell(
                     ) {
                         Text(
                             text = notificationCount.toString(),
-                            fontFamily = poppinsFontFamily,
-                            fontSize = 13.sp,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 13.sp
                         )
                     }
                 }
@@ -188,10 +180,7 @@ fun NotificationBell(
                     onClick = { menuExpanded = false },
                     text = { Text(
                         text = message,
-                        fontFamily = poppinsFontFamily,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 16.sp,
-                        color = primaryTextBlack
+                        style = MaterialTheme.typography.bodySmall
                     ) }
                 )
             }

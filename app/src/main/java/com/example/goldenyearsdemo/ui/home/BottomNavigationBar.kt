@@ -46,7 +46,7 @@ fun BottomNavigationBar(navController: NavController) {
                 Icon(
                     Icons.Default.Home,
                     contentDescription = "Home",
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(28.dp),
                     tint = if (currentRoute == AppRoutes.HOME) primaryGreen else primaryGrey
                 )
             },
@@ -62,7 +62,7 @@ fun BottomNavigationBar(navController: NavController) {
                 Icon(
                     painter = painterResource(id = R.drawable.chart_line_solid),
                     contentDescription = "Dashboard",
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(26.dp),
                     tint = if (currentRoute == AppRoutes.DASHBOARD) primaryGreen else primaryGrey
                 )
             },
@@ -88,7 +88,7 @@ fun BottomNavigationBar(navController: NavController) {
                         Icons.Default.AddCircle,
                         contentDescription = "Add",
                         tint = primaryGreen,
-                        modifier = Modifier.size(48.dp)
+                        modifier = Modifier.size(54.dp)
                     )
                 }
             },
@@ -103,7 +103,7 @@ fun BottomNavigationBar(navController: NavController) {
                 Icon(
                     painter = painterResource(id = R.drawable.trophy_solid),
                     contentDescription = "Leaderboard",
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(26.dp),
                     tint = if (currentRoute == AppRoutes.LEADERBOARD) primaryGreen else primaryGrey
                 )
             },
@@ -117,7 +117,7 @@ fun BottomNavigationBar(navController: NavController) {
                 Icon(
                     painter = painterResource(id = R.drawable.user_check_solid),
                     contentDescription = "Settings",
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(28.dp),
                     tint = if (currentRoute == AppRoutes.SETTINGS) primaryGreen else primaryGrey
                 )
             },
@@ -133,7 +133,7 @@ fun BottomNavigationBar(navController: NavController) {
     AddActivityDialog(
         onCancel = { showActivityDialog = false },
         showDialog = showActivityDialog,
-        leftButtonText = "Create using Template!",
+        leftButtonText = "Add standard activity",
         rightButtonText = "Plan new activity",
         onLeftButtonClick = {
             showActivityDialog = false
