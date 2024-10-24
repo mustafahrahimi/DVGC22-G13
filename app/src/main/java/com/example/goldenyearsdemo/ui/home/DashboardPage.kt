@@ -113,7 +113,6 @@ fun FrequencyRow(
     onWeeklyClick: () -> Unit,
     onMonthlyClick: () -> Unit,
 ) {
-
     var dailyClicked by remember { mutableStateOf(false) }
     var weeklyClicked by remember { mutableStateOf(true) }
     var monthlyClicked by remember { mutableStateOf(false) }
