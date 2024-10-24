@@ -45,6 +45,7 @@ fun FromTemplate(
     val templateState by templateViewModel.activityState.collectAsState()
 
     LaunchedEffect(templateState) {
+        templateViewModel.getTemplates()
         when(templateState) {
             is GoalState.Success -> {
                 templateViewModel.resetState()
@@ -53,11 +54,9 @@ fun FromTemplate(
                 }
             }
 
-            is GoalState.Error -> {}
-            is GoalState.Idle -> {
-                templateViewModel.getTemplates()
+            else -> {
+                /* #TODO */
             }
-            is GoalState.Loading -> {}
         }
     }
     /*

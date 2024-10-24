@@ -26,6 +26,7 @@ import com.example.goldenyearsdemo.ui.home.LeaderboardPage
 import com.example.goldenyearsdemo.ui.home.MoodPage
 import com.example.goldenyearsdemo.ui.home.SettingsPage
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
+import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
 import com.example.goldenyearsdemo.ui.home.models.MoodViewModel
 import com.example.goldenyearsdemo.ui.home.models.TemplateViewModel
 
@@ -55,6 +56,7 @@ fun AppNavigation(navController: NavHostController) {
     val authViewModel: AuthViewModel = AuthViewModel()
     val signUpViewModel: SignUpViewModel = SignUpViewModel()
     val moodViewModel: MoodViewModel = MoodViewModel()
+    val homeViewModel = HomeViewModel()
     val activityViewModel: ActivityViewModel = ActivityViewModel()
     val templateViewModel: TemplateViewModel = TemplateViewModel()
     val forgotPasswordViewModel  = ForgotPasswordViewModel()
@@ -100,7 +102,7 @@ fun AppNavigation(navController: NavHostController) {
                 SettingsPage(navController = navController)
             }
             composable(AppRoutes.HOME) {
-                HomePage(navController = navController)
+                HomePage(navController = navController, homeViewModel = homeViewModel)
             }
             composable(AppRoutes.DASHBOARD) {
                 DashboardPage(navController = navController)

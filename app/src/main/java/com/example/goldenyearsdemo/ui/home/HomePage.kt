@@ -19,14 +19,16 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.data.models.User
 import com.example.goldenyearsdemo.data.repository.AuthRepository
+import com.example.goldenyearsdemo.ui.customComposable.ActivityCompletedList
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
 import com.example.goldenyearsdemo.ui.customComposable.ProgressBox
 import com.example.goldenyearsdemo.ui.customComposable.ActivityFocusList
+import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
-fun HomePage(navController: NavController) {
+fun HomePage(navController: NavController, homeViewModel: HomeViewModel) {
     val authRepo: AuthRepository = AuthRepository()
     val userModel: User = remember { User(authRepo.getUserId()) }
 
@@ -44,10 +46,12 @@ fun HomePage(navController: NavController) {
                 HeaderSection(navController  = navController, userModel = userModel)
 
                 Spacer(modifier = Modifier.padding(8.dp))
-                ProgressBox(completedHabits = 3, totalHabits = 5)
+                ProgressBox(homeViewModel)
 
                 Spacer(modifier = Modifier.padding(8.dp))
-                ActivityFocusList()
+                ActivityFocusList(homeViewModel)
+                Spacer(modifier = Modifier.padding(8.dp))
+                ActivityCompletedList(homeViewModel)
             }
         }
     )
