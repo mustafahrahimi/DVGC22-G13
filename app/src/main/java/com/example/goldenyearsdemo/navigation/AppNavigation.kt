@@ -102,6 +102,7 @@ fun AppNavigation(navController: NavHostController) {
                 SettingsPage(navController = navController)
             }
             composable(AppRoutes.HOME) {
+                homeViewModel.reload()
                 HomePage(navController = navController, homeViewModel = homeViewModel)
             }
             composable(AppRoutes.DASHBOARD) {

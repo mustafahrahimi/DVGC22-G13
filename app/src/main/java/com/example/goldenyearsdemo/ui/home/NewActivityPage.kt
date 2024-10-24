@@ -65,9 +65,7 @@ fun CreateNewActivity(
         when(activityState) {
             is GoalState.Success -> {
                 activityViewModel.resetState()
-                navController.navigate(AppRoutes.HOME) {
-                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
-                }
+                showDialog = true
             } else -> {
                 /* Handle error loading... */
             }
@@ -164,7 +162,12 @@ fun CreateNewActivity(
                     title = "😊",
                     confirmButtonText = "OK",
                     onDismiss = { showDialog = false },
-                    onConfirm = { showDialog = false },
+                    onConfirm = {
+                        navController.navigate(AppRoutes.HOME) {
+                            popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                        }
+                        showDialog = false
+                    },
                     message = "Activity is successfully added to your diary."
                 )
             }
