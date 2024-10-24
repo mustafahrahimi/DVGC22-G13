@@ -1,22 +1,16 @@
 package com.example.goldenyearsdemo.data.models
 
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import com.example.goldenyearsdemo.data.models.MoodLog.Companion
 import com.example.goldenyearsdemo.data.repository.AuthRepository
 import com.example.goldenyearsdemo.utils.Utils
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.firestore.util.Util
 import com.google.firebase.ktx.Firebase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
-import java.time.LocalDate
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
@@ -41,6 +35,7 @@ class Activity(docId: String? = null) : BaseModel(docId, "activities"){
                     )
                     activityLogModel.updateAttribute("activity_id", docId)
                     activityLogModel.updateAttribute("use_leaderboard", attributes["from_template"])
+                    activityLogModel.updateAttribute("xp", attributes["xp"])
                     activityLogModel.save()
                 }
             }
@@ -85,7 +80,7 @@ class Activity(docId: String? = null) : BaseModel(docId, "activities"){
         val authRepo = AuthRepository()
 
         @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-        suspend fun getAllForCurrentUser(): List<Activity> {
+        suspend fun getTodoForCurrentUser(): List<Activity> {
             return suspendCancellableCoroutine { continuation ->
                 Firebase.firestore.collection("activities")
                     .whereEqualTo("user_id", authRepo.getUserId())
@@ -95,6 +90,31 @@ class Activity(docId: String? = null) : BaseModel(docId, "activities"){
                             val filteredActivities = documents.mapNotNull { document ->
                                 val activity = Activity(document.id)
                                 if (activity.isCompletedThisPeriod()) {
+                                    activity
+                                } else {
+                                    null
+                                }
+                            }
+                            continuation.resume(filteredActivities)
+                        }
+                    }
+                    .addOnFailureListener { exception ->
+                        continuation.resumeWithException(exception)
+                    }
+            }
+        }
+
+        @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+        suspend fun getCompletedForCurrentUser(): List<Activity> {
+            return suspendCancellableCoroutine { continuation ->
+                Firebase.firestore.collection("activities")
+                    .whereEqualTo("user_id", authRepo.getUserId())
+                    .get()
+                    .addOnSuccessListener { documents ->
+                        CoroutineScope(Dispatchers.Main).launch {
+                            val filteredActivities = documents.mapNotNull { document ->
+                                val activity = Activity(document.id)
+                                if (!activity.isCompletedThisPeriod()) {
                                     activity
                                 } else {
                                     null
@@ -131,7 +151,23 @@ class Activity(docId: String? = null) : BaseModel(docId, "activities"){
                     }
                 }
             }
+        }
 
+        fun delete(docId: String) {
+            // Get a reference to the Firestore collection
+            val ref = Firebase.firestore.collection("activities")
+
+            // Start the deletion process
+            ref.document(docId)
+                .delete()
+                .addOnSuccessListener {
+                    // Action on success
+                    println("Document successfully deleted!")
+                }
+                .addOnFailureListener { e ->
+                    // Handle any errors
+                    println("Error deleting document: $e")
+                }
         }
     }
 }

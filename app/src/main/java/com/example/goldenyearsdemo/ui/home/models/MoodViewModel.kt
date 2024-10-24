@@ -26,7 +26,7 @@ class MoodViewModel {
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun save(msg: String) {
-        var moodLogModel = MoodLog()
+        val moodLogModel = MoodLog()
         moodLogModel.updateAttribute("date", Utils.convertStringToTimestamp(Utils.getCurrentTime()))
         moodLogModel.updateAttribute("log", msg)
         moodLogModel.updateAttribute("value", this._selectedMood)

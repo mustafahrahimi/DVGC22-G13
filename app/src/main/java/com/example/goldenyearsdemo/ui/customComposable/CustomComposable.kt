@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.goldenyearsdemo.R
 import com.example.goldenyearsdemo.data.models.Activity
+import com.example.goldenyearsdemo.ui.home.models.GoalState
 import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryButtonGrey
@@ -79,7 +80,6 @@ import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
-import kotlin.math.round
 
 @Composable
 fun AppTextField(
@@ -480,7 +480,11 @@ fun CircularProgressWithPercentage(
 }
 
 @Composable
-fun ProgressBox(completedHabits: Int, totalHabits: Int) {
+fun ProgressBox(homeViewModel: HomeViewModel) {
+
+    val todos by remember { homeViewModel.activities }
+    val completed by remember { homeViewModel.completedActivities }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -497,13 +501,13 @@ fun ProgressBox(completedHabits: Int, totalHabits: Int) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             CircularProgressWithPercentage(
-                percentage = (completedHabits.toFloat() / totalHabits),
+                percentage = (completed.size.toFloat() / (completed.size + todos.size) ),
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "$completedHabits of $totalHabits habits completed today!",
+                text = "${completed.size} of ${completed.size + todos.size} habits completed today!",
                 fontFamily = poppinsFontFamily,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
@@ -515,7 +519,7 @@ fun ProgressBox(completedHabits: Int, totalHabits: Int) {
 }
 
 @Composable
-fun GoalActivityComponentBox(
+fun TodoActivityComponentBox(
     name: String,
     isHabitCompleted: Boolean,
     onCheckChange: (Boolean) -> Unit,
@@ -529,7 +533,7 @@ fun GoalActivityComponentBox(
 
     Row(
         modifier = Modifier
-            .padding(horizontal = 16.dp ,vertical = 4.dp)
+            .padding(horizontal = 16.dp, vertical = 4.dp)
             .height(50.dp)
             .fillMaxWidth()
             .background(if (isHabitCompleted) secondaryGreen else secondaryWhite),
@@ -642,6 +646,31 @@ fun GoalActivityComponentBox(
     }
 }
 
+@Composable
+fun CompletedActivityComponentBox(
+    name: String,
+) {
+    val isHabitCompleted = true
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .height(50.dp)
+            .fillMaxWidth()
+            .background(if (isHabitCompleted) secondaryGreen else secondaryWhite),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = name,
+            fontFamily = poppinsFontFamily,
+            fontSize = 16.sp,
+            modifier = Modifier.padding(horizontal =  8.dp, vertical = 4.dp),
+            fontWeight = FontWeight.Bold,
+            color = if (isHabitCompleted) primaryGreen else primaryTextBlack
+        )
+    }
+}
+
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
 fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
@@ -651,8 +680,17 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
     var showDeleteDialog by remember { mutableStateOf(false) }
     var habitToDelete by remember { mutableStateOf("") }
 
-    LaunchedEffect(Unit) {
-        homeViewModel.getActivities()
+    val todoState by homeViewModel.todoState.collectAsState()
+
+
+    LaunchedEffect(todoState) {
+        when(todoState) {
+            is GoalState.Reload -> {
+                homeViewModel.getActivities()
+            }
+
+            else -> { /* #TODO */}
+        }
     }
 
     Card (
@@ -717,11 +755,12 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
                    Column (
                        modifier = Modifier.padding(vertical = 0.dp)
                    ) {
-                       GoalActivityComponentBox(
+                       TodoActivityComponentBox(
                            name = activity["desc"].toString(),
                            isHabitCompleted = false,
                            onCheckChange = {
                                activityModel.complete()
+                               homeViewModel.reload()
                            },
                            onEdit = {
 
@@ -744,18 +783,101 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
         message = "Are you sure you want to delete this activity from the list?",
         confirmButtonText = "DELETE",
         onConfirm = {
-
+            Activity.delete(habitToDelete)
             showDeleteDialog = false
+            homeViewModel.reload()
         },
         onDismiss = { showDeleteDialog = false }
     )
 }
 
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+@Composable
+fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
 
-// test func
-suspend fun fetchHabitsFromFirebase(): List<String> {
-    return listOf(
-        "Meditating", "Exercising", "Reading", "Writing", "Jogging",
-        "Cooking", "Reading", "Writing", "Jogging", "Cooking"
-    )
+    val habitNames by remember { homeViewModel.completedActivities }
+    var showAllHabits by remember { mutableStateOf(false) }
+
+    val completedState by homeViewModel.completedState.collectAsState()
+
+
+    LaunchedEffect(completedState) {
+        when(completedState) {
+            is GoalState.Reload -> {
+                homeViewModel.getCompletedActivities()
+            }
+
+            else -> { /* #TODO */}
+        }
+    }
+    Card (
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 100.dp, max = 524.dp)
+            .padding(horizontal = 16.dp, vertical = 24.dp),
+        shape = RoundedCornerShape(0.dp),
+        colors = CardColors(
+            containerColor = primaryWhite,
+            contentColor = primaryTextBlack,
+            disabledContainerColor = primaryWhite,
+            disabledContentColor = primaryTextBlack),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Completed This Period",
+                fontFamily = poppinsFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                color = primaryTextBlack
+            )
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            if (habitNames.size > 5) {
+                TextButton(onClick = { showAllHabits = !showAllHabits }) {
+                    Text(
+                        text = if (showAllHabits) "Show Less" else "Show All",
+                        style = TextStyle(
+                            textDecoration = TextDecoration.Underline,
+                            fontFamily = poppinsFontFamily,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = primaryGreen
+                        ),
+                    )
+                }
+            }
+        }
+
+        HorizontalDivider(
+            modifier = Modifier
+                .padding(horizontal = 18.dp),
+            thickness = 0.4.dp
+        )
+
+        LazyColumn () {
+            val displayedHabits: MutableList<Activity> =  if (showAllHabits) habitNames.toMutableList()
+            else habitNames.take(6).toMutableList()
+            if (displayedHabits.isNotEmpty()) {
+                items(displayedHabits.size) { index ->
+                    val activityModel = displayedHabits[index]
+                    val activity by activityModel.attributes.collectAsState()
+
+                    Column (
+                        modifier = Modifier.padding(vertical = 0.dp)
+                    ) {
+                        CompletedActivityComponentBox(
+                            name = activity["desc"].toString()
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
