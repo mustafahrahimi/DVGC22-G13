@@ -33,6 +33,12 @@ fun getDynamicTypography(textSizeToggled: Boolean): Typography {
             fontSize = 18.sp * scaleFactor,
             color = primaryTextBlack
         ),
+        displaySmall = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 20.sp * scaleFactor,
+            color = primaryTextBlack
+        ),
         labelSmall = TextStyle(
             fontFamily = poppinsFontFamily,
             fontWeight = FontWeight.Bold,

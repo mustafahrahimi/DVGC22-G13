@@ -22,5 +22,5 @@ val secondaryPurple = Color(0xFF8D79F6)
 val primaryTextBlack = Color(0xFF2F2F2F)
 val primaryButtonGrey = Color(0xFF818589)
 val secondaryTextBlack = Color(0xFF6F6F6F)
+val tertiaryTextBlack = Color(0xFFE5E7E9)
 val primaryGrey = Color(0xFF6F6F6F)
-

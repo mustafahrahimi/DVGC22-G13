@@ -903,6 +903,7 @@ fun FrequencyButton(
 ) {
     Button(
         onClick = onClick,
+        contentPadding = PaddingValues(horizontal = 16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = if (buttonClicked) primaryGreen else primaryWhite),
         shape = RoundedCornerShape(2.dp)
     ) {
