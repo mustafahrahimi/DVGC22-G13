@@ -55,14 +55,10 @@ fun FromTemplate(
             }
 
             else -> {
-                /* #TODO */
+                /* TODO */
             }
         }
     }
-    /*
-    LaunchedEffect(templateState) {
-
-    }*/
 
     Surface(
         modifier = Modifier
@@ -86,9 +82,8 @@ fun FromTemplate(
                         if (activity.isNotEmpty()) {
                             Column(
                                 modifier = Modifier
-                                    .padding(vertical = 8.dp) // Adjust padding
+                                    .padding(vertical = 8.dp)
                                     .clickable {
-                                        // Handle the click event here
                                         templateViewModel.createActivity(activityModel.docId.toString())
                                     }
                             ) {

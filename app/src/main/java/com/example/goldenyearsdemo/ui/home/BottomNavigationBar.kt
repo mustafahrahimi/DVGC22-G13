@@ -133,7 +133,7 @@ fun BottomNavigationBar(navController: NavController) {
     AddActivityDialog(
         onCancel = { showActivityDialog = false },
         showDialog = showActivityDialog,
-        leftButtonText = "Create using Template!",
+        leftButtonText = "Add standard activity",
         rightButtonText = "Plan new activity",
         onLeftButtonClick = {
             showActivityDialog = false

@@ -781,15 +781,16 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
 
 
     LaunchedEffect(completedState) {
-        when(completedState) {
+        when (completedState) {
             is GoalState.Reload -> {
                 homeViewModel.getCompletedActivities()
             }
 
-            else -> { /* #TODO */}
+            else -> { /* #TODO */
+            }
         }
     }
-    Card (
+    Card(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 100.dp, max = 524.dp)
@@ -799,7 +800,8 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
             containerColor = primaryWhite,
             contentColor = primaryTextBlack,
             disabledContainerColor = primaryWhite,
-            disabledContentColor = primaryTextBlack),
+            disabledContentColor = primaryTextBlack
+        ),
     ) {
         Row(
             modifier = Modifier
@@ -840,15 +842,16 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
             thickness = 0.4.dp
         )
 
-        LazyColumn () {
-            val displayedHabits: MutableList<Activity> =  if (showAllHabits) habitNames.toMutableList()
-            else habitNames.take(6).toMutableList()
+        LazyColumn() {
+            val displayedHabits: MutableList<Activity> =
+                if (showAllHabits) habitNames.toMutableList()
+                else habitNames.take(6).toMutableList()
             if (displayedHabits.isNotEmpty()) {
                 items(displayedHabits.size) { index ->
                     val activityModel = displayedHabits[index]
                     val activity by activityModel.attributes.collectAsState()
 
-                    Column (
+                    Column(
                         modifier = Modifier.padding(vertical = 0.dp)
                     ) {
                         CompletedActivityComponentBox(
@@ -859,6 +862,8 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
             }
         }
     }
+}
+
 @Composable
 fun SettingsTextButton(
     onClick: () -> Unit,
@@ -915,11 +920,3 @@ fun FrequencyButton(
     }
 }
 
-
-// test func
-suspend fun fetchHabitsFromFirebase(): List<String> {
-    return listOf(
-        "Meditating", "Exercising", "Reading", "Writing", "Jogging",
-        "Cooking", "Reading", "Writing", "Jogging", "Cooking"
-    )
-}
