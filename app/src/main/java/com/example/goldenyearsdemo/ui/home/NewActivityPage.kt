@@ -38,6 +38,7 @@ import com.example.goldenyearsdemo.ui.customComposable.PeriodInputField
 import com.example.goldenyearsdemo.ui.customComposable.TypeInputField
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
 import com.example.goldenyearsdemo.ui.home.models.GoalState
+import com.example.goldenyearsdemo.ui.home.models.MoodState
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
@@ -64,9 +65,7 @@ fun CreateNewActivity(
         when(activityState) {
             is GoalState.Success -> {
                 activityViewModel.resetState()
-                navController.navigate(AppRoutes.HOME) {
-                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
-                }
+                showDialog = true
             } else -> {
                 /* Handle error loading... */
             }
@@ -163,7 +162,12 @@ fun CreateNewActivity(
                     title = "😊",
                     confirmButtonText = "OK",
                     onDismiss = { showDialog = false },
-                    onConfirm = { showDialog = false },
+                    onConfirm = {
+                        navController.navigate(AppRoutes.HOME) {
+                            popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                        }
+                        showDialog = false
+                    },
                     message = "Activity is successfully added to your diary."
                 )
             }

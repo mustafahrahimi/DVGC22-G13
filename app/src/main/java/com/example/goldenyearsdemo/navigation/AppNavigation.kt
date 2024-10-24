@@ -4,7 +4,6 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -20,16 +19,16 @@ import com.example.goldenyearsdemo.ui.auth.models.SignUpViewModel
 import com.example.goldenyearsdemo.ui.auth.TermsOfServicePage
 import com.example.goldenyearsdemo.ui.cover.CoverPage
 import com.example.goldenyearsdemo.ui.home.CreateNewActivity
-import com.example.goldenyearsdemo.ui.home.CreateNewGoal
 import com.example.goldenyearsdemo.ui.home.DashboardPage
+import com.example.goldenyearsdemo.ui.home.FromTemplate
 import com.example.goldenyearsdemo.ui.home.HomePage
 import com.example.goldenyearsdemo.ui.home.LeaderboardPage
-import com.example.goldenyearsdemo.ui.home.Mood
 import com.example.goldenyearsdemo.ui.home.MoodPage
 import com.example.goldenyearsdemo.ui.home.SettingsPage
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
-import com.example.goldenyearsdemo.ui.home.models.GoalViewModel
+import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
 import com.example.goldenyearsdemo.ui.home.models.MoodViewModel
+import com.example.goldenyearsdemo.ui.home.models.TemplateViewModel
 
 object AppRoutes {
     const val COVER = "cover"
@@ -46,7 +45,7 @@ object AppRoutes {
     const val HOME = "home"
     const val DASHBOARD = "dashboard"
     const val LEADERBOARD = "leaderboard"
-    const val CREATE_NEW_GOAL = "create_new_goal"
+    const val CREATE_USING_TEMPLATE = "use_template"
     const val CREATE_NEW_ACTIVITY = "create_new_activity"
 }
 
@@ -57,8 +56,9 @@ fun AppNavigation(navController: NavHostController) {
     val authViewModel: AuthViewModel = AuthViewModel()
     val signUpViewModel: SignUpViewModel = SignUpViewModel()
     val moodViewModel: MoodViewModel = MoodViewModel()
-    val goalViewModel: GoalViewModel = GoalViewModel()
+    val homeViewModel = HomeViewModel()
     val activityViewModel: ActivityViewModel = ActivityViewModel()
+    val templateViewModel: TemplateViewModel = TemplateViewModel()
     val forgotPasswordViewModel  = ForgotPasswordViewModel()
 
     val appStartPage = if (authViewModel.isUserAuthenticated()) AppRoutes.HOME_PAGES else AppRoutes.COVER
@@ -102,7 +102,8 @@ fun AppNavigation(navController: NavHostController) {
                 SettingsPage(navController = navController)
             }
             composable(AppRoutes.HOME) {
-                HomePage(navController = navController)
+                homeViewModel.reload()
+                HomePage(navController = navController, homeViewModel = homeViewModel)
             }
             composable(AppRoutes.DASHBOARD) {
                 DashboardPage(navController = navController)
@@ -110,8 +111,8 @@ fun AppNavigation(navController: NavHostController) {
             composable(AppRoutes.LEADERBOARD) {
                 LeaderboardPage(navController = navController)
             }
-            composable(AppRoutes.CREATE_NEW_GOAL) {
-                CreateNewGoal(navController = navController, goalViewModel = goalViewModel)
+            composable(AppRoutes.CREATE_USING_TEMPLATE) {
+                FromTemplate(navController = navController, templateViewModel = templateViewModel)
             }
             composable(AppRoutes.CREATE_NEW_ACTIVITY) {
                 CreateNewActivity(navController = navController, activityViewModel = activityViewModel)
