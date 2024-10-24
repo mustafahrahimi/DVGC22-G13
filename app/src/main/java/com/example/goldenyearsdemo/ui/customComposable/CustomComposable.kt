@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
@@ -227,7 +228,8 @@ fun AppButton(
     ) {
         Text(
             text = text,
-            style = textStyle
+            style = textStyle,
+            fontSize = 18.sp
         )
     }
 }
@@ -405,7 +407,7 @@ fun FrequencyIcon(
     ) {
         Text(
             text = value,
-            style = MaterialTheme.typography.labelSmall
+            style = MaterialTheme.typography.headlineSmall
         )
     }
 }
@@ -428,7 +430,8 @@ fun TypePeriodIcon(
     ) {
         Text(
             text = value,
-            style = MaterialTheme.typography.labelSmall
+            style = MaterialTheme.typography.headlineSmall,
+            color = primaryWhite
         )
     }
 }
@@ -644,11 +647,18 @@ fun CompletedActivityComponentBox(
     ) {
         Text(
             text = name,
-            fontFamily = poppinsFontFamily,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(horizontal =  8.dp, vertical = 4.dp),
-            fontWeight = FontWeight.Bold,
             color = if (isHabitCompleted) primaryGreen else primaryTextBlack
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Icon(
+            imageVector = Icons.Default.Done,
+            modifier = Modifier.padding(end = 8.dp),
+            contentDescription = "",
+            tint = primaryGreen,
         )
     }
 }
@@ -812,10 +822,7 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
         ) {
             Text(
                 text = "Completed This Period",
-                fontFamily = poppinsFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                color = primaryTextBlack
+                style = MaterialTheme.typography.displaySmall
             )
 
             Spacer(modifier = Modifier.weight(1f))

@@ -49,6 +49,7 @@ import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 @Composable
 fun AppAlertDialog(
     showDialog: Boolean,
+    showButton: Boolean = true,
     showDismissButton: Boolean = false,
     title: String = "!",
     message: String,
@@ -85,19 +86,21 @@ fun AppAlertDialog(
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = onConfirm,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp),
-                    colors = if (title == "!" || title == "😔") ButtonDefaults.buttonColors(containerColor = primaryRed)
-                             else ButtonDefaults.buttonColors(containerColor = primaryGreen),
-                    shape = RoundedCornerShape(8.dp),
-                ) {
-                    Text(
-                        text = confirmButtonText,
-                        style = MaterialTheme.typography.labelSmall
-                    )
+                if (showButton) {
+                    Button(
+                        onClick = onConfirm,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                        colors = if (title == "!" || title == "😔") ButtonDefaults.buttonColors(containerColor = primaryRed)
+                        else ButtonDefaults.buttonColors(containerColor = primaryGreen),
+                        shape = RoundedCornerShape(8.dp),
+                    ) {
+                        Text(
+                            text = confirmButtonText,
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
                 }
             },
             dismissButton =  {
@@ -243,24 +246,6 @@ fun AddActivityDialog(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun AccessibilityDialog(
-    showDialog: Boolean,
-    onCancel: () -> Unit
-) {
-
-    var textSizeToggled by remember { mutableStateOf(false) }
-    var buttonSizeToggled by remember { mutableStateOf(false) }
-
-    if (showDialog) {
-        Dialog(
-            onDismissRequest = { onCancel() }
-        ) {
-
         }
     }
 }

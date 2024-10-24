@@ -6,9 +6,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +30,7 @@ import androidx.navigation.NavController
 import com.example.goldenyearsdemo.data.models.Template
 import com.example.goldenyearsdemo.navigation.AppRoutes
 import com.example.goldenyearsdemo.ui.auth.models.AuthViewModel
+import com.example.goldenyearsdemo.ui.customComposable.AppButton
 import com.example.goldenyearsdemo.ui.home.models.GoalState
 import com.example.goldenyearsdemo.ui.home.models.TemplateViewModel
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
@@ -73,7 +78,9 @@ fun FromTemplate(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            LazyColumn () {
+            LazyColumn (
+
+            ) {
                 val displayedHabits: MutableList<Template> = templates.toMutableList()
                 if (displayedHabits.isNotEmpty()) {
                     items(displayedHabits.size) { index ->
@@ -96,6 +103,13 @@ fun FromTemplate(
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(36.dp))
+
+            AppButton(
+                onClick = { navController.navigate(AppRoutes.HOME) },
+                text = "HOME"
+            )
         }
     }
 }
