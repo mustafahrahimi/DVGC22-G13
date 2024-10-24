@@ -60,14 +60,17 @@ fun CreateNewActivity(
     val activityState by activityViewModel.activityState.collectAsState()
 
     LaunchedEffect(activityState) {
-        when(activityState) {
+        when (activityState) {
             is GoalState.Success -> {
                 activityViewModel.resetState()
                 showAddedSuccessfullyDialog = true
-            } is GoalState.Error -> {
+            }
+
+            is GoalState.Error -> {
                 activityViewModel.resetState()
                 showFailedToAddDialog = false
             }
+
             else -> {
                 /* Handle error loading... */
             }
@@ -144,7 +147,12 @@ fun CreateNewActivity(
             Spacer(modifier = Modifier.height(24.dp))
             AppButton(
                 onClick = {
-                    activityViewModel.save(activityDescription, activityDuration, activityType, period)
+                    activityViewModel.save(
+                        activityDescription,
+                        activityDuration,
+                        activityType,
+                        period
+                    )
                 },
                 text = "PLAN NEW ACTIVITY"
             )
