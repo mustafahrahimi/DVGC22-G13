@@ -28,6 +28,7 @@ import com.example.goldenyearsdemo.ui.home.MoodPage
 import com.example.goldenyearsdemo.ui.home.SettingsPage
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
 import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
+import com.example.goldenyearsdemo.ui.home.models.LeaderboardViewModel
 import com.example.goldenyearsdemo.ui.home.models.MoodViewModel
 import com.example.goldenyearsdemo.ui.home.models.TemplateViewModel
 
@@ -66,6 +67,7 @@ fun AppNavigation(
     val activityViewModel: ActivityViewModel = ActivityViewModel()
     val templateViewModel: TemplateViewModel = TemplateViewModel()
     val forgotPasswordViewModel  = ForgotPasswordViewModel()
+    val leaderboardViewModel = LeaderboardViewModel()
 
     val appStartPage = if (authViewModel.isUserAuthenticated()) AppRoutes.HOME_PAGES else AppRoutes.COVER
 
@@ -115,7 +117,7 @@ fun AppNavigation(
                 DashboardPage(navController = navController)
             }
             composable(AppRoutes.LEADERBOARD) {
-                LeaderboardPage(navController = navController)
+                LeaderboardPage(navController = navController, leaderboardViewModel = leaderboardViewModel)
             }
             composable(AppRoutes.CREATE_USING_TEMPLATE) {
                 FromTemplate(navController = navController, templateViewModel = templateViewModel)

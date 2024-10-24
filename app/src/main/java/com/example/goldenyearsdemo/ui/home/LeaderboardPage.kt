@@ -25,6 +25,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,31 +40,35 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.data.repository.AuthRepository
+import com.example.goldenyearsdemo.ui.home.models.LeaderboardViewModel
+import com.example.goldenyearsdemo.ui.home.models.UserFacade
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryGreen
+import com.example.goldenyearsdemo.utils.Utils
 
-data class User(val name: String, val score: Int)
-
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
-fun LeaderboardPage(navController: NavController) {
+fun LeaderboardPage(navController: NavController, leaderboardViewModel: LeaderboardViewModel) {
 
-    val users = listOf(
-        User("Alice", 85),
-        User("Bob", 90),
-        User("Charlie", 75),
-        User("Diana", 92),
-        User("Eve", 88),
-        User("Frank", 80),
-        User("Grace", 95),
-        User("Hank", 78),
-        User("Ivy", 82),
-        User("Jack", 91)
-    )
+    val users = leaderboardViewModel.users
+    val yourPoints by remember { leaderboardViewModel.yourPoints }
 
-    val sortedUsers = users.sortedByDescending { it.score }
+    LaunchedEffect(Unit) {
+        leaderboardViewModel.getUsersPoints()
+        leaderboardViewModel.getYourPoints()
+    }
+
+
+    val sortedUsers = (users.sortedByDescending { it.score }).take(10)
+
+    val titleText = if (sortedUsers.size > 10) {
+        "TOP 10 USERS | WEEK ${Utils.getCurrentWeekNumber()}"
+    } else {
+        "TOP ${sortedUsers.size} USERS | WEEK ${Utils.getCurrentWeekNumber()}"
+    }
 
     Scaffold(
         Modifier.padding(top = 36.dp),
@@ -102,7 +107,7 @@ fun LeaderboardPage(navController: NavController) {
                     Spacer(modifier = Modifier.padding(2.dp))
 
                     Text(
-                        text = "26",
+                        text = "$yourPoints",
                         style = MaterialTheme.typography.titleSmall,
                         color = primaryGreen
                     )
@@ -111,7 +116,7 @@ fun LeaderboardPage(navController: NavController) {
                 Spacer(modifier = Modifier.size(16.dp))
 
                 Text(
-                    text = "TOP 10 USERS",
+                    text = titleText,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier
                         .padding(8.dp)
@@ -137,7 +142,7 @@ fun LeaderboardPage(navController: NavController) {
 }
 
 @Composable
-fun LeaderboardItem(user: User, rank: Int) {
+fun LeaderboardItem(user: UserFacade, rank: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
