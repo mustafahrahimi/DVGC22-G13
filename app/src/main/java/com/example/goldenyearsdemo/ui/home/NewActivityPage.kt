@@ -88,7 +88,7 @@ fun CreateNewActivity(
         ) {
             Row(
                 modifier = Modifier
-                    .background(secondaryGreen)
+                    .background(primaryWhite)
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -147,7 +147,6 @@ fun CreateNewActivity(
                 },
                 text = "PLAN NEW ACTIVITY"
             )
-
             /*
             AppAlertDialog(
                 showDialog = showAddedSuccessfullyDialog,
@@ -158,7 +157,6 @@ fun CreateNewActivity(
                 onConfirm = { showAddedSuccessfullyDialog = false },
                 message = "Activity is successfully added to your diary."
             )
-
             AppAlertDialog(
                 showDialog = showFailedToAddDialog,
                 title = "😊",

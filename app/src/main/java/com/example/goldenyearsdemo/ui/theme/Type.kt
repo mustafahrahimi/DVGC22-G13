@@ -18,7 +18,7 @@ val poppinsFontFamily = FontFamily(
 )
 
 fun getDynamicTypography(textSizeToggled: Boolean): Typography {
-    val scaleFactor = if (textSizeToggled) 1.15f else 1.0f
+    val scaleFactor = if (textSizeToggled) 1.10f else 1.0f
 
     return Typography(
         bodySmall = TextStyle(

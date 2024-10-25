@@ -3,6 +3,7 @@ package com.example.goldenyearsdemo.ui.customComposable
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +45,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -60,6 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -126,7 +129,7 @@ fun AppTextField(
                 text = placeholder,
                 style = MaterialTheme.typography.bodySmall,
                 color = secondaryTextBlack,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Normal
             )
         },
         leadingIcon = leadingIcon,
@@ -335,7 +338,7 @@ fun TypeInputField(
         AppTextField(
             value = "",
             onValueChange = {  },
-            placeholder = "Set Type",
+            placeholder = "TYPE",
             modifier = Modifier
                 .fillMaxWidth(),
             readOnly = true,
@@ -369,7 +372,7 @@ fun PeriodInputField(
         AppTextField(
             value = "",
             onValueChange = {  },
-            placeholder = "Set Period",
+            placeholder = "PERIOD",
             modifier = Modifier
                 .fillMaxWidth(),
             readOnly = true,
@@ -418,21 +421,26 @@ fun TypePeriodIcon(
     onClick: () -> Unit,
     value: String
 ) {
-    IconButton(
-        onClick = {
-            onClick()
-        },
-        modifier = Modifier
-            .width(68.dp)
-            .height(32.dp)
-            .background(if (isSelected) primaryGreen else primaryButtonGrey)
-            .padding(0.dp),
+    Surface (
+        shape = RoundedCornerShape(2.dp),
     ) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.headlineSmall,
-            color = primaryWhite
-        )
+        IconButton(
+            onClick = {
+                onClick()
+            },
+            modifier = Modifier
+                .width(74.dp)
+                .height(32.dp)
+                .border(width = 0.5.dp, color = if (isSelected) primaryGreen else secondaryTextBlack, shape = RectangleShape)
+                .background(if (isSelected) primaryGreen else primaryWhite)
+                .padding(horizontal = 4.dp),
+        ) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.headlineSmall,
+                color = if (isSelected) primaryWhite else primaryTextBlack
+            )
+        }
     }
 }
 
