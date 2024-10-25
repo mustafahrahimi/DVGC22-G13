@@ -50,7 +50,7 @@ class LeaderboardViewModel {
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     fun getUsersPoints() {
-        users = mutableListOf()
+        //users = mutableListOf()
         Firebase.firestore.collection("gpdr_data")
             .get()
             .addOnSuccessListener { documents ->

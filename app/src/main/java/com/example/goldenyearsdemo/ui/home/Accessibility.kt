@@ -40,7 +40,7 @@ fun AccessibilityPage(
     onTextSizeToggleChange: (Boolean) -> Unit,
     navController: NavController
 ) {
-    var buttonSizeToggled by remember { mutableStateOf(false) }
+   // var buttonSizeToggled by remember { mutableStateOf(false) }
 
     Scaffold (
         Modifier
@@ -94,33 +94,6 @@ fun AccessibilityPage(
                             onCheckedChange = { isChecked ->
                                 onTextSizeToggleChange(isChecked)
                             },
-                            colors = SwitchDefaults.colors(
-                                checkedTrackColor = primaryGreen,
-                                uncheckedTrackColor = secondaryWhite,
-                                checkedIconColor = primaryGreen,
-                                uncheckedIconColor = secondaryTextBlack,
-                                checkedThumbColor = primaryWhite,
-                                uncheckedThumbColor = secondaryTextBlack
-                            )
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.padding(8.dp))
-
-                    Row (
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .padding(start = 16.dp, end = 16.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Text(
-                            text = "Large Button",
-                            style = MaterialTheme.typography.titleSmall
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        Switch(
-                            checked = buttonSizeToggled,
-                            onCheckedChange = { buttonSizeToggled = it },
                             colors = SwitchDefaults.colors(
                                 checkedTrackColor = primaryGreen,
                                 uncheckedTrackColor = secondaryWhite,

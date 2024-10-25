@@ -178,7 +178,7 @@ fun WeeklyData() {
         Spacer(modifier = Modifier.height(8.dp))
 
         SuccessRateGraph(
-            graphTitle = "Weekly Success Rate Graph",
+            graphTitle = "Mood over the week",
             xAxisList = (1..7).map { it.toFloat() },
             yAxisList = List(7) { Random.nextFloat() * 100 }
         )
