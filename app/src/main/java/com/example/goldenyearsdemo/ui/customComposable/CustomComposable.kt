@@ -529,7 +529,7 @@ fun TodoActivityComponentBox(
     Row(
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .height(50.dp)
+            .height(42.dp)
             .fillMaxWidth()
             .background(if (isHabitCompleted) secondaryGreen else secondaryWhite),
         verticalAlignment = Alignment.CenterVertically,
@@ -577,6 +577,7 @@ fun TodoActivityComponentBox(
                     .background(primaryWhite)
                     .padding(end = 4.dp)
             ) {
+
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -596,6 +597,7 @@ fun TodoActivityComponentBox(
                         onEdit()
                     }
                 )
+                /*
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -615,6 +617,7 @@ fun TodoActivityComponentBox(
                         onEdit()
                     }
                 )
+                */
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -696,8 +699,8 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
     Card (
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 100.dp, max = 524.dp)
-            .padding(horizontal = 16.dp, vertical = 24.dp),
+            .heightIn(min = 100.dp, max = 250.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 0.dp),
         shape = RoundedCornerShape(0.dp),
         colors = CardColors(
             containerColor = primaryWhite,
@@ -714,12 +717,12 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
         ) {
             Text(
                 text = "Today's Focus",
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.displaySmall
             )
 
             Spacer(modifier = Modifier.weight(1f))
 
-            if (habitNames.size > 5) {
+            if (habitNames.size > 4) {
                 TextButton(onClick = { showAllHabits = !showAllHabits }) {
                     Text(
                         text = if (showAllHabits) "Show Less" else "Show All",
@@ -741,9 +744,11 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
             thickness = 0.4.dp
         )
 
-        LazyColumn () {
-            val displayedHabits: MutableList<Activity> =  if (showAllHabits) habitNames.toMutableList()
-                                                        else habitNames.take(6).toMutableList()
+        LazyColumn (
+            modifier = Modifier
+        ) {
+            val displayedHabits: MutableList<Activity> = if (showAllHabits) habitNames.toMutableList()
+                                                         else habitNames.take(4).toMutableList()
             if (displayedHabits.isNotEmpty()) {
                 items(displayedHabits.size) { index ->
                     val activityModel = displayedHabits[index]
@@ -753,7 +758,7 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
                        modifier = Modifier.padding(vertical = 0.dp)
                    ) {
                        TodoActivityComponentBox(
-                           name = activity["desc"].toString(),
+                           name = activity["desc"].toString().replaceFirstChar { it.uppercase() },
                            isHabitCompleted = false,
                            onCheckChange = {
                                activityModel.complete()
@@ -811,8 +816,8 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 100.dp, max = 524.dp)
-            .padding(horizontal = 16.dp, vertical = 24.dp),
+            .heightIn(min = 100.dp, max = 250.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
         shape = RoundedCornerShape(0.dp),
         colors = CardColors(
             containerColor = primaryWhite,
@@ -835,7 +840,7 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
 
             Spacer(modifier = Modifier.weight(1f))
 
-            if (habitNames.size > 5) {
+            if (habitNames.size > 4) {
                 TextButton(onClick = { showAllHabits = !showAllHabits }) {
                     Text(
                         text = if (showAllHabits) "Show Less" else "Show All",
@@ -857,10 +862,12 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
             thickness = 0.4.dp
         )
 
-        LazyColumn() {
+        LazyColumn(
+            modifier = Modifier
+        ) {
             val displayedHabits: MutableList<Activity> =
                 if (showAllHabits) habitNames.toMutableList()
-                else habitNames.take(6).toMutableList()
+                else habitNames.take(4).toMutableList()
             if (displayedHabits.isNotEmpty()) {
                 items(displayedHabits.size) { index ->
                     val activityModel = displayedHabits[index]
@@ -870,7 +877,7 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
                         modifier = Modifier.padding(vertical = 0.dp)
                     ) {
                         CompletedActivityComponentBox(
-                            name = activity["desc"].toString()
+                            name = activity["desc"].toString().replaceFirstChar { it.uppercase() }
                         )
                     }
                 }
@@ -914,77 +921,3 @@ fun SettingsTextButton(
         }
     }
 }
-
-@Composable
-fun FrequencyButton(
-    onClick: () -> Unit,
-    buttonClicked: Boolean,
-    text: String
-) {
-    Button(
-        onClick = onClick,
-        contentPadding = PaddingValues(horizontal = 16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = if (buttonClicked) primaryGreen else primaryWhite),
-        shape = RoundedCornerShape(2.dp)
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.titleSmall,
-            color = if (buttonClicked) primaryWhite else primaryTextBlack
-        )
-    }
-}
-
-
-/*
-@Composable
-fun FrequencyRow(
-    onDailyClick: () -> Unit,
-    onWeeklyClick: () -> Unit,
-    onMonthlyClick: () -> Unit,
-) {
-    var dailyClicked by remember { mutableStateOf(false) }
-    var weeklyClicked by remember { mutableStateOf(true) }
-    var monthlyClicked by remember { mutableStateOf(false) }
-
-    Row(
-        modifier = Modifier
-            .background(primaryWhite)
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        FrequencyButton(
-            onClick = {
-                onDailyClick()
-                dailyClicked = true
-                weeklyClicked = false
-                monthlyClicked = false
-            },
-            buttonClicked = dailyClicked,
-            text = "Daily"
-        )
-
-        FrequencyButton(
-            onClick = {
-                onWeeklyClick()
-                weeklyClicked = true
-                dailyClicked = false
-                monthlyClicked = false
-            },
-            buttonClicked = weeklyClicked,
-            text = "Weekly"
-        )
-
-        FrequencyButton(
-            onClick = {
-                onMonthlyClick()
-                monthlyClicked = true
-                dailyClicked = false
-                weeklyClicked = false
-            },
-            buttonClicked = monthlyClicked,
-            text = "Monthly"
-        )
-    }
-}
- */
