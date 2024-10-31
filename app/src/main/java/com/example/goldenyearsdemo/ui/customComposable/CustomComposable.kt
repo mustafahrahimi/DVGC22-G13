@@ -935,3 +935,56 @@ fun FrequencyButton(
     }
 }
 
+
+/*
+@Composable
+fun FrequencyRow(
+    onDailyClick: () -> Unit,
+    onWeeklyClick: () -> Unit,
+    onMonthlyClick: () -> Unit,
+) {
+    var dailyClicked by remember { mutableStateOf(false) }
+    var weeklyClicked by remember { mutableStateOf(true) }
+    var monthlyClicked by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = Modifier
+            .background(primaryWhite)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        FrequencyButton(
+            onClick = {
+                onDailyClick()
+                dailyClicked = true
+                weeklyClicked = false
+                monthlyClicked = false
+            },
+            buttonClicked = dailyClicked,
+            text = "Daily"
+        )
+
+        FrequencyButton(
+            onClick = {
+                onWeeklyClick()
+                weeklyClicked = true
+                dailyClicked = false
+                monthlyClicked = false
+            },
+            buttonClicked = weeklyClicked,
+            text = "Weekly"
+        )
+
+        FrequencyButton(
+            onClick = {
+                onMonthlyClick()
+                monthlyClicked = true
+                dailyClicked = false
+                weeklyClicked = false
+            },
+            buttonClicked = monthlyClicked,
+            text = "Monthly"
+        )
+    }
+}
+ */
