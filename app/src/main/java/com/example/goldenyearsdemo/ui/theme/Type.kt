@@ -17,32 +17,52 @@ val poppinsFontFamily = FontFamily(
     Font(R.font.poppins_thin, FontWeight.Thin)
 )
 
-// Set of Material typography styles to start with
-val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Monospace,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    ),
+fun getDynamicTypography(textSizeToggled: Boolean): Typography {
+    val scaleFactor = if (textSizeToggled) 1.15f else 1.0f
 
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
+    return Typography(
+        bodySmall = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp * scaleFactor,
+            color = primaryTextBlack
+        ),
+        titleSmall = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp * scaleFactor,
+            color = primaryTextBlack
+        ),
+        headlineSmall = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp * scaleFactor,
+            color = primaryWhite
+        ),
+        displaySmall = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 20.sp * scaleFactor,
+            color = primaryTextBlack
+        ),
+        labelSmall = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp * scaleFactor,
+            color = primaryWhite
+        ),
+        bodyMedium = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp * scaleFactor,
+            color = primaryTextBlack
+        ),
+        bodyLarge = TextStyle(
+            fontFamily = poppinsFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 32.sp * scaleFactor,
+            color = primaryTextBlack
+        )
     )
-    */
-)
-
+}
 
