@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -18,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -46,7 +48,7 @@ fun BottomNavigationBar(navController: NavController) {
                 Icon(
                     Icons.Default.Home,
                     contentDescription = "Home",
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(28.dp),
                     tint = if (currentRoute == AppRoutes.HOME) primaryGreen else primaryGrey
                 )
             },
@@ -62,7 +64,7 @@ fun BottomNavigationBar(navController: NavController) {
                 Icon(
                     painter = painterResource(id = R.drawable.chart_line_solid),
                     contentDescription = "Dashboard",
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(26.dp),
                     tint = if (currentRoute == AppRoutes.DASHBOARD) primaryGreen else primaryGrey
                 )
             },
@@ -88,7 +90,7 @@ fun BottomNavigationBar(navController: NavController) {
                         Icons.Default.AddCircle,
                         contentDescription = "Add",
                         tint = primaryGreen,
-                        modifier = Modifier.size(48.dp)
+                        modifier = Modifier.size(54.dp)
                     )
                 }
             },
@@ -103,7 +105,7 @@ fun BottomNavigationBar(navController: NavController) {
                 Icon(
                     painter = painterResource(id = R.drawable.trophy_solid),
                     contentDescription = "Leaderboard",
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(26.dp),
                     tint = if (currentRoute == AppRoutes.LEADERBOARD) primaryGreen else primaryGrey
                 )
             },
@@ -115,9 +117,9 @@ fun BottomNavigationBar(navController: NavController) {
         NavigationBarItem(
             icon = {
                 Icon(
-                    painter = painterResource(id = R.drawable.user_check_solid),
+                    imageVector = Icons.Filled.Settings,
                     contentDescription = "Settings",
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(28.dp),
                     tint = if (currentRoute == AppRoutes.SETTINGS) primaryGreen else primaryGrey
                 )
             },
@@ -133,7 +135,7 @@ fun BottomNavigationBar(navController: NavController) {
     AddActivityDialog(
         onCancel = { showActivityDialog = false },
         showDialog = showActivityDialog,
-        leftButtonText = "Create using Template!",
+        leftButtonText = "Add standard activity",
         rightButtonText = "Plan new activity",
         onLeftButtonClick = {
             showActivityDialog = false

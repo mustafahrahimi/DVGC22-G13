@@ -132,7 +132,7 @@ fun ForgotPasswordPage(
                 message = dialogMessage,
                 confirmButtonText = "OK",
                 onConfirm = {
-                    navController.navigate(AppRoutes.COVER)
+                    navController.navigate(AppRoutes.SIGN_IN)
                 },
                 onDismiss = {}
             )

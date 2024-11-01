@@ -32,13 +32,11 @@ import com.example.goldenyearsdemo.ui.auth.models.AuthViewModel
 import com.example.goldenyearsdemo.ui.customComposable.AppAlertDialog
 import com.example.goldenyearsdemo.ui.customComposable.AppButton
 import com.example.goldenyearsdemo.ui.customComposable.AppCloseButton
-import com.example.goldenyearsdemo.ui.customComposable.AppReturnButton
 import com.example.goldenyearsdemo.ui.customComposable.AppTextField
 import com.example.goldenyearsdemo.ui.customComposable.PeriodInputField
 import com.example.goldenyearsdemo.ui.customComposable.TypeInputField
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
 import com.example.goldenyearsdemo.ui.home.models.GoalState
-import com.example.goldenyearsdemo.ui.home.models.MoodState
 import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
@@ -52,11 +50,11 @@ fun CreateNewActivity(
     authViewModel: AuthViewModel = viewModel(),
     activityViewModel: ActivityViewModel = ActivityViewModel()
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showAddedSuccessfullyDialog by remember { mutableStateOf(false) }
+    var showFailedToAddDialog by remember { mutableStateOf(false) }
     var activityDescription by remember { mutableStateOf("") }
     var activityDuration by remember { mutableStateOf("") }
     var activityType by remember { mutableStateOf("Social") }
-    var frequency by remember { mutableStateOf("1X") }
     var period by remember { mutableStateOf("Daily") }
 
     val activityState by activityViewModel.activityState.collectAsState()
@@ -65,9 +63,12 @@ fun CreateNewActivity(
         when(activityState) {
             is GoalState.Success -> {
                 activityViewModel.resetState()
-                showDialog = true
-            } else -> {
-                /* Handle error loading... */
+                navController.navigate(AppRoutes.HOME) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                }
+            }
+            else -> {
+
             }
         }
     }
@@ -87,7 +88,7 @@ fun CreateNewActivity(
         ) {
             Row(
                 modifier = Modifier
-                    .background(secondaryGreen)
+                    .background(primaryWhite)
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -123,15 +124,6 @@ fun CreateNewActivity(
                 placeholder = "Activity Duration in minutes, ex. 30",
             )
 
-            /*
-            Spacer(modifier = Modifier.height(2.dp))
-            FrequencyInputField(
-                selectedFrequency = frequency,
-                onFrequencyChange = { newFrequency ->
-                    frequency = newFrequency
-                }
-            ) */
-
             Spacer(modifier = Modifier.height(2.dp))
             TypeInputField(
                 selectedType = activityType,
@@ -155,22 +147,29 @@ fun CreateNewActivity(
                 },
                 text = "PLAN NEW ACTIVITY"
             )
-
-            if (showDialog) {
-                AppAlertDialog(
-                    showDialog = true,
-                    title = "😊",
-                    confirmButtonText = "OK",
-                    onDismiss = { showDialog = false },
-                    onConfirm = {
-                        navController.navigate(AppRoutes.HOME) {
-                            popUpTo(navController.graph.startDestinationId) { inclusive = true }
-                        }
-                        showDialog = false
-                    },
-                    message = "Activity is successfully added to your diary."
-                )
-            }
+            /*
+            AppAlertDialog(
+                showDialog = showAddedSuccessfullyDialog,
+                showButton = false,
+                title = "😊",
+                confirmButtonText = "OK",
+                onDismiss = { showAddedSuccessfullyDialog = false },
+                onConfirm = { showAddedSuccessfullyDialog = false },
+                message = "Activity is successfully added to your diary."
+            )
+            AppAlertDialog(
+                showDialog = showFailedToAddDialog,
+                title = "😊",
+                confirmButtonText = "OK",
+                onDismiss = { showFailedToAddDialog = false },
+                onConfirm = { showFailedToAddDialog = false },
+                message = "Please fill out the form properly to proceed."
+            )
+            */
         }
     }
+}
+
+fun isFormValid(description: String, duration: String) :Boolean {
+    return description.isNotEmpty() && duration.isNotEmpty()
 }

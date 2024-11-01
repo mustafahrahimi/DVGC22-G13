@@ -3,6 +3,7 @@ package com.example.goldenyearsdemo.ui.customComposable
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,7 +23,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Done
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.rounded.Close
@@ -39,6 +44,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -55,8 +62,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -79,6 +88,7 @@ import com.example.goldenyearsdemo.ui.theme.primaryRed
 import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
 import com.example.goldenyearsdemo.ui.theme.secondaryGreen
+import com.example.goldenyearsdemo.ui.theme.secondaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.secondaryWhite
 
 @Composable
@@ -100,11 +110,7 @@ fun AppTextField(
         errorIndicatorColor = Color.Transparent,
         errorCursorColor = primaryGreen
     ),
-    textStyle: TextStyle = TextStyle(
-        color = primaryTextBlack,
-        fontFamily = poppinsFontFamily,
-        fontSize = 16.sp
-    ),
+    textStyle: TextStyle = MaterialTheme.typography.bodySmall,
     readOnly: Boolean = false,
     enabled: Boolean = true
 ) {
@@ -121,9 +127,9 @@ fun AppTextField(
         placeholder = {
             Text(
                 text = placeholder,
-                color = primaryGrey,
-                fontFamily = poppinsFontFamily,
-                fontSize = 16.sp
+                style = MaterialTheme.typography.bodySmall,
+                color = secondaryTextBlack,
+                fontWeight = FontWeight.Normal
             )
         },
         leadingIcon = leadingIcon,
@@ -152,11 +158,7 @@ fun AppPasswordField(
         errorIndicatorColor = Color.Transparent,
         errorCursorColor = primaryGreen
     ),
-    textStyle: TextStyle = TextStyle(
-        color = primaryTextBlack,
-        fontFamily = poppinsFontFamily,
-        fontSize = 16.sp
-    )
+    textStyle: TextStyle = MaterialTheme.typography.bodySmall
 ) {
 
     val focusManager = LocalFocusManager.current
@@ -171,9 +173,9 @@ fun AppPasswordField(
         placeholder = {
             Text(
                 text = placeholder,
-                color = primaryGrey,
-                fontFamily = poppinsFontFamily,
-                fontSize = 16.sp
+                style = MaterialTheme.typography.bodySmall,
+                color = secondaryTextBlack,
+                fontWeight = FontWeight.Medium
             )
         },
         leadingIcon = {
@@ -216,12 +218,7 @@ fun AppButton(
     modifier: Modifier = Modifier,
     colors: ButtonColors = ButtonDefaults.buttonColors(containerColor = primaryGreen),
     shape: Shape = RoundedCornerShape(8.dp),
-    textStyle: TextStyle = TextStyle(
-        fontFamily = poppinsFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 18.sp,
-        color = primaryWhite
-    ),
+    textStyle: TextStyle = MaterialTheme.typography.labelSmall,
     leadingIcon: (() -> Unit)? = null
 ) {
     Button(
@@ -234,7 +231,8 @@ fun AppButton(
     ) {
         Text(
             text = text,
-            style = textStyle
+            style = textStyle,
+            fontSize = 18.sp
         )
     }
 }
@@ -340,7 +338,7 @@ fun TypeInputField(
         AppTextField(
             value = "",
             onValueChange = {  },
-            placeholder = "Set Type",
+            placeholder = "TYPE",
             modifier = Modifier
                 .fillMaxWidth(),
             readOnly = true,
@@ -374,7 +372,7 @@ fun PeriodInputField(
         AppTextField(
             value = "",
             onValueChange = {  },
-            placeholder = "Set Period",
+            placeholder = "PERIOD",
             modifier = Modifier
                 .fillMaxWidth(),
             readOnly = true,
@@ -412,10 +410,7 @@ fun FrequencyIcon(
     ) {
         Text(
             text = value,
-            fontFamily = poppinsFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 14.sp,
-            color = primaryWhite,
+            style = MaterialTheme.typography.headlineSmall
         )
     }
 }
@@ -426,23 +421,26 @@ fun TypePeriodIcon(
     onClick: () -> Unit,
     value: String
 ) {
-    IconButton(
-        onClick = {
-            onClick()
-        },
-        modifier = Modifier
-            .width(68.dp)
-            .height(32.dp)
-            .background(if (isSelected) primaryGreen else primaryButtonGrey)
-            .padding(0.dp),
+    Surface (
+        shape = RoundedCornerShape(2.dp),
     ) {
-        Text(
-            text = value,
-            fontFamily = poppinsFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 14.sp,
-            color = primaryWhite,
-        )
+        IconButton(
+            onClick = {
+                onClick()
+            },
+            modifier = Modifier
+                .width(74.dp)
+                .height(32.dp)
+                .border(width = 0.5.dp, color = if (isSelected) primaryGreen else secondaryTextBlack, shape = RectangleShape)
+                .background(if (isSelected) primaryGreen else primaryWhite)
+                .padding(horizontal = 4.dp),
+        ) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.headlineSmall,
+                color = if (isSelected) primaryWhite else primaryTextBlack
+            )
+        }
     }
 }
 
@@ -508,10 +506,7 @@ fun ProgressBox(homeViewModel: HomeViewModel) {
 
             Text(
                 text = "${completed.size} of ${completed.size + todos.size} habits completed today!",
-                fontFamily = poppinsFontFamily,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = primaryTextBlack
+                style = MaterialTheme.typography.bodySmall
             )
 
         }
@@ -534,7 +529,7 @@ fun TodoActivityComponentBox(
     Row(
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .height(50.dp)
+            .height(42.dp)
             .fillMaxWidth()
             .background(if (isHabitCompleted) secondaryGreen else secondaryWhite),
         verticalAlignment = Alignment.CenterVertically,
@@ -542,10 +537,8 @@ fun TodoActivityComponentBox(
     ) {
         Text(
             text = name,
-            fontFamily = poppinsFontFamily,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(horizontal =  8.dp, vertical = 4.dp),
-            fontWeight = FontWeight.Bold,
             color = if (isHabitCompleted) primaryGreen else primaryTextBlack
         )
 
@@ -584,6 +577,7 @@ fun TodoActivityComponentBox(
                     .background(primaryWhite)
                     .padding(end = 4.dp)
             ) {
+
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -603,6 +597,7 @@ fun TodoActivityComponentBox(
                         onEdit()
                     }
                 )
+                /*
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -622,6 +617,7 @@ fun TodoActivityComponentBox(
                         onEdit()
                     }
                 )
+                */
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -662,11 +658,18 @@ fun CompletedActivityComponentBox(
     ) {
         Text(
             text = name,
-            fontFamily = poppinsFontFamily,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(horizontal =  8.dp, vertical = 4.dp),
-            fontWeight = FontWeight.Bold,
             color = if (isHabitCompleted) primaryGreen else primaryTextBlack
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Icon(
+            imageVector = Icons.Default.Done,
+            modifier = Modifier.padding(end = 8.dp),
+            contentDescription = "",
+            tint = primaryGreen,
         )
     }
 }
@@ -696,8 +699,8 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
     Card (
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 100.dp, max = 524.dp)
-            .padding(horizontal = 16.dp, vertical = 24.dp),
+            .heightIn(min = 100.dp, max = 250.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 0.dp),
         shape = RoundedCornerShape(0.dp),
         colors = CardColors(
             containerColor = primaryWhite,
@@ -714,15 +717,12 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
         ) {
             Text(
                 text = "Today's Focus",
-                fontFamily = poppinsFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                color = primaryTextBlack
+                style = MaterialTheme.typography.displaySmall
             )
 
             Spacer(modifier = Modifier.weight(1f))
 
-            if (habitNames.size > 5) {
+            if (habitNames.size > 4) {
                 TextButton(onClick = { showAllHabits = !showAllHabits }) {
                     Text(
                         text = if (showAllHabits) "Show Less" else "Show All",
@@ -744,9 +744,11 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
             thickness = 0.4.dp
         )
 
-        LazyColumn () {
-            val displayedHabits: MutableList<Activity> =  if (showAllHabits) habitNames.toMutableList()
-                                                        else habitNames.take(6).toMutableList()
+        LazyColumn (
+            modifier = Modifier
+        ) {
+            val displayedHabits: MutableList<Activity> = if (showAllHabits) habitNames.toMutableList()
+                                                         else habitNames.take(4).toMutableList()
             if (displayedHabits.isNotEmpty()) {
                 items(displayedHabits.size) { index ->
                     val activityModel = displayedHabits[index]
@@ -756,7 +758,7 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
                        modifier = Modifier.padding(vertical = 0.dp)
                    ) {
                        TodoActivityComponentBox(
-                           name = activity["desc"].toString(),
+                           name = activity["desc"].toString().replaceFirstChar { it.uppercase() },
                            isHabitCompleted = false,
                            onCheckChange = {
                                activityModel.complete()
@@ -802,25 +804,27 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
 
 
     LaunchedEffect(completedState) {
-        when(completedState) {
+        when (completedState) {
             is GoalState.Reload -> {
                 homeViewModel.getCompletedActivities()
             }
 
-            else -> { /* #TODO */}
+            else -> { /* #TODO */
+            }
         }
     }
-    Card (
+    Card(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 100.dp, max = 524.dp)
-            .padding(horizontal = 16.dp, vertical = 24.dp),
+            .heightIn(min = 100.dp, max = 250.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
         shape = RoundedCornerShape(0.dp),
         colors = CardColors(
             containerColor = primaryWhite,
             contentColor = primaryTextBlack,
             disabledContainerColor = primaryWhite,
-            disabledContentColor = primaryTextBlack),
+            disabledContentColor = primaryTextBlack
+        ),
     ) {
         Row(
             modifier = Modifier
@@ -831,15 +835,12 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
         ) {
             Text(
                 text = "Completed This Period",
-                fontFamily = poppinsFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                color = primaryTextBlack
+                style = MaterialTheme.typography.displaySmall
             )
 
             Spacer(modifier = Modifier.weight(1f))
 
-            if (habitNames.size > 5) {
+            if (habitNames.size > 4) {
                 TextButton(onClick = { showAllHabits = !showAllHabits }) {
                     Text(
                         text = if (showAllHabits) "Show Less" else "Show All",
@@ -861,23 +862,62 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
             thickness = 0.4.dp
         )
 
-        LazyColumn () {
-            val displayedHabits: MutableList<Activity> =  if (showAllHabits) habitNames.toMutableList()
-            else habitNames.take(6).toMutableList()
+        LazyColumn(
+            modifier = Modifier
+        ) {
+            val displayedHabits: MutableList<Activity> =
+                if (showAllHabits) habitNames.toMutableList()
+                else habitNames.take(4).toMutableList()
             if (displayedHabits.isNotEmpty()) {
                 items(displayedHabits.size) { index ->
                     val activityModel = displayedHabits[index]
                     val activity by activityModel.attributes.collectAsState()
 
-                    Column (
+                    Column(
                         modifier = Modifier.padding(vertical = 0.dp)
                     ) {
                         CompletedActivityComponentBox(
-                            name = activity["desc"].toString()
+                            name = activity["desc"].toString().replaceFirstChar { it.uppercase() }
                         )
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun SettingsTextButton(
+    onClick: () -> Unit,
+    icon: ImageVector,
+    modifier: Modifier,
+    textTitle: String
+) {
+    TextButton(
+        onClick = onClick,
+        modifier = modifier
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Start,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = "",
+                tint = primaryTextBlack,
+            )
+            Spacer(modifier = Modifier.padding(6.dp))
+            Text(
+                text = textTitle,
+                style = MaterialTheme.typography.titleSmall
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = "",
+                tint = primaryTextBlack,
+            )
         }
     }
 }

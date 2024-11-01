@@ -18,6 +18,7 @@ import com.example.goldenyearsdemo.ui.auth.SignUpFirstPage
 import com.example.goldenyearsdemo.ui.auth.models.SignUpViewModel
 import com.example.goldenyearsdemo.ui.auth.TermsOfServicePage
 import com.example.goldenyearsdemo.ui.cover.CoverPage
+import com.example.goldenyearsdemo.ui.home.AccessibilityPage
 import com.example.goldenyearsdemo.ui.home.CreateNewActivity
 import com.example.goldenyearsdemo.ui.home.DashboardPage
 import com.example.goldenyearsdemo.ui.home.FromTemplate
@@ -25,8 +26,10 @@ import com.example.goldenyearsdemo.ui.home.HomePage
 import com.example.goldenyearsdemo.ui.home.LeaderboardPage
 import com.example.goldenyearsdemo.ui.home.MoodPage
 import com.example.goldenyearsdemo.ui.home.SettingsPage
+import com.example.goldenyearsdemo.ui.home.StandardActivityPage
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
 import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
+import com.example.goldenyearsdemo.ui.home.models.LeaderboardViewModel
 import com.example.goldenyearsdemo.ui.home.models.MoodViewModel
 import com.example.goldenyearsdemo.ui.home.models.TemplateViewModel
 
@@ -47,11 +50,17 @@ object AppRoutes {
     const val LEADERBOARD = "leaderboard"
     const val CREATE_USING_TEMPLATE = "use_template"
     const val CREATE_NEW_ACTIVITY = "create_new_activity"
+    const val ACCESSIBILITY_PAGE = "accessibility_page"
+    const val STANDARD_ACTIVITY_PAGE = "standard_activity_page"
 }
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 @Composable
-fun AppNavigation(navController: NavHostController) {
+fun AppNavigation(
+    navController: NavHostController,
+    textSizeToggled: Boolean,
+    onTextSizeToggleChange: (Boolean) -> Unit,
+) {
 
     val authViewModel: AuthViewModel = AuthViewModel()
     val signUpViewModel: SignUpViewModel = SignUpViewModel()
@@ -60,6 +69,7 @@ fun AppNavigation(navController: NavHostController) {
     val activityViewModel: ActivityViewModel = ActivityViewModel()
     val templateViewModel: TemplateViewModel = TemplateViewModel()
     val forgotPasswordViewModel  = ForgotPasswordViewModel()
+    val leaderboardViewModel = LeaderboardViewModel()
 
     val appStartPage = if (authViewModel.isUserAuthenticated()) AppRoutes.HOME_PAGES else AppRoutes.COVER
 
@@ -109,13 +119,23 @@ fun AppNavigation(navController: NavHostController) {
                 DashboardPage(navController = navController)
             }
             composable(AppRoutes.LEADERBOARD) {
-                LeaderboardPage(navController = navController)
+                LeaderboardPage(navController = navController, leaderboardViewModel = leaderboardViewModel)
             }
             composable(AppRoutes.CREATE_USING_TEMPLATE) {
                 FromTemplate(navController = navController, templateViewModel = templateViewModel)
             }
             composable(AppRoutes.CREATE_NEW_ACTIVITY) {
                 CreateNewActivity(navController = navController, activityViewModel = activityViewModel)
+            }
+            composable(AppRoutes.ACCESSIBILITY_PAGE) {
+                AccessibilityPage(
+                    navController = navController,
+                    textSizeToggled = textSizeToggled,
+                    onTextSizeToggleChange = onTextSizeToggleChange
+                )
+            }
+            composable(AppRoutes.STANDARD_ACTIVITY_PAGE) {
+                StandardActivityPage(navController = navController)
             }
         }
     }

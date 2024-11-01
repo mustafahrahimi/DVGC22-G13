@@ -22,7 +22,7 @@ class Activity(docId: String? = null) : BaseModel(docId, "activities"){
 
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     fun complete() {
         CoroutineScope(Dispatchers.Main).launch {
             attributes.collect { attributes ->
