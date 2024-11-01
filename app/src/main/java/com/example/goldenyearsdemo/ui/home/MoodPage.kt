@@ -102,7 +102,7 @@ fun MoodPage(navController: NavController, moodViewModel: MoodViewModel) {
             ) {
                 HeaderSection(navController = navController, userModel = userModel)
                 MoodSelection(navController = navController, moodViewModel = moodViewModel)
-                Spacer(modifier = Modifier.padding(24.dp))
+                Spacer(modifier = Modifier.padding(16.dp))
                 MoodInputSection(navController = navController, moodViewModel = moodViewModel)
             }
         }

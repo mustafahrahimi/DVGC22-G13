@@ -60,19 +60,15 @@ fun CreateNewActivity(
     val activityState by activityViewModel.activityState.collectAsState()
 
     LaunchedEffect(activityState) {
-        when (activityState) {
+        when(activityState) {
             is GoalState.Success -> {
                 activityViewModel.resetState()
-                showAddedSuccessfullyDialog = true
+                navController.navigate(AppRoutes.HOME) {
+                    popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                }
             }
-
-            is GoalState.Error -> {
-                activityViewModel.resetState()
-                showFailedToAddDialog = false
-            }
-
             else -> {
-                /* Handle error loading... */
+
             }
         }
     }
@@ -92,7 +88,7 @@ fun CreateNewActivity(
         ) {
             Row(
                 modifier = Modifier
-                    .background(secondaryGreen)
+                    .background(primaryWhite)
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -147,42 +143,29 @@ fun CreateNewActivity(
             Spacer(modifier = Modifier.height(24.dp))
             AppButton(
                 onClick = {
-                    activityViewModel.save(
-                        activityDescription,
-                        activityDuration,
-                        activityType,
-                        period
-                    )
+                    activityViewModel.save(activityDescription, activityDuration, activityType, period)
                 },
                 text = "PLAN NEW ACTIVITY"
             )
-
-            if (showAddedSuccessfullyDialog) {
-                AppAlertDialog(
-                    showDialog = showAddedSuccessfullyDialog,
-                    showButton = false,
-                    title = "😊",
-                    confirmButtonText = "OK",
-                    onDismiss = { showAddedSuccessfullyDialog = false },
-                    onConfirm = {
-                        navController.navigate(AppRoutes.HOME) {
-                            popUpTo(navController.graph.startDestinationId) { inclusive = true }
-                        }
-                        showAddedSuccessfullyDialog = false
-                    },
-                    message = "Activity is successfully added to your diary."
-                )
-            }
-            if (showFailedToAddDialog) {
-                AppAlertDialog(
-                    showDialog = showFailedToAddDialog,
-                    title = "😊",
-                    confirmButtonText = "OK",
-                    onDismiss = { showFailedToAddDialog = false },
-                    onConfirm = { showFailedToAddDialog = false },
-                    message = "Please fill out the form properly to proceed."
-                )
-            }
+            /*
+            AppAlertDialog(
+                showDialog = showAddedSuccessfullyDialog,
+                showButton = false,
+                title = "😊",
+                confirmButtonText = "OK",
+                onDismiss = { showAddedSuccessfullyDialog = false },
+                onConfirm = { showAddedSuccessfullyDialog = false },
+                message = "Activity is successfully added to your diary."
+            )
+            AppAlertDialog(
+                showDialog = showFailedToAddDialog,
+                title = "😊",
+                confirmButtonText = "OK",
+                onDismiss = { showFailedToAddDialog = false },
+                onConfirm = { showFailedToAddDialog = false },
+                message = "Please fill out the form properly to proceed."
+            )
+            */
         }
     }
 }

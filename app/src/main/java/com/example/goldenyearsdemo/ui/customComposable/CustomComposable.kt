@@ -3,6 +3,7 @@ package com.example.goldenyearsdemo.ui.customComposable
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +45,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -60,6 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -126,7 +129,7 @@ fun AppTextField(
                 text = placeholder,
                 style = MaterialTheme.typography.bodySmall,
                 color = secondaryTextBlack,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Normal
             )
         },
         leadingIcon = leadingIcon,
@@ -335,7 +338,7 @@ fun TypeInputField(
         AppTextField(
             value = "",
             onValueChange = {  },
-            placeholder = "Set Type",
+            placeholder = "TYPE",
             modifier = Modifier
                 .fillMaxWidth(),
             readOnly = true,
@@ -369,7 +372,7 @@ fun PeriodInputField(
         AppTextField(
             value = "",
             onValueChange = {  },
-            placeholder = "Set Period",
+            placeholder = "PERIOD",
             modifier = Modifier
                 .fillMaxWidth(),
             readOnly = true,
@@ -418,21 +421,26 @@ fun TypePeriodIcon(
     onClick: () -> Unit,
     value: String
 ) {
-    IconButton(
-        onClick = {
-            onClick()
-        },
-        modifier = Modifier
-            .width(68.dp)
-            .height(32.dp)
-            .background(if (isSelected) primaryGreen else primaryButtonGrey)
-            .padding(0.dp),
+    Surface (
+        shape = RoundedCornerShape(2.dp),
     ) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.headlineSmall,
-            color = primaryWhite
-        )
+        IconButton(
+            onClick = {
+                onClick()
+            },
+            modifier = Modifier
+                .width(74.dp)
+                .height(32.dp)
+                .border(width = 0.5.dp, color = if (isSelected) primaryGreen else secondaryTextBlack, shape = RectangleShape)
+                .background(if (isSelected) primaryGreen else primaryWhite)
+                .padding(horizontal = 4.dp),
+        ) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.headlineSmall,
+                color = if (isSelected) primaryWhite else primaryTextBlack
+            )
+        }
     }
 }
 
@@ -521,7 +529,7 @@ fun TodoActivityComponentBox(
     Row(
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .height(50.dp)
+            .height(42.dp)
             .fillMaxWidth()
             .background(if (isHabitCompleted) secondaryGreen else secondaryWhite),
         verticalAlignment = Alignment.CenterVertically,
@@ -569,6 +577,7 @@ fun TodoActivityComponentBox(
                     .background(primaryWhite)
                     .padding(end = 4.dp)
             ) {
+
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -588,6 +597,7 @@ fun TodoActivityComponentBox(
                         onEdit()
                     }
                 )
+                /*
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -607,6 +617,7 @@ fun TodoActivityComponentBox(
                         onEdit()
                     }
                 )
+                */
                 DropdownMenuItem(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -688,8 +699,8 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
     Card (
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 100.dp, max = 524.dp)
-            .padding(horizontal = 16.dp, vertical = 24.dp),
+            .heightIn(min = 100.dp, max = 250.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 0.dp),
         shape = RoundedCornerShape(0.dp),
         colors = CardColors(
             containerColor = primaryWhite,
@@ -706,12 +717,12 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
         ) {
             Text(
                 text = "Today's Focus",
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.displaySmall
             )
 
             Spacer(modifier = Modifier.weight(1f))
 
-            if (habitNames.size > 5) {
+            if (habitNames.size > 4) {
                 TextButton(onClick = { showAllHabits = !showAllHabits }) {
                     Text(
                         text = if (showAllHabits) "Show Less" else "Show All",
@@ -733,9 +744,11 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
             thickness = 0.4.dp
         )
 
-        LazyColumn () {
-            val displayedHabits: MutableList<Activity> =  if (showAllHabits) habitNames.toMutableList()
-                                                        else habitNames.take(6).toMutableList()
+        LazyColumn (
+            modifier = Modifier
+        ) {
+            val displayedHabits: MutableList<Activity> = if (showAllHabits) habitNames.toMutableList()
+                                                         else habitNames.take(4).toMutableList()
             if (displayedHabits.isNotEmpty()) {
                 items(displayedHabits.size) { index ->
                     val activityModel = displayedHabits[index]
@@ -745,7 +758,7 @@ fun ActivityFocusList(homeViewModel: HomeViewModel = HomeViewModel()) {
                        modifier = Modifier.padding(vertical = 0.dp)
                    ) {
                        TodoActivityComponentBox(
-                           name = activity["desc"].toString(),
+                           name = activity["desc"].toString().replaceFirstChar { it.uppercase() },
                            isHabitCompleted = false,
                            onCheckChange = {
                                activityModel.complete()
@@ -803,8 +816,8 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 100.dp, max = 524.dp)
-            .padding(horizontal = 16.dp, vertical = 24.dp),
+            .heightIn(min = 100.dp, max = 250.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
         shape = RoundedCornerShape(0.dp),
         colors = CardColors(
             containerColor = primaryWhite,
@@ -827,7 +840,7 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
 
             Spacer(modifier = Modifier.weight(1f))
 
-            if (habitNames.size > 5) {
+            if (habitNames.size > 4) {
                 TextButton(onClick = { showAllHabits = !showAllHabits }) {
                     Text(
                         text = if (showAllHabits) "Show Less" else "Show All",
@@ -849,10 +862,12 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
             thickness = 0.4.dp
         )
 
-        LazyColumn() {
+        LazyColumn(
+            modifier = Modifier
+        ) {
             val displayedHabits: MutableList<Activity> =
                 if (showAllHabits) habitNames.toMutableList()
-                else habitNames.take(6).toMutableList()
+                else habitNames.take(4).toMutableList()
             if (displayedHabits.isNotEmpty()) {
                 items(displayedHabits.size) { index ->
                     val activityModel = displayedHabits[index]
@@ -862,7 +877,7 @@ fun ActivityCompletedList(homeViewModel: HomeViewModel = HomeViewModel()) {
                         modifier = Modifier.padding(vertical = 0.dp)
                     ) {
                         CompletedActivityComponentBox(
-                            name = activity["desc"].toString()
+                            name = activity["desc"].toString().replaceFirstChar { it.uppercase() }
                         )
                     }
                 }
@@ -906,24 +921,3 @@ fun SettingsTextButton(
         }
     }
 }
-
-@Composable
-fun FrequencyButton(
-    onClick: () -> Unit,
-    buttonClicked: Boolean,
-    text: String
-) {
-    Button(
-        onClick = onClick,
-        contentPadding = PaddingValues(horizontal = 16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = if (buttonClicked) primaryGreen else primaryWhite),
-        shape = RoundedCornerShape(2.dp)
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.titleSmall,
-            color = if (buttonClicked) primaryWhite else primaryTextBlack
-        )
-    }
-}
-

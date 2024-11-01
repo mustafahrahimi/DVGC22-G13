@@ -26,6 +26,7 @@ import com.example.goldenyearsdemo.ui.home.HomePage
 import com.example.goldenyearsdemo.ui.home.LeaderboardPage
 import com.example.goldenyearsdemo.ui.home.MoodPage
 import com.example.goldenyearsdemo.ui.home.SettingsPage
+import com.example.goldenyearsdemo.ui.home.StandardActivityPage
 import com.example.goldenyearsdemo.ui.home.models.ActivityViewModel
 import com.example.goldenyearsdemo.ui.home.models.HomeViewModel
 import com.example.goldenyearsdemo.ui.home.models.LeaderboardViewModel
@@ -50,6 +51,7 @@ object AppRoutes {
     const val CREATE_USING_TEMPLATE = "use_template"
     const val CREATE_NEW_ACTIVITY = "create_new_activity"
     const val ACCESSIBILITY_PAGE = "accessibility_page"
+    const val STANDARD_ACTIVITY_PAGE = "standard_activity_page"
 }
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -131,6 +133,9 @@ fun AppNavigation(
                     textSizeToggled = textSizeToggled,
                     onTextSizeToggleChange = onTextSizeToggleChange
                 )
+            }
+            composable(AppRoutes.STANDARD_ACTIVITY_PAGE) {
+                StandardActivityPage(navController = navController)
             }
         }
     }

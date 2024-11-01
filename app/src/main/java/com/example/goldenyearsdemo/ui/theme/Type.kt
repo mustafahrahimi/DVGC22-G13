@@ -1,7 +1,6 @@
 package com.example.goldenyearsdemo.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -18,7 +17,7 @@ val poppinsFontFamily = FontFamily(
 )
 
 fun getDynamicTypography(textSizeToggled: Boolean): Typography {
-    val scaleFactor = if (textSizeToggled) 1.15f else 1.0f
+    val scaleFactor = if (textSizeToggled) 1.10f else 1.0f
 
     return Typography(
         bodySmall = TextStyle(

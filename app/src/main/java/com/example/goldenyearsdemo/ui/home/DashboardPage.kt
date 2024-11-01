@@ -1,8 +1,6 @@
 package com.example.goldenyearsdemo.ui.home
 
-import android.os.Build
 import android.text.TextPaint
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,36 +19,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.input.pointer.motionEventSpy
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.goldenyearsdemo.data.repository.AuthRepository
-import com.example.goldenyearsdemo.ui.customComposable.FrequencyButton
-import com.example.goldenyearsdemo.ui.theme.poppinsFontFamily
 import com.example.goldenyearsdemo.ui.theme.primaryGreen
-import com.example.goldenyearsdemo.ui.theme.primaryTextBlack
 import com.example.goldenyearsdemo.ui.theme.primaryWhite
-import com.example.goldenyearsdemo.ui.theme.secondaryGreen
 import com.example.goldenyearsdemo.ui.theme.secondaryTextBlack
 import kotlin.random.Random
 
 @Composable
 fun DashboardPage(navController: NavController) {
     val authRepo: AuthRepository = AuthRepository()
-
-    var selectedFrequency by remember { mutableStateOf("Weekly") }
 
     Scaffold(
         Modifier
@@ -74,20 +61,6 @@ fun DashboardPage(navController: NavController) {
                     style = MaterialTheme.typography.bodyLarge
                 )
 
-                Spacer(modifier = Modifier.padding(8.dp))
-
-                FrequencyRow(
-                    onDailyClick = {
-                        selectedFrequency = "Daily"
-                    },
-                    onWeeklyClick = {
-                        selectedFrequency = "Weekly"
-                    },
-                    onMonthlyClick = {
-                        selectedFrequency = "Monthly"
-                    }
-                )
-
                 Spacer(modifier = Modifier.padding(4.dp))
 
                 HorizontalDivider(
@@ -97,65 +70,10 @@ fun DashboardPage(navController: NavController) {
 
                 Spacer(modifier = Modifier.padding(8.dp))
 
-                when(selectedFrequency) {
-                    "Daily" -> Text(text = "Daily Composable", style = MaterialTheme.typography.bodyLarge)
-                    "Weekly" -> WeeklyData()
-                    "Monthly" -> Text(text = "Monthly Composable", style = MaterialTheme.typography.bodyLarge)
-                }
+                WeeklyData()
             }
         }
     )
-}
-
-@Composable
-fun FrequencyRow(
-    onDailyClick: () -> Unit,
-    onWeeklyClick: () -> Unit,
-    onMonthlyClick: () -> Unit,
-) {
-    var dailyClicked by remember { mutableStateOf(false) }
-    var weeklyClicked by remember { mutableStateOf(true) }
-    var monthlyClicked by remember { mutableStateOf(false) }
-
-    Row(
-        modifier = Modifier
-            .background(primaryWhite)
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        FrequencyButton(
-            onClick = {
-                onDailyClick()
-                dailyClicked = true
-                weeklyClicked = false
-                monthlyClicked = false
-            },
-            buttonClicked = dailyClicked,
-            text = "Daily"
-        )
-
-        FrequencyButton(
-            onClick = {
-                onWeeklyClick()
-                weeklyClicked = true
-                dailyClicked = false
-                monthlyClicked = false
-            },
-            buttonClicked = weeklyClicked,
-            text = "Weekly"
-        )
-
-        FrequencyButton(
-            onClick = {
-                onMonthlyClick()
-                monthlyClicked = true
-                dailyClicked = false
-                weeklyClicked = false
-            },
-            buttonClicked = monthlyClicked,
-            text = "Monthly"
-        )
-    }
 }
 
 @Composable
@@ -172,20 +90,23 @@ fun WeeklyData() {
             completed = 125,
             pointsEarned = 544,
             bestDailyStreak = 12,
-            favoriteActivity = "Running"
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        SuccessRateGraph(
+        MoodGraph(
             graphTitle = "Mood over the week",
-            xAxisList = (1..7).map { it.toFloat() },
+            xAxisList =  listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
             yAxisList = List(7) { Random.nextFloat() * 100 }
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        MoodData()
+        TasksBarChart(
+            graphTitle = "Tasks Completed over the week",
+            xAxisList = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+            yAxisList = listOf(5, 6, 7, 2, 1, 3, 10)
+        )
     }
 }
 
@@ -196,7 +117,6 @@ fun ActivitySummary(
     completed: Int,
     pointsEarned: Int,
     bestDailyStreak: Int,
-    favoriteActivity: String
 ) {
     Card(
         modifier = Modifier
@@ -211,7 +131,7 @@ fun ActivitySummary(
 
     ) {
         Column(
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)
         ) {
             Text(
                 text = "All Activities Summary",
@@ -222,7 +142,7 @@ fun ActivitySummary(
 
             Row (
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(72.dp)
+                horizontalArrangement = Arrangement.spacedBy(76.dp)
             ) {
                 Column() {
                     Text(
@@ -230,7 +150,7 @@ fun ActivitySummary(
                         style = MaterialTheme.typography.bodySmall,
                         color = secondaryTextBlack,
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     )
                     Text(
                         text = "% $successRate",
@@ -244,7 +164,7 @@ fun ActivitySummary(
                         style = MaterialTheme.typography.bodySmall,
                         color = secondaryTextBlack,
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     )
                     Text(
                         text = "$completed",
@@ -257,7 +177,7 @@ fun ActivitySummary(
 
             Row (
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(60.dp)
+                horizontalArrangement = Arrangement.spacedBy(72.dp)
             ) {
                 Column() {
                     Text(
@@ -265,7 +185,7 @@ fun ActivitySummary(
                         style = MaterialTheme.typography.bodySmall,
                         color = secondaryTextBlack,
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     )
                     Text(
                         text = "$pointsEarned",
@@ -279,7 +199,7 @@ fun ActivitySummary(
                         style = MaterialTheme.typography.bodySmall,
                         color = secondaryTextBlack,
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Normal
                     )
                     Text(
                         text = "$bestDailyStreak",
@@ -291,14 +211,13 @@ fun ActivitySummary(
     }
 }
 
-
 @Composable
 fun LinearGraph(
-    xList: List<Float>,
+    xLabels: List<String>,
     yList: List<Float>,
     modifier: Modifier = Modifier
 ) {
-    if (xList.size != yList.size || xList.isEmpty()) {
+    if (xLabels.size != yList.size || xLabels.isEmpty()) {
         return
     }
 
@@ -306,15 +225,15 @@ fun LinearGraph(
         val canvasWidth = size.width
         val canvasHeight = size.height
 
-        val minX = xList.minOrNull() ?: 0f
-        val maxX = xList.maxOrNull() ?: 0f
         val minY = yList.minOrNull() ?: 0f
         val maxY = yList.maxOrNull() ?: 0f
 
         val path = Path()
 
-        for (i in xList.indices) {
-            val x = ((xList[i] - minX) / (maxX - minX)) * canvasWidth
+        val xSpacing = canvasWidth / (xLabels.size - 0.6f)
+
+        for (i in yList.indices) {
+            val x = xSpacing * i
             val y = canvasHeight - ((yList[i] - minY) / (maxY - minY)) * canvasHeight
 
             if (i == 0) {
@@ -332,12 +251,12 @@ fun LinearGraph(
 
         val textPaint = TextPaint().apply {
             color = android.graphics.Color.BLACK
-            textSize = 30f
+            textSize = 32f
         }
 
-        for (i in xList.indices) {
-            val x = ((xList[i] - minX) / (maxX - minX)) * canvasWidth
-            val label = xList[i].toInt().toString()
+        for (i in xLabels.indices) {
+            val x = xSpacing * i
+            val label = xLabels[i]
 
             drawContext.canvas.nativeCanvas.drawText(
                 label,
@@ -346,31 +265,20 @@ fun LinearGraph(
                 textPaint
             )
         }
-
-        val yLabels = listOf(0f, 25f, 50f, 75f, 100f)
-
-        for (i in yLabels.indices) {
-            val y = size.height - ((yLabels[i] - minY) / (maxY - minY)) * canvasHeight
-
-            drawContext.canvas.nativeCanvas.drawText(
-                yLabels[i].toInt().toString(),
-                canvasWidth - 40f,
-                y,
-                textPaint
-            )
-        }
     }
 }
 
+
 @Composable
-fun SuccessRateGraph(
+fun MoodGraph(
     graphTitle: String,
-    xAxisList: List<Float>,
+    xAxisList: List<String>,
     yAxisList: List<Float>
 ) {
     Card(
         modifier = Modifier
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .height(200.dp),
         shape = RoundedCornerShape(2.dp),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 1.dp
@@ -381,7 +289,8 @@ fun SuccessRateGraph(
         )
     {
         Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 16.dp)
+            modifier = Modifier
+                .padding(horizontal = 8.dp, vertical = 16.dp)
         ) {
             Text(
                 text = graphTitle,
@@ -391,7 +300,7 @@ fun SuccessRateGraph(
             Spacer(modifier = Modifier.height(16.dp))
 
             LinearGraph(
-                xList = xAxisList,
+                xLabels = xAxisList,
                 yList = yAxisList,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -402,26 +311,102 @@ fun SuccessRateGraph(
 }
 
 @Composable
-fun MoodData(
+fun BarChart(
+    xLabels: List<String>,
+    yValues: List<Int>,
+    modifier: Modifier = Modifier
+) {
+    if (xLabels.size != yValues.size || xLabels.isEmpty()) {
+        return
+    }
 
+    Canvas(modifier = modifier) {
+        val canvasWidth = size.width
+        val canvasHeight = size.height
+
+        val maxY = yValues.maxOrNull()?.toFloat() ?: 1f
+
+        val xSpacing = canvasWidth / xLabels.size
+        val barWidth = xSpacing * 0.6f
+
+        val xValueTextPaint = TextPaint().apply {
+            color = android.graphics.Color.BLACK
+            textSize = 32f
+        }
+
+        val barValueTextPaint = TextPaint().apply {
+            color = android.graphics.Color.BLACK
+            textSize = 30f
+            textAlign = android.graphics.Paint.Align.CENTER
+        }
+
+        for (i in xLabels.indices) {
+            val barHeight = (yValues[i] / maxY) * (canvasHeight * 0.8f)
+            val x = xSpacing * i + xSpacing / 2 - barWidth / 2
+
+            drawRect(
+                color = primaryGreen,
+                topLeft = Offset(x, canvasHeight - barHeight - 40f),
+                size = Size(barWidth, barHeight)
+            )
+
+            val label = xLabels[i]
+            drawContext.canvas.nativeCanvas.drawText(
+                label,
+                x + barWidth / 6,
+                canvasHeight + 20f,
+                xValueTextPaint
+            )
+
+            val valueLabel = yValues[i].toString()
+            drawContext.canvas.nativeCanvas.drawText(
+                valueLabel,
+                x + barWidth / 2,
+                canvasHeight - barHeight - 50f,
+                barValueTextPaint
+            )
+
+        }
+    }
+}
+
+@Composable
+fun TasksBarChart(
+    graphTitle: String,
+    xAxisList: List<String>,
+    yAxisList: List<Int>
 ) {
     Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(200.dp),
+        shape = RoundedCornerShape(2.dp),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 1.dp
         ),
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(2.dp),
         colors =  CardDefaults.cardColors(
             containerColor = primaryWhite
         ),
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+    )
+    {
+        Column(
+            modifier = Modifier
+                .padding(horizontal = 8.dp, vertical = 16.dp)
         ) {
-            Text(text = "Most Frequent Mood", style = MaterialTheme.typography.titleSmall)
-            Spacer(modifier = Modifier.weight(1f))
-            Text(text = "😊", fontSize = 24.sp)
+            Text(
+                text = graphTitle,
+                style = MaterialTheme.typography.displaySmall
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            BarChart(
+                xLabels = xAxisList,
+                yValues = yAxisList,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(180.dp)
+            )
         }
     }
 }

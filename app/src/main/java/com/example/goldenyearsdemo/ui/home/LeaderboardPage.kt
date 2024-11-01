@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -93,25 +94,7 @@ fun LeaderboardPage(navController: NavController, leaderboardViewModel: Leaderbo
 
                 Spacer(modifier = Modifier.size(16.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Your points: ",
-                        modifier = Modifier
-                            .padding(8.dp),
-                        style = MaterialTheme.typography.titleSmall
-                    )
-
-                    Spacer(modifier = Modifier.padding(2.dp))
-
-                    Text(
-                        text = "$yourPoints",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = primaryGreen
-                    )
-                }
+                ScoreRow(yourPoints = yourPoints)
 
                 Spacer(modifier = Modifier.size(16.dp))
 
@@ -140,6 +123,31 @@ fun LeaderboardPage(navController: NavController, leaderboardViewModel: Leaderbo
         }
     )
 }
+
+@Composable
+fun ScoreRow(yourPoints: Number) {
+    var showPoints by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = Modifier
+            .padding(8.dp)
+            .background(primaryGreen)
+            .clickable { showPoints = !showPoints }
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = if (showPoints) "$yourPoints \uD83E\uDE99" else "CLICK HERE TO SEE YOUR POINTS \uD83E\uDE99",
+            modifier = Modifier.padding(10.dp),
+            style = MaterialTheme.typography.titleSmall,
+            color = primaryWhite
+        )
+
+        Spacer(modifier = Modifier.padding(2.dp))
+    }
+}
+
 
 @Composable
 fun LeaderboardItem(user: UserFacade, rank: Int) {
