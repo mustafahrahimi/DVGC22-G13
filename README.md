@@ -1,4 +1,4 @@
-# DVGC22-G13 – Software Engineering Project (Autumn 2024)
+# DVGC22-G13 – Software Engineering Project
 
 This project was developed as part of the **Software Engineering** course during **Autumn 2024** at **karlstads university**.  
 It was created by a **team of five students** with the goal of gaining hands-on experience in real-world teamwork and **Agile development principles**, specifically following the **SCRUM** framework.
@@ -18,8 +18,8 @@ I was primarily responsible for:
 - **Creating an interface layer** that connects the frontend (UI) with the backend services.
 - Developing the **initial design prototype in Figma** and later implementing it using **Kotlin** and **Jetpack Compose** in **Android Studio**.
 
-🎨 **Figma Design Prototype:** [View here](https://www.figma.com/design/2p7HInNXQX2LUOKLe5thvz/Golden-Years?node-id=0-1&t=WRGHrKpb5VwvpNkL-1)  
-🎥 **Demo Video:** [Watch demo](https://vimeo.com/1131900101?share=copy&fl=sv&fe=ci)
+🎨 **Figma Design Prototype:** [View here (CTRL + CLICK)](https://www.figma.com/design/2p7HInNXQX2LUOKLe5thvz/Golden-Years?node-id=0-1&t=WRGHrKpb5VwvpNkL-1)  
+🎥 **Demo Video:** [Watch demo (CTRL + CLICK)](https://vimeo.com/1131900101?share=copy&fl=sv&fe=ci)
 
 ---
 
