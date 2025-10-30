@@ -18,8 +18,10 @@ I was primarily responsible for:
 - **Creating an interface layer** that connects the frontend (UI) with the backend services.
 - Developing the **initial design prototype in Figma** and later implementing it using **Kotlin** and **Jetpack Compose** in **Android Studio**.
 
-🎨 **Figma Design Prototype:** [View here (CTRL + CLICK)](https://www.figma.com/design/2p7HInNXQX2LUOKLe5thvz/Golden-Years?node-id=0-1&t=WRGHrKpb5VwvpNkL-1)  
-🎥 **Demo Video:** [Watch demo (CTRL + CLICK)](https://vimeo.com/1131900101?share=copy&fl=sv&fe=ci)
+*Tip: use CTRL + CLICK (Windows/Linux) or CMD + CLICK (Mac) to open in a new tab.*
+
+🎨 **Figma Design Prototype:** [🌐 View in browser](https://www.figma.com/design/2p7HInNXQX2LUOKLe5thvz/Golden-Years?node-id=0-1&t=WRGHrKpb5VwvpNkL-1)  
+🎥 **Demo Video:** [▶️ Watch demo](https://vimeo.com/1131900101?share=copy&fl=sv&fe=ci)
 
 ---
 
