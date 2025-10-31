@@ -1,4 +1,5 @@
 # DVGC22-G13 – Software Engineering Project
+🎥 **Demo Video:** [▶️ Watch demo](https://vimeo.com/1131900101?share=copy&fl=sv&fe=ci)
 
 This project was developed as part of the **Software Engineering** course during **Autumn 2024** at **karlstads university**.  
 It was created by a **team of five students** with the goal of gaining hands-on experience in real-world teamwork and **Agile development principles**, specifically following the **SCRUM** framework.
